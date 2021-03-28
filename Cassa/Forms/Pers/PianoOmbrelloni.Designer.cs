@@ -1,0 +1,289 @@
+﻿namespace Cassa.Forms.Lsg
+{
+    partial class PianoOmbrelloni
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.cboSettori = new System.Windows.Forms.ComboBox();
+            this.picPiano = new System.Windows.Forms.PictureBox();
+            this.picPosti = new System.Windows.Forms.PictureBox();
+            this.dtaDal = new System.Windows.Forms.DateTimePicker();
+            this.btnGiu = new System.Windows.Forms.Button();
+            this.btnSu = new System.Windows.Forms.Button();
+            this.btnLeft = new System.Windows.Forms.Button();
+            this.btnRight = new System.Windows.Forms.Button();
+            this.picGiorni = new System.Windows.Forms.PictureBox();
+            this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.splitContainer3 = new System.Windows.Forms.SplitContainer();
+            this.btnAggiorna = new System.Windows.Forms.Button();
+            this.splitContainerPiano = new System.Windows.Forms.SplitContainer();
+            this.button1 = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.picPiano)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picPosti)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picGiorni)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
+            this.splitContainer1.Panel1.SuspendLayout();
+            this.splitContainer1.Panel2.SuspendLayout();
+            this.splitContainer1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).BeginInit();
+            this.splitContainer3.Panel1.SuspendLayout();
+            this.splitContainer3.Panel2.SuspendLayout();
+            this.splitContainer3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerPiano)).BeginInit();
+            this.splitContainerPiano.Panel1.SuspendLayout();
+            this.splitContainerPiano.Panel2.SuspendLayout();
+            this.splitContainerPiano.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // cboSettori
+            // 
+            this.cboSettori.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboSettori.FormattingEnabled = true;
+            this.cboSettori.Location = new System.Drawing.Point(12, 12);
+            this.cboSettori.Name = "cboSettori";
+            this.cboSettori.Size = new System.Drawing.Size(121, 21);
+            this.cboSettori.TabIndex = 0;
+            this.cboSettori.SelectedIndexChanged += new System.EventHandler(this.CboSettoriSelectedIndexChanged);
+            // 
+            // picPiano
+            // 
+            this.picPiano.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.picPiano.Location = new System.Drawing.Point(3, 3);
+            this.picPiano.Name = "picPiano";
+            this.picPiano.Size = new System.Drawing.Size(811, 375);
+            this.picPiano.TabIndex = 2;
+            this.picPiano.TabStop = false;
+            // 
+            // picPosti
+            // 
+            this.picPosti.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.picPosti.Location = new System.Drawing.Point(3, 3);
+            this.picPosti.Name = "picPosti";
+            this.picPosti.Size = new System.Drawing.Size(95, 375);
+            this.picPosti.TabIndex = 3;
+            this.picPosti.TabStop = false;
+            // 
+            // dtaDal
+            // 
+            this.dtaDal.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtaDal.Location = new System.Drawing.Point(139, 13);
+            this.dtaDal.Name = "dtaDal";
+            this.dtaDal.Size = new System.Drawing.Size(105, 20);
+            this.dtaDal.TabIndex = 4;
+            this.dtaDal.Value = new System.DateTime(2100, 6, 7, 0, 0, 0, 0);
+            this.dtaDal.ValueChanged += new System.EventHandler(this.dtaDal_ValueChanged);
+            // 
+            // btnGiu
+            // 
+            this.btnGiu.Location = new System.Drawing.Point(251, 13);
+            this.btnGiu.Name = "btnGiu";
+            this.btnGiu.Size = new System.Drawing.Size(48, 23);
+            this.btnGiu.TabIndex = 5;
+            this.btnGiu.Text = "giù";
+            this.btnGiu.UseVisualStyleBackColor = true;
+            this.btnGiu.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // btnSu
+            // 
+            this.btnSu.Location = new System.Drawing.Point(305, 13);
+            this.btnSu.Name = "btnSu";
+            this.btnSu.Size = new System.Drawing.Size(48, 23);
+            this.btnSu.TabIndex = 6;
+            this.btnSu.Text = "su";
+            this.btnSu.UseVisualStyleBackColor = true;
+            this.btnSu.Click += new System.EventHandler(this.button2_Click);
+            // 
+            // btnLeft
+            // 
+            this.btnLeft.Location = new System.Drawing.Point(359, 13);
+            this.btnLeft.Name = "btnLeft";
+            this.btnLeft.Size = new System.Drawing.Size(48, 23);
+            this.btnLeft.TabIndex = 7;
+            this.btnLeft.Text = "<";
+            this.btnLeft.UseVisualStyleBackColor = true;
+            this.btnLeft.Click += new System.EventHandler(this.btnLeft_Click);
+            // 
+            // btnRight
+            // 
+            this.btnRight.Location = new System.Drawing.Point(413, 13);
+            this.btnRight.Name = "btnRight";
+            this.btnRight.Size = new System.Drawing.Size(48, 23);
+            this.btnRight.TabIndex = 8;
+            this.btnRight.Text = ">";
+            this.btnRight.UseVisualStyleBackColor = true;
+            this.btnRight.Click += new System.EventHandler(this.BtnRightClick);
+            // 
+            // picGiorni
+            // 
+            this.picGiorni.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.picGiorni.Location = new System.Drawing.Point(3, 3);
+            this.picGiorni.Name = "picGiorni";
+            this.picGiorni.Size = new System.Drawing.Size(811, 34);
+            this.picGiorni.TabIndex = 10;
+            this.picGiorni.TabStop = false;
+            this.picGiorni.Click += new System.EventHandler(this.PicGiorniClick);
+            // 
+            // splitContainer1
+            // 
+            this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.splitContainer1.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
+            this.splitContainer1.Location = new System.Drawing.Point(19, 42);
+            this.splitContainer1.Name = "splitContainer1";
+            // 
+            // splitContainer1.Panel1
+            // 
+            this.splitContainer1.Panel1.Controls.Add(this.splitContainer3);
+            // 
+            // splitContainer1.Panel2
+            // 
+            this.splitContainer1.Panel2.Controls.Add(this.splitContainerPiano);
+            this.splitContainer1.Size = new System.Drawing.Size(922, 425);
+            this.splitContainer1.SplitterDistance = 101;
+            this.splitContainer1.TabIndex = 10;
+            // 
+            // splitContainer3
+            // 
+            this.splitContainer3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer3.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
+            this.splitContainer3.IsSplitterFixed = true;
+            this.splitContainer3.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer3.Name = "splitContainer3";
+            this.splitContainer3.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            // 
+            // splitContainer3.Panel1
+            // 
+            this.splitContainer3.Panel1.Controls.Add(this.btnAggiorna);
+            // 
+            // splitContainer3.Panel2
+            // 
+            this.splitContainer3.Panel2.Controls.Add(this.picPosti);
+            this.splitContainer3.Size = new System.Drawing.Size(101, 425);
+            this.splitContainer3.SplitterDistance = 40;
+            this.splitContainer3.TabIndex = 0;
+            // 
+            // btnAggiorna
+            // 
+            this.btnAggiorna.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnAggiorna.Location = new System.Drawing.Point(0, 0);
+            this.btnAggiorna.Name = "btnAggiorna";
+            this.btnAggiorna.Size = new System.Drawing.Size(101, 40);
+            this.btnAggiorna.TabIndex = 0;
+            this.btnAggiorna.Text = "Aggiorna";
+            this.btnAggiorna.UseVisualStyleBackColor = true;
+            this.btnAggiorna.Click += new System.EventHandler(this.BtnAggiornaClick);
+            // 
+            // splitContainerPiano
+            // 
+            this.splitContainerPiano.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainerPiano.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
+            this.splitContainerPiano.IsSplitterFixed = true;
+            this.splitContainerPiano.Location = new System.Drawing.Point(0, 0);
+            this.splitContainerPiano.Name = "splitContainerPiano";
+            this.splitContainerPiano.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            // 
+            // splitContainerPiano.Panel1
+            // 
+            this.splitContainerPiano.Panel1.Controls.Add(this.picGiorni);
+            // 
+            // splitContainerPiano.Panel2
+            // 
+            this.splitContainerPiano.Panel2.Controls.Add(this.picPiano);
+            this.splitContainerPiano.Size = new System.Drawing.Size(817, 425);
+            this.splitContainerPiano.SplitterDistance = 40;
+            this.splitContainerPiano.TabIndex = 0;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(467, 14);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(93, 23);
+            this.button1.TabIndex = 11;
+            this.button1.Text = "pulisci piano";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.Button1Click1);
+            // 
+            // PianoOmbrelloni
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(953, 479);
+            this.Controls.Add(this.button1);
+            this.Controls.Add(this.splitContainer1);
+            this.Controls.Add(this.btnRight);
+            this.Controls.Add(this.btnLeft);
+            this.Controls.Add(this.btnSu);
+            this.Controls.Add(this.btnGiu);
+            this.Controls.Add(this.dtaDal);
+            this.Controls.Add(this.cboSettori);
+            this.Name = "PianoOmbrelloni";
+            this.Text = "PianoOmbrelloni";
+            this.Load += new System.EventHandler(this.PianoOmbrelloni_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.picPiano)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picPosti)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picGiorni)).EndInit();
+            this.splitContainer1.Panel1.ResumeLayout(false);
+            this.splitContainer1.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
+            this.splitContainer1.ResumeLayout(false);
+            this.splitContainer3.Panel1.ResumeLayout(false);
+            this.splitContainer3.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).EndInit();
+            this.splitContainer3.ResumeLayout(false);
+            this.splitContainerPiano.Panel1.ResumeLayout(false);
+            this.splitContainerPiano.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerPiano)).EndInit();
+            this.splitContainerPiano.ResumeLayout(false);
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.ComboBox cboSettori;
+        private System.Windows.Forms.PictureBox picPiano;
+        private System.Windows.Forms.PictureBox picPosti;
+        private System.Windows.Forms.DateTimePicker dtaDal;
+        private System.Windows.Forms.Button btnGiu;
+        private System.Windows.Forms.Button btnSu;
+        private System.Windows.Forms.Button btnLeft;
+        private System.Windows.Forms.Button btnRight;
+        private System.Windows.Forms.PictureBox picGiorni;
+        private System.Windows.Forms.SplitContainer splitContainer1;
+        private System.Windows.Forms.SplitContainer splitContainer3;
+        private System.Windows.Forms.SplitContainer splitContainerPiano;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnAggiorna;
+    }
+}

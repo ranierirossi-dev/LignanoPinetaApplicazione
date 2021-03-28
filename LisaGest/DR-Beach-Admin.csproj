@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7AC8D525-413A-4374-89A9-ED418A306AE5}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DrBeachAdmin</RootNamespace>
+    <AssemblyName>DrBeachAdmin</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>DrBeachAdmin.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Anagrafiche\AbbinamentiExcelStyle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\AbbinamentiExcelStyle.Designer.cs">
+      <DependentUpon>AbbinamentiExcelStyle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\AlberoAnagrafiche.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\AlberoAnagrafiche.Designer.cs">
+      <DependentUpon>AlberoAnagrafiche.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaConvenzione.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaConvenzione.Designer.cs">
+      <DependentUpon>SchedaConvenzione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaNominativo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaNominativo.Designer.cs">
+      <DependentUpon>SchedaNominativo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaBagnino.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaBagnino.Designer.cs">
+      <DependentUpon>SchedaBagnino.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaOperatore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaOperatore.Designer.cs">
+      <DependentUpon>SchedaOperatore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaOperatorePuntiVendita.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaOperatorePuntiVendita.Designer.cs">
+      <DependentUpon>SchedaOperatorePuntiVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaPuntiVenditaSettori.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaPuntiVenditaSettori.Designer.cs">
+      <DependentUpon>SchedaPuntiVenditaSettori.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaPuntovendita.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Anagrafiche\SchedaPuntovendita.Designer.cs">
+      <DependentUpon>SchedaPuntovendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configurazione.cs" />
+    <Compile Include="ElencoPuntiVendita.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ElencoPuntiVendita.Designer.cs">
+      <DependentUpon>ElencoPuntiVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EstensioneDataGridView.cs" />
+    <Compile Include="EstensioneListView.cs" />
+    <Compile Include="Listini\AlberoListini.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\AlberoListini.Designer.cs">
+      <DependentUpon>AlberoListini.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaComposizionePacchetto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaComposizionePacchetto.Designer.cs">
+      <DependentUpon>SchedaComposizionePacchetto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaBuono.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaBuono.Designer.cs">
+      <DependentUpon>SchedaBuono.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaListino.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaListino.Designer.cs">
+      <DependentUpon>SchedaListino.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaLunghezzaPeriodo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaLunghezzaPeriodo.Designer.cs">
+      <DependentUpon>SchedaLunghezzaPeriodo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\GrigliaTariffe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\GrigliaTariffe.Designer.cs">
+      <DependentUpon>GrigliaTariffe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ManagerRtf.cs" />
+    <Compile Include="Mappa\ElementiGraficiExcelStyle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mappa\ElementiGraficiExcelStyle.Designer.cs">
+      <DependentUpon>ElementiGraficiExcelStyle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa\MappaExcelStyle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mappa\MappaExcelStyle.Designer.cs">
+      <DependentUpon>MappaExcelStyle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pacchetti\SchedaIva.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pacchetti\SchedaIva.Designer.cs">
+      <DependentUpon>SchedaIva.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pacchetti\SchedaMateriale.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pacchetti\SchedaMateriale.Designer.cs">
+      <DependentUpon>SchedaMateriale.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaPeriodi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaPeriodi.Designer.cs">
+      <DependentUpon>SchedaPeriodi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaPosizione.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaPosizione.Designer.cs">
+      <DependentUpon>SchedaPosizione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaStagionalita.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaStagionalita.Designer.cs">
+      <DependentUpon>SchedaStagionalita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Listini\SchedaTariffa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Listini\SchedaTariffa.Designer.cs">
+      <DependentUpon>SchedaTariffa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa\AlberoSettori.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mappa\AlberoSettori.Designer.cs">
+      <DependentUpon>AlberoSettori.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa\PostiSettore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mappa\PostiSettore.Designer.cs">
+      <DependentUpon>PostiSettore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa\SchedaSettore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mappa\SchedaSettore.Designer.cs">
+      <DependentUpon>SchedaSettore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa\SchedaZona.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mappa\SchedaZona.Designer.cs">
+      <DependentUpon>SchedaZona.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MDIParent1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MDIParent1.Designer.cs">
+      <DependentUpon>MDIParent1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pacchetti\SchedaPacchetto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pacchetti\SchedaPacchetto.Designer.cs">
+      <DependentUpon>SchedaPacchetto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="Stampa\Bolletta.cs" />
+    <Compile Include="Stampa\RigaStampa.cs" />
+    <Compile Include="Stampa\StampaBolletta.cs" />
+    <Compile Include="Statistiche\GrigliaStatistica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Statistiche\GrigliaStatistica.Designer.cs">
+      <DependentUpon>GrigliaStatistica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestAzure\AccountRegistration.cs" />
+    <Compile Include="TestAzure\QueryWs.cs" />
+    <Compile Include="TestAzure\Token.cs" />
+    <Compile Include="TestAzure\TokenRequest.cs" />
+    <EmbeddedResource Include="Anagrafiche\AbbinamentiExcelStyle.resx">
+      <DependentUpon>AbbinamentiExcelStyle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\AlberoAnagrafiche.resx">
+      <DependentUpon>AlberoAnagrafiche.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaConvenzione.resx">
+      <DependentUpon>SchedaConvenzione.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaNominativo.resx">
+      <DependentUpon>SchedaNominativo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaBagnino.resx">
+      <DependentUpon>SchedaBagnino.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaOperatore.resx">
+      <DependentUpon>SchedaOperatore.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaOperatorePuntiVendita.resx">
+      <DependentUpon>SchedaOperatorePuntiVendita.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaPuntiVenditaSettori.resx">
+      <DependentUpon>SchedaPuntiVenditaSettori.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Anagrafiche\SchedaPuntovendita.resx">
+      <DependentUpon>SchedaPuntovendita.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ElencoPuntiVendita.resx">
+      <DependentUpon>ElencoPuntiVendita.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\AlberoListini.resx">
+      <DependentUpon>AlberoListini.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaComposizionePacchetto.resx">
+      <DependentUpon>SchedaComposizionePacchetto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaBuono.resx">
+      <DependentUpon>SchedaBuono.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaListino.resx">
+      <DependentUpon>SchedaListino.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaLunghezzaPeriodo.resx">
+      <DependentUpon>SchedaLunghezzaPeriodo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\GrigliaTariffe.resx">
+      <DependentUpon>GrigliaTariffe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappa\ElementiGraficiExcelStyle.resx">
+      <DependentUpon>ElementiGraficiExcelStyle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappa\MappaExcelStyle.resx">
+      <DependentUpon>MappaExcelStyle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pacchetti\SchedaIva.resx">
+      <DependentUpon>SchedaIva.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pacchetti\SchedaMateriale.resx">
+      <DependentUpon>SchedaMateriale.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaPeriodi.resx">
+      <DependentUpon>SchedaPeriodi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaPosizione.resx">
+      <DependentUpon>SchedaPosizione.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaStagionalita.resx">
+      <DependentUpon>SchedaStagionalita.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Listini\SchedaTariffa.resx">
+      <DependentUpon>SchedaTariffa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappa\AlberoSettori.resx">
+      <DependentUpon>AlberoSettori.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappa\PostiSettore.resx">
+      <DependentUpon>PostiSettore.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappa\SchedaSettore.resx">
+      <DependentUpon>SchedaSettore.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mappa\SchedaZona.resx">
+      <DependentUpon>SchedaZona.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MDIParent1.resx">
+      <DependentUpon>MDIParent1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pacchetti\SchedaPacchetto.resx">
+      <DependentUpon>SchedaPacchetto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Statistiche\GrigliaStatistica.resx">
+      <DependentUpon>GrigliaStatistica.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Repository\Repository.csproj">
+      <Project>{5e3106ce-6916-4651-9db5-e762a95676aa}</Project>
+      <Name>Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.4.5">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 4.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Immagini\ANAGRAFICHE.png" />
+    <Content Include="Immagini\CALCOLO.png" />
+    <Content Include="Immagini\edit.ico" />
+    <Content Include="Immagini\editdelete.ico" />
+    <Content Include="Immagini\Login Manager.ico" />
+    <Content Include="Immagini\MAPPA.png" />
+    <Content Include="Immagini\Network_Drive.ico" />
+    <Content Include="Immagini\New Folder.ico" />
+    <Content Include="Immagini\PUNTOVENDITA.png" />
+    <Content Include="Immagini\SETTORE.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

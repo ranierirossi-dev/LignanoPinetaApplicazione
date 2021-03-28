@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewBag.Title = "Revolution";
+}
+
+
+@*Html.ActionLink(article.Title,
+                "Item",   // <-- ActionMethod
+                                 "Login" , // <-- Controller Name.
+                new { article.ArticleID }, // <-- Route arguments.
+                null  // <-- htmlArguments .. which are none. You need this value
+                      //     otherwise you call the WRONG method ...
+                      //     (refer to comments, below).
+                )*@
+
+
+<h2>Index</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Invio dati</h2>
+        <p>
+            Invia i dati a Revolution
+            I dati che vengono spediti sono quelli dell'occupazione da ieri a fine stagione.
+        </p>
+        @Html.ActionLink("Invio dati", "SendOccupazione", "Revolution", null, new { @class = "btn btn-default" })
+    </div>
+    <div class="col-md-6">
+        <h2>Richiama ed aggiorna i prezzi</h2>
+        <p>
+            Richiamo degli importi da Revolution
+            Verranno automaticamente aggiornati, mporti intera e mezza (con arrotondamento stabilito con Lignano Pineta)
+        </p>
+        @Html.ActionLink("Importa dati", "GetTariffe", "Revolution", null, new { @class = "btn btn-default" })
+    </div>
+</div>

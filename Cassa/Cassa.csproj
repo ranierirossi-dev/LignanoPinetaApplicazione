@@ -1,0 +1,391 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A90F20C0-B757-4C0B-909E-0F3E8D09DAD9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Cassa</RootNamespace>
+    <AssemblyName>Cassa</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Cassa.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>parasol_256.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FastMember, Version=1.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastMember.1.5.0\lib\net461\FastMember.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Document, Version=27.3.30.1234, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL" />
+    <Reference Include="GemBox.Spreadsheet, Version=43.0.35.1020, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL" />
+    <Reference Include="GemBox.Spreadsheet.WinFormsUtilities, Version=43.0.35.1020, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.VisualBasic.PowerPacks, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Controls.Ribbon" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="XonXoffLibrary">
+      <HintPath>..\..\Compilazioni\BibioneSpiaggia\XonXoffLibrary.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Configurazione.cs" />
+    <Compile Include="EstensioneListView.cs" />
+    <Compile Include="EstensioneOggetto.cs" />
+    <Compile Include="EstensioniString.cs" />
+    <Compile Include="FormsProgramma\CercaVendite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\CercaVendite.Designer.cs">
+      <DependentUpon>CercaVendite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\EditIncasso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\EditIncasso.Designer.cs">
+      <DependentUpon>EditIncasso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\InputDataSingola.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\InputDataSingola.Designer.cs">
+      <DependentUpon>InputDataSingola.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\EditVendita.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\EditVendita.designer.cs">
+      <DependentUpon>EditVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\PianoOmbrelloni.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\PianoOmbrelloni.Designer.cs">
+      <DependentUpon>PianoOmbrelloni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\ShortCutBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\ShortCutBox.Designer.cs">
+      <DependentUpon>ShortCutBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\ModalitaIncassoDenaro.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\ModalitaIncassoDenaro.Designer.cs">
+      <DependentUpon>ModalitaIncassoDenaro.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Preventivi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Preventivi.Designer.cs">
+      <DependentUpon>Preventivi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\CercaNominativo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\CercaNominativo.Designer.cs">
+      <DependentUpon>CercaNominativo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\RichiestaServizio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Lsg\RichiestaServizio.Designer.cs">
+      <DependentUpon>RichiestaServizio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\RigaPreventivo.cs" />
+    <Compile Include="FormsProgramma\SchedaNominativo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\SchedaNominativo.Designer.cs">
+      <DependentUpon>SchedaNominativo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\SelezionaConvenzione.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\SelezionaConvenzione.Designer.cs">
+      <DependentUpon>SelezionaConvenzione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Statistiche.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Statistiche.Designer.cs">
+      <DependentUpon>Statistiche.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\UnioneVendite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\UnioneVendite.Designer.cs">
+      <DependentUpon>UnioneVendite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\ViewMappaGiornaliera.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\ViewMappaGiornaliera.Designer.cs">
+      <DependentUpon>ViewMappaGiornaliera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormsProgramma\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormsProgramma\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\gridStatistica.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\gridStatistica.Designer.cs">
+      <DependentUpon>gridStatistica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\InfoDettaglioOccupazione.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\InfoDettaglioOccupazione.Designer.cs">
+      <DependentUpon>InfoDettaglioOccupazione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\InfoDettaglioOccupazioneMin.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\InfoDettaglioOccupazioneMin.Designer.cs">
+      <DependentUpon>InfoDettaglioOccupazioneMin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\InfoNominativo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\InfoNominativo.Designer.cs">
+      <DependentUpon>InfoNominativo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\ImportiVendita.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\ImportiVendita.Designer.cs">
+      <DependentUpon>ImportiVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\GridPostoImg.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\GridPostoImg.Designer.cs">
+      <DependentUpon>GridPostoImg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controlli\InfoIncasso.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controlli\InfoIncasso.Designer.cs">
+      <DependentUpon>InfoIncasso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="listViewPrinter.cs" />
+    <Compile Include="ManagerRtf.cs" />
+    <Compile Include="Ods\ListaPrenotazioni.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ods\ListaPrenotazioni.Designer.cs">
+      <DependentUpon>ListaPrenotazioni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ods\OrdiniDiServizio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ods\OrdiniDiServizio.Designer.cs">
+      <DependentUpon>OrdiniDiServizio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ParametriGlobali.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Stampa\Bolletta.cs" />
+    <Compile Include="Stampa\RigaStampa.cs" />
+    <Compile Include="Stampa\StampaBolletta.cs" />
+    <EmbeddedResource Include="FormsProgramma\CercaVendite.resx">
+      <DependentUpon>CercaVendite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\EditIncasso.resx">
+      <DependentUpon>EditIncasso.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\InputDataSingola.resx">
+      <DependentUpon>InputDataSingola.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Lsg\EditVendita.resx">
+      <DependentUpon>EditVendita.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Lsg\PianoOmbrelloni.resx">
+      <DependentUpon>PianoOmbrelloni.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Lsg\ShortCutBox.resx">
+      <DependentUpon>ShortCutBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\ModalitaIncassoDenaro.resx">
+      <DependentUpon>ModalitaIncassoDenaro.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Preventivi.resx">
+      <DependentUpon>Preventivi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\CercaNominativo.resx">
+      <DependentUpon>CercaNominativo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Lsg\RichiestaServizio.resx">
+      <DependentUpon>RichiestaServizio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\SchedaNominativo.resx">
+      <DependentUpon>SchedaNominativo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\SelezionaConvenzione.resx">
+      <DependentUpon>SelezionaConvenzione.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Statistiche.resx">
+      <DependentUpon>Statistiche.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\UnioneVendite.resx">
+      <DependentUpon>UnioneVendite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\ViewMappaGiornaliera.resx">
+      <DependentUpon>ViewMappaGiornaliera.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormsProgramma\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\GridPostoImg.resx">
+      <DependentUpon>GridPostoImg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\gridStatistica.resx">
+      <DependentUpon>gridStatistica.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\InfoDettaglioOccupazione.resx">
+      <DependentUpon>InfoDettaglioOccupazione.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\InfoDettaglioOccupazioneMin.resx">
+      <DependentUpon>InfoDettaglioOccupazioneMin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\InfoNominativo.resx">
+      <DependentUpon>InfoNominativo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\ImportiVendita.resx">
+      <DependentUpon>ImportiVendita.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controlli\InfoIncasso.resx">
+      <DependentUpon>InfoIncasso.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ods\ListaPrenotazioni.resx">
+      <DependentUpon>ListaPrenotazioni.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ods\OrdiniDiServizio.resx">
+      <DependentUpon>OrdiniDiServizio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Repository\Repository.csproj">
+      <Project>{5e3106ce-6916-4651-9db5-e762a95676aa}</Project>
+      <Name>Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Media\Cerca.ico" />
+    <Content Include="Media\Chiudi.ico" />
+    <Content Include="Media\EDIT.ICO" />
+    <Content Include="Media\lettino in riva.jpg" />
+    <Content Include="Media\lettino vip.jpg" />
+    <Content Include="Media\Lettino.jpg" />
+    <Content Include="Media\New Folder.ico" />
+    <Content Include="Media\OmbrellooneECabina.png" />
+    <Content Include="Media\People.ico" />
+    <Content Include="Media\sdraio gialla.jpg" />
+    <Content Include="parasol_256.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
