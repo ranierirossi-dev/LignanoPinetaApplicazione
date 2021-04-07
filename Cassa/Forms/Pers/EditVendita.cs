@@ -680,6 +680,9 @@ namespace Cassa.Forms.Pers
                 return; 
             }
 
+            decimal importoOriginale = SplitInProgress.ImportoLordo;
+            decimal giorni = Convert.ToDecimal(SplitInProgress.Al.Subtract(SplitInProgress.Dal).TotalDays + 1);
+
             //  SITUAZIONE IN CUI DIVENTANO DUE PEZZI E NON TRE
             if (e.Dettaglio.Dal == SplitInProgress.Dal || e.Dettaglio.Al == SplitInProgress.Al)
             {
@@ -688,8 +691,21 @@ namespace Cassa.Forms.Pers
                     SplitInProgress.Dal = e.Dettaglio.Al.AddDays(1);
                     SplitInProgress.ImportoLocked = false;
                     SplitInProgress.ImportoScontoLocked = false;
+                    if (e.Dettaglio.Pacchetto.Sigla.ToLower() == "resell") /// correzione dell'importo se resell
+                    {
+                        SplitInProgress.ImportoLocked = true;
+                        SplitInProgress.ImportoScontoLocked = true;
+                        SplitInProgress.ImportoLordo = importoOriginale / giorni * (decimal)(SplitInProgress.Al.Subtract(SplitInProgress.Dal).TotalDays + 1);
+
+                        e.Dettaglio.ImportoLocked = true;
+                        e.Dettaglio.ImportoScontoLocked = true;
+                        e.Dettaglio.ImportoLordo = importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
+                    }
+
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(e.Dettaglio);
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(SplitInProgress);
+
+                    
                     VenditaInAtto = Program.ClassePerOccupazione.GetSingolaVendita(VenditaInAtto.ID);
                 }
                 if (e.Dettaglio.Al == SplitInProgress.Al)
@@ -697,6 +713,17 @@ namespace Cassa.Forms.Pers
                     SplitInProgress.Al = e.Dettaglio.Dal.AddDays(-1);
                     SplitInProgress.ImportoLocked = false;
                     SplitInProgress.ImportoScontoLocked = false;
+
+                    if (e.Dettaglio.Pacchetto.Sigla.ToLower() == "resell") /// correzione dell'importo se resell
+                    {
+                        SplitInProgress.ImportoLocked = true;
+                        SplitInProgress.ImportoScontoLocked = true;
+                        SplitInProgress.ImportoLordo = importoOriginale / giorni * (decimal)(SplitInProgress.Al.Subtract(SplitInProgress.Dal).TotalDays + 1);
+
+                        e.Dettaglio.ImportoLocked = true;
+                        e.Dettaglio.ImportoScontoLocked = true;
+                        e.Dettaglio.ImportoLordo = importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
+                    }
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(e.Dettaglio);
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(SplitInProgress);
                     VenditaInAtto = Program.ClassePerOccupazione.GetSingolaVendita(VenditaInAtto.ID);
@@ -715,6 +742,23 @@ namespace Cassa.Forms.Pers
                 dva.Al = e.Dettaglio.Dal.AddDays(-1);
                 dvb.Dal = e.Dettaglio.Al.AddDays(1);
 
+                if (e.Dettaglio.Pacchetto.Sigla.ToLower() == "resell") /// correzione dell'importo se resell
+                {
+                    dva.ImportoLocked = true;
+                    dva.ImportoScontoLocked = true;
+                    dva.ImportoLordo = importoOriginale / giorni * (decimal)(dva.Al.Subtract(dva.Dal).TotalDays + 1);
+
+                    dvb.ImportoLocked = true;
+                    dvb.ImportoScontoLocked = true;
+                    dvb.ImportoLordo = importoOriginale / giorni * (decimal)(dvb.Al.Subtract(dvb.Dal).TotalDays + 1);
+
+                    e.Dettaglio.ImportoLocked = true;
+                    e.Dettaglio.ImportoScontoLocked = true;
+                    e.Dettaglio.ImportoLordo = importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
+                }
+
+
+
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(e.Dettaglio);
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(dva);
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(dvb);
@@ -722,7 +766,19 @@ namespace Cassa.Forms.Pers
                 VenditaInAtto = Program.ClassePerOccupazione.GetSingolaVendita(VenditaInAtto.ID);
             }
 
+            /// elaborazione del resell
+            /// se era un resell allora riprendo il dettagli vendita con le date come da dettaglio passato
+            /// 
+            if (e.Dettaglio.Pacchetto.Sigla.ToLower() == "resell")
+            {
+                
+                
+                var a = 1;
+            }
+
             ElaboraTariffa();
+
+
 
             if (OverBooking())
             {

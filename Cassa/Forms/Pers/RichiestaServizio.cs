@@ -62,6 +62,10 @@ namespace Cassa.Forms.Lsg
             rCP.Tag = Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "cp");
             rPicchetto.Tag = Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "pic");
 
+            rResell.Tag = Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "resell");
+
+
+
             rLight.CheckedChanged += CambioParametri;
             rElite.CheckedChanged += CambioParametri;
             rVip.CheckedChanged += CambioParametri;
@@ -69,6 +73,8 @@ namespace Cassa.Forms.Lsg
             rCM.CheckedChanged += CambioParametri;
             rCP.CheckedChanged += CambioParametri;
             rPicchetto.CheckedChanged += CambioParametri;
+
+            rResell.CheckedChanged += CambioParametri; 
 
 
             cboSettore.DisplayMember = "DescrizioneCompleta";
@@ -142,6 +148,12 @@ namespace Cassa.Forms.Lsg
 
         void CambioParametri(object sender, EventArgs e)
         {
+            
+            
+            gbPosto.Visible = !rResell.Checked;
+
+
+
             ImpostaPostiLiberi();
             try
             {
@@ -198,8 +210,11 @@ namespace Cassa.Forms.Lsg
 
         private void BtnConfermaClick(object sender, EventArgs e)
         {
-            if (cboImpianto.Items.Count == 0) return;
-            if (cboImpianto.SelectedIndex== -1) return;
+            if (!rResell.Checked)
+            {
+                if (cboImpianto.Items.Count == 0) return;
+                if (cboImpianto.SelectedIndex == -1) return;
+            }
 
             Posto p = cboImpianto.SelectedItem as Posto;
 
@@ -214,15 +229,36 @@ namespace Cassa.Forms.Lsg
                 DettaglioInAtto.Al = dtaAl.Value.Date;
                 DettaglioInAtto.Settore = cboSettore.SelectedItem as Settore;
                 if (!rPicchetto.Checked)
-                    DettaglioInAtto.Pacchetto = p.PacchettoPredefinito;
+                {
+                    if (rResell.Checked)
+                    { DettaglioInAtto.Pacchetto = rResell.Tag as Pacchetto; }
+                    else
+                    { DettaglioInAtto.Pacchetto = p.PacchettoPredefinito; }
+                }
                 else
-                    DettaglioInAtto.Pacchetto = rPicchetto.Tag as Pacchetto;
+                { DettaglioInAtto.Pacchetto = rPicchetto.Tag as Pacchetto; }
 
-                DettaglioInAtto.InsegnaPosto = p.Insegna;
-                DettaglioInAtto.InsegnaPosto2 = p.Insegna2;
-                DettaglioInAtto.Posizione = p.Posizione;
-                DettaglioInAtto.Riga = p.Riga;
-                DettaglioInAtto.Colonna = p.Colonna;
+
+                if (p != null) // perchè se è un resell allora è nullo
+                {
+                    DettaglioInAtto.InsegnaPosto = p.Insegna;
+                    DettaglioInAtto.InsegnaPosto2 = p.Insegna2;
+                    DettaglioInAtto.Posizione = p.Posizione;
+                    DettaglioInAtto.Riga = p.Riga;
+                    DettaglioInAtto.Colonna = p.Colonna;
+                }
+
+
+                if (rResell.Checked)
+                {
+                    DettaglioInAtto.Pacchetto = rResell.Tag as Pacchetto;
+                    DettaglioInAtto.InsegnaPosto = "";
+                    DettaglioInAtto.InsegnaPosto2 = "";
+                    DettaglioInAtto.Posizione = Program.ProxyProgramma.Posizioni.Find(x=> x.Sigla.ToLower()=="s");
+                    DettaglioInAtto.Riga = 0;
+                    DettaglioInAtto.Colonna = 0;
+                }
+
 
                 DettaglioSelezionato(this, new DettaglioEventArgs() { Dettaglio = DettaglioInAtto });
             }
@@ -271,5 +307,19 @@ namespace Cassa.Forms.Lsg
             e.DrawFocusRectangle();
         }
 
+        private void rCP_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void rPicchetto_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void rResell_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

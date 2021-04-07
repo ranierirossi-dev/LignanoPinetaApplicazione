@@ -93,7 +93,7 @@
     <Reference Include="WindowsBase" />
     <Reference Include="WindowsFormsIntegration" />
     <Reference Include="XonXoffLibrary">
-      <HintPath>..\..\Compilazioni\BibioneSpiaggia\XonXoffLibrary.dll</HintPath>
+      <HintPath>.\XonXoffLibrary.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

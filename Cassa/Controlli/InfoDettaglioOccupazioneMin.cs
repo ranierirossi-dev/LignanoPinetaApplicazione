@@ -48,6 +48,7 @@ namespace Cassa
 
         public event EventHandler<DettaglioEventArgs> DettaglioModificato;
         public event EventHandler<DettaglioEventArgs> DeleteDettaglio;
+
         public event EventHandler<DettaglioEventArgs> SplitDettaglio;
         public event EventHandler<DettaglioEventArgs> TracciaDettaglio;
 

@@ -50,7 +50,10 @@
             this.rLight = new System.Windows.Forms.RadioButton();
             this.label3 = new System.Windows.Forms.Label();
             this.lblPostoOriginale = new System.Windows.Forms.Label();
+            this.rResell = new System.Windows.Forms.RadioButton();
+            this.gbPosto = new System.Windows.Forms.GroupBox();
             this.groupBox3.SuspendLayout();
+            this.gbPosto.SuspendLayout();
             this.SuspendLayout();
             // 
             // cboImpianto
@@ -61,13 +64,11 @@
             this.cboImpianto.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboImpianto.FormattingEnabled = true;
             this.cboImpianto.IntegralHeight = false;
-            this.cboImpianto.Location = new System.Drawing.Point(383, 311);
+            this.cboImpianto.Location = new System.Drawing.Point(365, 89);
             this.cboImpianto.Name = "cboImpianto";
             this.cboImpianto.Size = new System.Drawing.Size(114, 27);
             this.cboImpianto.TabIndex = 8;
             this.cboImpianto.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.cboImpianto_DrawItem);
-            
-            
             // 
             // cboSettore
             // 
@@ -76,9 +77,9 @@
             this.cboSettore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboSettore.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboSettore.FormattingEnabled = true;
-            this.cboSettore.Location = new System.Drawing.Point(12, 311);
+            this.cboSettore.Location = new System.Drawing.Point(10, 89);
             this.cboSettore.Name = "cboSettore";
-            this.cboSettore.Size = new System.Drawing.Size(251, 28);
+            this.cboSettore.Size = new System.Drawing.Size(235, 28);
             this.cboSettore.TabIndex = 5;
             this.cboSettore.SelectedIndexChanged += new System.EventHandler(this.cboSettore_SelectedIndexChanged);
             // 
@@ -86,7 +87,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(11, 282);
+            this.label1.Location = new System.Drawing.Point(9, 60);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(51, 16);
             this.label1.TabIndex = 1;
@@ -97,7 +98,7 @@
             this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(379, 282);
+            this.label4.Location = new System.Drawing.Point(361, 60);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(43, 16);
             this.label4.TabIndex = 7;
@@ -172,7 +173,7 @@
             // 
             this.txtCerca.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.txtCerca.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCerca.Location = new System.Drawing.Point(269, 311);
+            this.txtCerca.Location = new System.Drawing.Point(251, 89);
             this.txtCerca.Name = "txtCerca";
             this.txtCerca.Size = new System.Drawing.Size(108, 26);
             this.txtCerca.TabIndex = 9;
@@ -183,7 +184,7 @@
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(265, 282);
+            this.label2.Location = new System.Drawing.Point(247, 60);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(113, 16);
             this.label2.TabIndex = 147;
@@ -192,6 +193,7 @@
             // groupBox3
             // 
             this.groupBox3.BackColor = System.Drawing.Color.SkyBlue;
+            this.groupBox3.Controls.Add(this.rResell);
             this.groupBox3.Controls.Add(this.rPicchetto);
             this.groupBox3.Controls.Add(this.rCM);
             this.groupBox3.Controls.Add(this.rCP);
@@ -218,6 +220,7 @@
             this.rPicchetto.TabStop = true;
             this.rPicchetto.Text = "Picchetto orario";
             this.rPicchetto.UseVisualStyleBackColor = true;
+            this.rPicchetto.CheckedChanged += new System.EventHandler(this.rPicchetto_CheckedChanged);
             // 
             // rCM
             // 
@@ -242,6 +245,7 @@
             this.rCP.TabStop = true;
             this.rCP.Text = "CP";
             this.rCP.UseVisualStyleBackColor = true;
+            this.rCP.CheckedChanged += new System.EventHandler(this.rCP_CheckedChanged);
             // 
             // rRoyal
             // 
@@ -296,7 +300,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(225, 238);
+            this.label3.Location = new System.Drawing.Point(223, 16);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(98, 16);
             this.label3.TabIndex = 149;
@@ -306,12 +310,42 @@
             // 
             this.lblPostoOriginale.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPostoOriginale.ForeColor = System.Drawing.Color.Red;
-            this.lblPostoOriginale.Location = new System.Drawing.Point(343, 238);
+            this.lblPostoOriginale.Location = new System.Drawing.Point(331, 16);
             this.lblPostoOriginale.Name = "lblPostoOriginale";
             this.lblPostoOriginale.Size = new System.Drawing.Size(148, 27);
             this.lblPostoOriginale.TabIndex = 150;
             this.lblPostoOriginale.Text = "Posto originale";
             this.lblPostoOriginale.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // rResell
+            // 
+            this.rResell.AutoSize = true;
+            this.rResell.Font = new System.Drawing.Font("Calibri", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rResell.ForeColor = System.Drawing.Color.Red;
+            this.rResell.Location = new System.Drawing.Point(381, 99);
+            this.rResell.Name = "rResell";
+            this.rResell.Size = new System.Drawing.Size(99, 33);
+            this.rResell.TabIndex = 20;
+            this.rResell.TabStop = true;
+            this.rResell.Text = "RESELL";
+            this.rResell.UseVisualStyleBackColor = true;
+            this.rResell.CheckedChanged += new System.EventHandler(this.rResell_CheckedChanged);
+            // 
+            // gbPosto
+            // 
+            this.gbPosto.Controls.Add(this.label3);
+            this.gbPosto.Controls.Add(this.lblPostoOriginale);
+            this.gbPosto.Controls.Add(this.txtCerca);
+            this.gbPosto.Controls.Add(this.label1);
+            this.gbPosto.Controls.Add(this.label4);
+            this.gbPosto.Controls.Add(this.label2);
+            this.gbPosto.Controls.Add(this.cboImpianto);
+            this.gbPosto.Controls.Add(this.cboSettore);
+            this.gbPosto.Location = new System.Drawing.Point(12, 223);
+            this.gbPosto.Name = "gbPosto";
+            this.gbPosto.Size = new System.Drawing.Size(486, 126);
+            this.gbPosto.TabIndex = 151;
+            this.gbPosto.TabStop = false;
             // 
             // RichiestaServizio
             // 
@@ -320,17 +354,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(509, 432);
-            this.Controls.Add(this.lblPostoOriginale);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.gbPosto);
             this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.cboSettore);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.cboImpianto);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.label1);
             this.Controls.Add(this.btnConferma);
-            this.Controls.Add(this.txtCerca);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.dtaAl);
@@ -342,6 +369,8 @@
             this.Load += new System.EventHandler(this.RichiestaServizio_Load);
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            this.gbPosto.ResumeLayout(false);
+            this.gbPosto.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -370,5 +399,7 @@
         private System.Windows.Forms.RadioButton rPicchetto;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label lblPostoOriginale;
+        private System.Windows.Forms.RadioButton rResell;
+        private System.Windows.Forms.GroupBox gbPosto;
     }
 }
