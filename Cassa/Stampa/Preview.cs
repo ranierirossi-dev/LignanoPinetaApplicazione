@@ -34,7 +34,7 @@ namespace Cassa.Stampa
 
         private void Preview_Load(object sender, EventArgs e)
         {
-            
+              
         }
 
         private void BtnPrint_Click(object sender, EventArgs e)
