@@ -1583,5 +1583,10 @@ namespace Cassa.Forms.Pers
         {
 
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            AddExtraAccessorio(VenditaInAtto, "tm", "s");
+        }
     }
 }

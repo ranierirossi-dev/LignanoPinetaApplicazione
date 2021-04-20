@@ -65,6 +65,7 @@ namespace Cassa.Forms.Pers
             this.btnIncassoAltri = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.grpExtra = new System.Windows.Forms.GroupBox();
+            this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.grpAccessori = new System.Windows.Forms.GroupBox();
             this.btnS = new System.Windows.Forms.Button();
@@ -214,22 +215,22 @@ namespace Cassa.Forms.Pers
             // btnTSA
             // 
             this.btnTSA.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTSA.Location = new System.Drawing.Point(2, 280);
+            this.btnTSA.Location = new System.Drawing.Point(68, 273);
             this.btnTSA.Name = "btnTSA";
-            this.btnTSA.Size = new System.Drawing.Size(126, 32);
+            this.btnTSA.Size = new System.Drawing.Size(60, 35);
             this.btnTSA.TabIndex = 9;
-            this.btnTSA.Text = "T-SHIRT ADULTO";
+            this.btnTSA.Text = "T-Shirt Adulto";
             this.btnTSA.UseVisualStyleBackColor = true;
             this.btnTSA.Click += new System.EventHandler(this.btnTSA_Click);
             // 
             // btnTSK
             // 
             this.btnTSK.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTSK.Location = new System.Drawing.Point(2, 241);
+            this.btnTSK.Location = new System.Drawing.Point(2, 273);
             this.btnTSK.Name = "btnTSK";
-            this.btnTSK.Size = new System.Drawing.Size(126, 32);
+            this.btnTSK.Size = new System.Drawing.Size(60, 35);
             this.btnTSK.TabIndex = 8;
-            this.btnTSK.Text = "T-SHIRT BIMBO";
+            this.btnTSK.Text = "T-Shirt BIMBO";
             this.btnTSK.UseVisualStyleBackColor = true;
             this.btnTSK.Click += new System.EventHandler(this.btnTSK_Click);
             // 
@@ -508,6 +509,7 @@ namespace Cassa.Forms.Pers
             // grpExtra
             // 
             this.grpExtra.BackColor = System.Drawing.Color.LightGreen;
+            this.grpExtra.Controls.Add(this.button2);
             this.grpExtra.Controls.Add(this.button1);
             this.grpExtra.Controls.Add(this.btnRD5);
             this.grpExtra.Controls.Add(this.btnRD10);
@@ -527,6 +529,17 @@ namespace Cassa.Forms.Pers
             this.grpExtra.TabIndex = 0;
             this.grpExtra.TabStop = false;
             this.grpExtra.Text = "Extra";
+            // 
+            // button2
+            // 
+            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.Location = new System.Drawing.Point(2, 238);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(126, 32);
+            this.button2.TabIndex = 12;
+            this.button2.Text = "TELO MARE";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button1
             // 
@@ -884,5 +897,6 @@ namespace Cassa.Forms.Pers
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.Label lblAttenzione;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button2;
     }
 }
