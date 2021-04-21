@@ -41,6 +41,7 @@
             this.txtCerca = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.rResell = new System.Windows.Forms.RadioButton();
             this.rPicchetto = new System.Windows.Forms.RadioButton();
             this.rCM = new System.Windows.Forms.RadioButton();
             this.rCP = new System.Windows.Forms.RadioButton();
@@ -50,7 +51,6 @@
             this.rLight = new System.Windows.Forms.RadioButton();
             this.label3 = new System.Windows.Forms.Label();
             this.lblPostoOriginale = new System.Windows.Forms.Label();
-            this.rResell = new System.Windows.Forms.RadioButton();
             this.gbPosto = new System.Windows.Forms.GroupBox();
             this.groupBox3.SuspendLayout();
             this.gbPosto.SuspendLayout();
@@ -69,6 +69,7 @@
             this.cboImpianto.Size = new System.Drawing.Size(114, 27);
             this.cboImpianto.TabIndex = 8;
             this.cboImpianto.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.cboImpianto_DrawItem);
+            this.cboImpianto.SelectedIndexChanged += new System.EventHandler(this.cboImpianto_SelectedIndexChanged);
             // 
             // cboSettore
             // 
@@ -209,6 +210,20 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Prodotti";
             // 
+            // rResell
+            // 
+            this.rResell.AutoSize = true;
+            this.rResell.Font = new System.Drawing.Font("Calibri", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rResell.ForeColor = System.Drawing.Color.Red;
+            this.rResell.Location = new System.Drawing.Point(381, 99);
+            this.rResell.Name = "rResell";
+            this.rResell.Size = new System.Drawing.Size(99, 33);
+            this.rResell.TabIndex = 20;
+            this.rResell.TabStop = true;
+            this.rResell.Text = "RESELL";
+            this.rResell.UseVisualStyleBackColor = true;
+            this.rResell.CheckedChanged += new System.EventHandler(this.rResell_CheckedChanged);
+            // 
             // rPicchetto
             // 
             this.rPicchetto.AutoSize = true;
@@ -316,20 +331,6 @@
             this.lblPostoOriginale.TabIndex = 150;
             this.lblPostoOriginale.Text = "Posto originale";
             this.lblPostoOriginale.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // rResell
-            // 
-            this.rResell.AutoSize = true;
-            this.rResell.Font = new System.Drawing.Font("Calibri", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rResell.ForeColor = System.Drawing.Color.Red;
-            this.rResell.Location = new System.Drawing.Point(381, 99);
-            this.rResell.Name = "rResell";
-            this.rResell.Size = new System.Drawing.Size(99, 33);
-            this.rResell.TabIndex = 20;
-            this.rResell.TabStop = true;
-            this.rResell.Text = "RESELL";
-            this.rResell.UseVisualStyleBackColor = true;
-            this.rResell.CheckedChanged += new System.EventHandler(this.rResell_CheckedChanged);
             // 
             // gbPosto
             // 

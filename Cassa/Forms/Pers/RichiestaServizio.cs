@@ -301,6 +301,10 @@ namespace Cassa.Forms.Lsg
             {
                 brush = Brushes.Red;
             }
+            if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower() == lblPostoOriginale.Text.ToLower())
+            {
+                brush = Brushes.White;
+            }
 
             e.DrawBackground();
             e.Graphics.DrawString((cboImpianto.Items[index] as Posto).Insegna2, e.Font, brush, e.Bounds, StringFormat.GenericDefault);
@@ -318,6 +322,11 @@ namespace Cassa.Forms.Lsg
         }
 
         private void rResell_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboImpianto_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }

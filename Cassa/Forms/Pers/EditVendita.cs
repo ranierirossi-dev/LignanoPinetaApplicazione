@@ -695,11 +695,11 @@ namespace Cassa.Forms.Pers
                     {
                         SplitInProgress.ImportoLocked = true;
                         SplitInProgress.ImportoScontoLocked = true;
-                        SplitInProgress.ImportoLordo = importoOriginale / giorni * (decimal)(SplitInProgress.Al.Subtract(SplitInProgress.Dal).TotalDays + 1);
+                        SplitInProgress.ImportoLordo = importoOriginale; // ultime disposizioni di Stefania del 21/04/2021 / giorni * (decimal)(SplitInProgress.Al.Subtract(SplitInProgress.Dal).TotalDays + 1);
 
                         e.Dettaglio.ImportoLocked = true;
                         e.Dettaglio.ImportoScontoLocked = true;
-                        e.Dettaglio.ImportoLordo = importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
+                        e.Dettaglio.ImportoLordo = 0;// ultime disposizione di Stefania sel 21/04/2021 -- importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
                     }
 
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(e.Dettaglio);
@@ -722,7 +722,7 @@ namespace Cassa.Forms.Pers
 
                         e.Dettaglio.ImportoLocked = true;
                         e.Dettaglio.ImportoScontoLocked = true;
-                        e.Dettaglio.ImportoLordo = importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
+                        e.Dettaglio.ImportoLordo = 0; // ultime disposizioni Stefania del 21/04/2021 -- importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
                     }
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(e.Dettaglio);
                     Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(SplitInProgress);
@@ -746,15 +746,15 @@ namespace Cassa.Forms.Pers
                 {
                     dva.ImportoLocked = true;
                     dva.ImportoScontoLocked = true;
-                    dva.ImportoLordo = importoOriginale / giorni * (decimal)(dva.Al.Subtract(dva.Dal).TotalDays + 1);
+                    dva.ImportoLordo = importoOriginale / (giorni - Convert.ToDecimal(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1)) * (decimal)(dva.Al.Subtract(dva.Dal).TotalDays + 1);
 
                     dvb.ImportoLocked = true;
                     dvb.ImportoScontoLocked = true;
-                    dvb.ImportoLordo = importoOriginale / giorni * (decimal)(dvb.Al.Subtract(dvb.Dal).TotalDays + 1);
+                    dvb.ImportoLordo = importoOriginale / (giorni - Convert.ToDecimal(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1)) * (decimal)(dvb.Al.Subtract(dvb.Dal).TotalDays + 1);
 
                     e.Dettaglio.ImportoLocked = true;
                     e.Dettaglio.ImportoScontoLocked = true;
-                    e.Dettaglio.ImportoLordo = importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
+                    e.Dettaglio.ImportoLordo = 0; // ultime disposizioni di Stefania del 21/04/2021 importoOriginale / giorni * (decimal)(e.Dettaglio.Al.Subtract(e.Dettaglio.Dal).TotalDays + 1);
                 }
 
 
