@@ -1588,5 +1588,46 @@ namespace Cassa.Forms.Pers
         {
             AddExtraAccessorio(VenditaInAtto, "tm", "s");
         }
+
+        private void registraResellToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // INSERISCE UN IMPORTO DI CREDITO IN RESELL
+            decimal importo = 0;
+            string strInput = Microsoft.VisualBasic.Interaction.InputBox("Inserire importo a credito.", "Inserimento importo resell", importo.ToString("0.00"));
+            if (strInput == "") return;
+            try
+            {
+                importo = Convert.ToDecimal(strInput);
+            }
+            catch (Exception)
+            {
+                importo = 0;
+            }
+            if (importo == 0) return;
+
+            ModalitaIncasso = "resell";
+            TipoIncasso = "saldo";
+
+            List<Incasso> lista = new List<Incasso>();
+            lista.Add(new Incasso()
+            {
+                Buono = new Buono(),
+                PuntoVendita = Program.PuntoVenditaSelezionato,
+                Settore = Program.SettoreAttivo,
+                Vendita = VenditaInAtto,
+                Data = DateTime.Today.Date,
+                Importo = importo,
+                Operatore = Program.OperatoreAttivo,
+                ModalitaIncasso = Program.ProxyProgramma.ModalitaIncasso.Find(x => x.Descrizione.ToLower() == ModalitaIncasso.ToLower()),
+                TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
+                TipoOperazione = TipoOperazione
+            });
+
+            numIncasso.Value = importo;
+
+            FrmSelectedIncassi(null, new ModalitaIncassoDenaro.IncassiSelezionatiEventArgs() { ListaIncassi = lista });
+
+
+        }
     }
 }

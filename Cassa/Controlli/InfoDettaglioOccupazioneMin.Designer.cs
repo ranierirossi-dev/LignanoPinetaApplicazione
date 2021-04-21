@@ -119,6 +119,7 @@
             this.lblImporto.TabIndex = 9;
             this.lblImporto.Text = "9.999,00";
             this.lblImporto.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.lblImporto.Click += new System.EventHandler(this.lblImporto_Click);
             this.lblImporto.DoubleClick += new System.EventHandler(this.LblImporto_DoubleClick);
             // 
             // lblSconto

@@ -87,6 +87,7 @@ namespace Cassa.Forms.Pers
             this.annullaVenditaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.chiusuraVenditaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.registraResellToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.btnExit = new System.Windows.Forms.Button();
             this.lblAttenzione = new System.Windows.Forms.Label();
             this.dataRepeater1.ItemTemplate.SuspendLayout();
@@ -693,7 +694,8 @@ namespace Cassa.Forms.Pers
             this.stornoIncassoToolStripMenuItem,
             this.esciToolStripMenuItem,
             this.annullamentoPaticaToolStripMenuItem,
-            this.toolStripMenuItem1});
+            this.toolStripMenuItem1,
+            this.registraResellToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(1061, 24);
@@ -766,6 +768,13 @@ namespace Cassa.Forms.Pers
             this.toolStripMenuItem1.Size = new System.Drawing.Size(117, 20);
             this.toolStripMenuItem1.Text = "Stampa Vendita";
             this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
+            // 
+            // registraResellToolStripMenuItem
+            // 
+            this.registraResellToolStripMenuItem.Name = "registraResellToolStripMenuItem";
+            this.registraResellToolStripMenuItem.Size = new System.Drawing.Size(94, 20);
+            this.registraResellToolStripMenuItem.Text = "Registra Resell";
+            this.registraResellToolStripMenuItem.Click += new System.EventHandler(this.registraResellToolStripMenuItem_Click);
             // 
             // btnExit
             // 
@@ -898,5 +907,6 @@ namespace Cassa.Forms.Pers
         private System.Windows.Forms.Label lblAttenzione;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.ToolStripMenuItem registraResellToolStripMenuItem;
     }
 }

@@ -287,5 +287,10 @@ namespace Cassa
         {
 
         }
+
+        private void lblImporto_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
