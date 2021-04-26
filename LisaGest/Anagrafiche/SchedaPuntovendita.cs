@@ -31,6 +31,7 @@ namespace DrBeachAdmin.Anagrafiche
             txtId.DataBindings.Add("text", Punto, "id");
             txtInsegna.DataBindings.Add("text", Punto, "insegna");
             txtIpKube.DataBindings.Add("text", Punto, "ipkube");
+            txtPortaKube.DataBindings.Add("text", Punto, "portakube");
             txtOrarioMezza.DataBindings.Add("text", Punto, "orariomezzagiornata");
             txtIndirizzo.DataBindings.Add("text", Punto, "indirizzo");
             txtCap.DataBindings.Add("text", Punto, "cap");
