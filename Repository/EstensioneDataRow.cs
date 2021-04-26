@@ -341,6 +341,14 @@ namespace Repository
                 p.ID = r["id"].ValoreCampo<int>();
                 p.Insegna = r["insegna"].ValoreCampo<string>();
                 p.IpKube = r["ipkube"].ValoreCampo<string>();
+                try
+                {
+                    p.PortaKube = r["PortaKube"].ValoreCampo<int>();
+                }
+                catch (Exception)
+                {
+                    p.PortaKube = 9100;
+                }
                 p.OrarioMezzaGiornata = r["OrarioMezzaGiornata"].ValoreCampo<DateTime>();
                 p.Indirizzo = r["indirizzo"].ValoreCampo<string>();
                 p.Cap = r["cap"].ValoreCampo<string>();

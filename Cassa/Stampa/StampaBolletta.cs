@@ -355,8 +355,8 @@ namespace Cassa.Stampa
                 {
                     XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
                     ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
-                    ecr.Port = 9100;
-                    StringBuilder sb = new StringBuilder();
+                    ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
+                StringBuilder sb = new StringBuilder();
 
                     titoloUfficio = Program.PuntoVenditaSelezionato.Insegna;
 
@@ -427,7 +427,7 @@ namespace Cassa.Stampa
             {
                 XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
                 ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
-                ecr.Port = 9100;
+                ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
                 StringBuilder sb = new StringBuilder();
                 string titoloUfficio = Program.PuntoVenditaSelezionato.Insegna;
                 sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
@@ -643,7 +643,7 @@ namespace Cassa.Stampa
         {
             XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
             ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
-            ecr.Port = 9100;
+            ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
             StringBuilder sb = new StringBuilder();
             int lenmessaggio = messaggio.Length;
             while (messaggio!="")

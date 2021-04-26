@@ -932,7 +932,7 @@ namespace Cassa.Forms
         {
             XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
             ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
-            ecr.Port = 9100;
+            ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
             ecr.InviaAdECR("1f");
 
         }

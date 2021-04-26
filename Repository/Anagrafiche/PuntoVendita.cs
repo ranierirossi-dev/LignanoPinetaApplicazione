@@ -11,6 +11,7 @@ namespace Repository.Anagrafiche
         public int ID { get; set; }
         public string Insegna { get; set; }
         public string IpKube { get; set; }
+        public int PortaKube { get; set; }
         public DateTime OrarioMezzaGiornata { get; set; }
         public string Indirizzo { get; set; }
         public string Cap { get; set; }
