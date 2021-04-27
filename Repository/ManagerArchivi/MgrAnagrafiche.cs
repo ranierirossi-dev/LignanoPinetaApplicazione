@@ -693,6 +693,7 @@ namespace Repository.ManagerArchivi
                 st += " UPDATE [Anagrafiche].[PuntiVendita] ";
                 st += " SET [INSEGNA] =  @INSEGNA ";
                 st += " ,[IPKUBE] =      @IPKUBE";
+                st += " ,[PORTAKUBE] =   @PORTAKUBE";
                 st += " ,[ORARIOMEZZAGIORNATA] =    @ORARIOMEZZAGIORNATA";
                 st += " ,[INDIRIZZO] =   @INDIRIZZO";
                 st += " ,[CAP] =         @CAP";
@@ -705,6 +706,7 @@ namespace Repository.ManagerArchivi
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("INSEGNA", record.Insegna));
                 lp.Add(new SqlParameter("IPKUBE", record.IpKube));
+                lp.Add(new SqlParameter("PORTAKUBE", record.PortaKube));
                 lp.Add(new SqlParameter("ORARIOMEZZAGIORNATA", record.OrarioMezzaGiornata));
                 lp.Add(new SqlParameter("INDIRIZZO", record.Indirizzo));
                 lp.Add(new SqlParameter("CAP", record.Cap));
@@ -902,11 +904,12 @@ namespace Repository.ManagerArchivi
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Anagrafiche.PuntiVendita (INSEGNA, IPKUBE, ORARIOMEZZAGIORNATA, INDIRIZZO, CAP, LOCALITA, PROVINCIA, STATO, TELEFONO) VALUES (@INSEGNA, @IPKUBE, @ORARIOMEZZAGIORNATA, @INDIRIZZO, @CAP, @LOCALITA, @PROVINCIA, @STATO, @TELEFONO);");
+                sb.Append("INSERT INTO Anagrafiche.PuntiVendita (INSEGNA, IPKUBE, PORTAKUBE, ORARIOMEZZAGIORNATA, INDIRIZZO, CAP, LOCALITA, PROVINCIA, STATO, TELEFONO) VALUES (@INSEGNA, @IPKUBE, @ORARIOMEZZAGIORNATA, @INDIRIZZO, @CAP, @LOCALITA, @PROVINCIA, @STATO, @TELEFONO);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("INSEGNA", record.Insegna));
                 lp.Add(new SqlParameter("IPKUBE", record.IpKube));
+                lp.Add(new SqlParameter("PORTAKUBE", record.PortaKube));
                 lp.Add(new SqlParameter("ORARIOMEZZAGIORNATA", record.OrarioMezzaGiornata));
                 lp.Add(new SqlParameter("INDIRIZZO", record.Indirizzo));
                 lp.Add(new SqlParameter("CAP", record.Cap));

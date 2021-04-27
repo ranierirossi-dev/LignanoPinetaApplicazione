@@ -160,6 +160,7 @@ namespace Cassa.Stampa
 
 
             Program.VerificaEsistenzaTemplate(Path.Combine(ParametriGlobali.PathTemplates, modelName));
+            
             var document = DocumentModel.Load(Path.Combine(ParametriGlobali.PathTemplates, modelName));
 
             // tipo operazione
@@ -268,7 +269,7 @@ namespace Cassa.Stampa
             }
             catch (Exception)
             {
-                return;
+                //return;
             }
 
 
