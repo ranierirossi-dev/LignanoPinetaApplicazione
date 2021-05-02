@@ -281,7 +281,7 @@
             this.AcceptButton = this.btnConferma;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(406, 414);
+            this.ClientSize = new System.Drawing.Size(549, 414);
             this.Controls.Add(this.numBonifico);
             this.Controls.Add(this.numContanti);
             this.Controls.Add(this.label1);

@@ -156,6 +156,7 @@
     <Compile Include="Forms\Pers\EditVendita.designer.cs">
       <DependentUpon>EditVendita.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Pers\ExtraItem.cs" />
     <Compile Include="Forms\Pers\PianoOmbrelloni.cs">
       <SubType>Form</SubType>
     </Compile>

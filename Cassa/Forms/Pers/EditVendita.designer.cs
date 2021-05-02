@@ -39,17 +39,6 @@ namespace Cassa.Forms.Pers
             this.btnCAS014 = new System.Windows.Forms.Button();
             this.btnCAS007 = new System.Windows.Forms.Button();
             this.btnCAS001 = new System.Windows.Forms.Button();
-            this.btnTSH = new System.Windows.Forms.Button();
-            this.btnTSA = new System.Windows.Forms.Button();
-            this.btnTSK = new System.Windows.Forms.Button();
-            this.btnRD142 = new System.Windows.Forms.Button();
-            this.btnRD56 = new System.Windows.Forms.Button();
-            this.btnRD10 = new System.Windows.Forms.Button();
-            this.btnRD5 = new System.Windows.Forms.Button();
-            this.btnRD2 = new System.Windows.Forms.Button();
-            this.btnRD1 = new System.Windows.Forms.Button();
-            this.btnRD02 = new System.Windows.Forms.Button();
-            this.btnBraccialetto = new System.Windows.Forms.Button();
             this.dataRepeater1 = new Microsoft.VisualBasic.PowerPacks.DataRepeater();
             this.infoDettaglio = new Cassa.InfoDettaglioOccupazioneMin();
             this.btnL = new System.Windows.Forms.Button();
@@ -65,7 +54,8 @@ namespace Cassa.Forms.Pers
             this.btnIncassoAltri = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.grpExtra = new System.Windows.Forms.GroupBox();
-            this.button2 = new System.Windows.Forms.Button();
+            this.cboFashion = new System.Windows.Forms.ComboBox();
+            this.cboRicaricaDoccia = new System.Windows.Forms.ComboBox();
             this.button1 = new System.Windows.Forms.Button();
             this.grpAccessori = new System.Windows.Forms.GroupBox();
             this.btnS = new System.Windows.Forms.Button();
@@ -110,9 +100,9 @@ namespace Cassa.Forms.Pers
             this.btnLR.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnLR.BackgroundImage")));
             this.btnLR.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnLR.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLR.Location = new System.Drawing.Point(811, 144);
+            this.btnLR.Location = new System.Drawing.Point(738, 133);
             this.btnLR.Name = "btnLR";
-            this.btnLR.Size = new System.Drawing.Size(100, 99);
+            this.btnLR.Size = new System.Drawing.Size(100, 106);
             this.btnLR.TabIndex = 4;
             this.btnLR.UseVisualStyleBackColor = true;
             this.btnLR.Click += new System.EventHandler(this.btnLR_Click);
@@ -150,9 +140,9 @@ namespace Cassa.Forms.Pers
             this.btnCAS030.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnCAS030.BackgroundImage")));
             this.btnCAS030.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnCAS030.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCAS030.Location = new System.Drawing.Point(77, 59);
+            this.btnCAS030.Location = new System.Drawing.Point(76, 59);
             this.btnCAS030.Name = "btnCAS030";
-            this.btnCAS030.Size = new System.Drawing.Size(70, 32);
+            this.btnCAS030.Size = new System.Drawing.Size(71, 32);
             this.btnCAS030.TabIndex = 3;
             this.btnCAS030.Text = "30";
             this.btnCAS030.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -193,136 +183,14 @@ namespace Cassa.Forms.Pers
             this.btnCAS001.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnCAS001.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCAS001.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.btnCAS001.Location = new System.Drawing.Point(77, 21);
+            this.btnCAS001.Location = new System.Drawing.Point(76, 21);
             this.btnCAS001.Name = "btnCAS001";
-            this.btnCAS001.Size = new System.Drawing.Size(64, 32);
+            this.btnCAS001.Size = new System.Drawing.Size(71, 32);
             this.btnCAS001.TabIndex = 2;
             this.btnCAS001.Text = "1";
             this.btnCAS001.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnCAS001.UseVisualStyleBackColor = true;
             this.btnCAS001.Click += new System.EventHandler(this.btnCAS001_Click);
-            // 
-            // btnTSH
-            // 
-            this.btnTSH.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTSH.Location = new System.Drawing.Point(2, 204);
-            this.btnTSH.Name = "btnTSH";
-            this.btnTSH.Size = new System.Drawing.Size(126, 32);
-            this.btnTSH.TabIndex = 6;
-            this.btnTSH.Text = "BORSA MARE";
-            this.btnTSH.UseVisualStyleBackColor = true;
-            this.btnTSH.Click += new System.EventHandler(this.btnTSH_Click);
-            // 
-            // btnTSA
-            // 
-            this.btnTSA.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTSA.Location = new System.Drawing.Point(68, 273);
-            this.btnTSA.Name = "btnTSA";
-            this.btnTSA.Size = new System.Drawing.Size(60, 35);
-            this.btnTSA.TabIndex = 9;
-            this.btnTSA.Text = "T-Shirt Adulto";
-            this.btnTSA.UseVisualStyleBackColor = true;
-            this.btnTSA.Click += new System.EventHandler(this.btnTSA_Click);
-            // 
-            // btnTSK
-            // 
-            this.btnTSK.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTSK.Location = new System.Drawing.Point(2, 273);
-            this.btnTSK.Name = "btnTSK";
-            this.btnTSK.Size = new System.Drawing.Size(60, 35);
-            this.btnTSK.TabIndex = 8;
-            this.btnTSK.Text = "T-Shirt BIMBO";
-            this.btnTSK.UseVisualStyleBackColor = true;
-            this.btnTSK.Click += new System.EventHandler(this.btnTSK_Click);
-            // 
-            // btnRD142
-            // 
-            this.btnRD142.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD142.Location = new System.Drawing.Point(2, 134);
-            this.btnRD142.Name = "btnRD142";
-            this.btnRD142.Size = new System.Drawing.Size(60, 32);
-            this.btnRD142.TabIndex = 10;
-            this.btnRD142.Text = "RD142";
-            this.btnRD142.UseVisualStyleBackColor = true;
-            this.btnRD142.Click += new System.EventHandler(this.btnRD142_Click);
-            // 
-            // btnRD56
-            // 
-            this.btnRD56.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD56.Location = new System.Drawing.Point(68, 134);
-            this.btnRD56.Name = "btnRD56";
-            this.btnRD56.Size = new System.Drawing.Size(60, 32);
-            this.btnRD56.TabIndex = 7;
-            this.btnRD56.Text = "RD56";
-            this.btnRD56.UseVisualStyleBackColor = true;
-            this.btnRD56.Click += new System.EventHandler(this.btnRD56_Click);
-            // 
-            // btnRD10
-            // 
-            this.btnRD10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD10.Location = new System.Drawing.Point(2, 97);
-            this.btnRD10.Name = "btnRD10";
-            this.btnRD10.Size = new System.Drawing.Size(60, 32);
-            this.btnRD10.TabIndex = 4;
-            this.btnRD10.Text = "RD10";
-            this.btnRD10.UseVisualStyleBackColor = true;
-            this.btnRD10.Click += new System.EventHandler(this.btnRD10_Click);
-            // 
-            // btnRD5
-            // 
-            this.btnRD5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD5.Location = new System.Drawing.Point(68, 97);
-            this.btnRD5.Name = "btnRD5";
-            this.btnRD5.Size = new System.Drawing.Size(60, 32);
-            this.btnRD5.TabIndex = 3;
-            this.btnRD5.Text = "RD5";
-            this.btnRD5.UseVisualStyleBackColor = true;
-            this.btnRD5.Click += new System.EventHandler(this.btnRD5_Click);
-            // 
-            // btnRD2
-            // 
-            this.btnRD2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD2.Location = new System.Drawing.Point(2, 62);
-            this.btnRD2.Name = "btnRD2";
-            this.btnRD2.Size = new System.Drawing.Size(60, 32);
-            this.btnRD2.TabIndex = 2;
-            this.btnRD2.Text = "RD2";
-            this.btnRD2.UseVisualStyleBackColor = true;
-            this.btnRD2.Click += new System.EventHandler(this.btnRD2_Click);
-            // 
-            // btnRD1
-            // 
-            this.btnRD1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD1.Location = new System.Drawing.Point(68, 62);
-            this.btnRD1.Name = "btnRD1";
-            this.btnRD1.Size = new System.Drawing.Size(60, 32);
-            this.btnRD1.TabIndex = 1;
-            this.btnRD1.Text = "RD1";
-            this.btnRD1.UseVisualStyleBackColor = true;
-            this.btnRD1.Click += new System.EventHandler(this.btnRD1_Click);
-            // 
-            // btnRD02
-            // 
-            this.btnRD02.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRD02.Location = new System.Drawing.Point(2, 26);
-            this.btnRD02.Name = "btnRD02";
-            this.btnRD02.Size = new System.Drawing.Size(60, 32);
-            this.btnRD02.TabIndex = 0;
-            this.btnRD02.Text = "RD02";
-            this.btnRD02.UseVisualStyleBackColor = true;
-            this.btnRD02.Click += new System.EventHandler(this.btnRD02_Click);
-            // 
-            // btnBraccialetto
-            // 
-            this.btnBraccialetto.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBraccialetto.Location = new System.Drawing.Point(2, 169);
-            this.btnBraccialetto.Margin = new System.Windows.Forms.Padding(0);
-            this.btnBraccialetto.Name = "btnBraccialetto";
-            this.btnBraccialetto.Size = new System.Drawing.Size(126, 32);
-            this.btnBraccialetto.TabIndex = 5;
-            this.btnBraccialetto.Text = "BRACCIALETTO";
-            this.btnBraccialetto.UseVisualStyleBackColor = true;
-            this.btnBraccialetto.Click += new System.EventHandler(this.btnBraccialetto_Click);
             // 
             // dataRepeater1
             // 
@@ -382,7 +250,7 @@ namespace Cassa.Forms.Pers
             this.tblNominativo.Name = "tblNominativo";
             this.tblNominativo.RowCount = 1;
             this.tblNominativo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblNominativo.Size = new System.Drawing.Size(313, 104);
+            this.tblNominativo.Size = new System.Drawing.Size(447, 93);
             this.tblNominativo.TabIndex = 125;
             // 
             // txtNote
@@ -391,10 +259,10 @@ namespace Cassa.Forms.Pers
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNote.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNote.Location = new System.Drawing.Point(232, 3);
+            this.txtNote.Location = new System.Drawing.Point(330, 3);
             this.txtNote.Multiline = true;
             this.txtNote.Name = "txtNote";
-            this.txtNote.Size = new System.Drawing.Size(78, 98);
+            this.txtNote.Size = new System.Drawing.Size(114, 87);
             this.txtNote.TabIndex = 1;
             // 
             // infoNominativo1
@@ -405,7 +273,7 @@ namespace Cassa.Forms.Pers
             this.infoNominativo1.Location = new System.Drawing.Point(3, 3);
             this.infoNominativo1.Name = "infoNominativo1";
             this.infoNominativo1.NominativoCliente = ((Repository.Anagrafiche.Nominativo)(resources.GetObject("infoNominativo1.NominativoCliente")));
-            this.infoNominativo1.Size = new System.Drawing.Size(223, 98);
+            this.infoNominativo1.Size = new System.Drawing.Size(321, 87);
             this.infoNominativo1.TabIndex = 2;
             this.infoNominativo1.Load += new System.EventHandler(this.infoNominativo1_Load);
             // 
@@ -510,42 +378,40 @@ namespace Cassa.Forms.Pers
             // grpExtra
             // 
             this.grpExtra.BackColor = System.Drawing.Color.LightGreen;
-            this.grpExtra.Controls.Add(this.button2);
+            this.grpExtra.Controls.Add(this.cboFashion);
+            this.grpExtra.Controls.Add(this.cboRicaricaDoccia);
             this.grpExtra.Controls.Add(this.button1);
-            this.grpExtra.Controls.Add(this.btnRD5);
-            this.grpExtra.Controls.Add(this.btnRD10);
-            this.grpExtra.Controls.Add(this.btnBraccialetto);
-            this.grpExtra.Controls.Add(this.btnRD2);
-            this.grpExtra.Controls.Add(this.btnTSK);
-            this.grpExtra.Controls.Add(this.btnTSA);
-            this.grpExtra.Controls.Add(this.btnRD56);
-            this.grpExtra.Controls.Add(this.btnRD142);
-            this.grpExtra.Controls.Add(this.btnRD1);
-            this.grpExtra.Controls.Add(this.btnTSH);
-            this.grpExtra.Controls.Add(this.btnRD02);
             this.grpExtra.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpExtra.Location = new System.Drawing.Point(920, 34);
+            this.grpExtra.Location = new System.Drawing.Point(844, 133);
             this.grpExtra.Name = "grpExtra";
-            this.grpExtra.Size = new System.Drawing.Size(130, 317);
+            this.grpExtra.Size = new System.Drawing.Size(201, 106);
             this.grpExtra.TabIndex = 0;
             this.grpExtra.TabStop = false;
             this.grpExtra.Text = "Extra";
             // 
-            // button2
+            // cboFashion
             // 
-            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(2, 238);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(126, 32);
-            this.button2.TabIndex = 12;
-            this.button2.Text = "TELO MARE";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.cboFashion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboFashion.FormattingEnabled = true;
+            this.cboFashion.Location = new System.Drawing.Point(6, 71);
+            this.cboFashion.Name = "cboFashion";
+            this.cboFashion.Size = new System.Drawing.Size(189, 27);
+            this.cboFashion.TabIndex = 14;
+            // 
+            // cboRicaricaDoccia
+            // 
+            this.cboRicaricaDoccia.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboRicaricaDoccia.FormattingEnabled = true;
+            this.cboRicaricaDoccia.Location = new System.Drawing.Point(6, 38);
+            this.cboRicaricaDoccia.Name = "cboRicaricaDoccia";
+            this.cboRicaricaDoccia.Size = new System.Drawing.Size(189, 27);
+            this.cboRicaricaDoccia.TabIndex = 13;
+            this.cboRicaricaDoccia.SelectedIndexChanged += new System.EventHandler(this.cboRicaricaDoccia_SelectedIndexChanged);
             // 
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(68, 25);
+            this.button1.Location = new System.Drawing.Point(135, 0);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(60, 32);
             this.button1.TabIndex = 11;
@@ -565,9 +431,9 @@ namespace Cassa.Forms.Pers
             this.grpAccessori.Controls.Add(this.btnL);
             this.grpAccessori.Controls.Add(this.btnS);
             this.grpAccessori.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpAccessori.Location = new System.Drawing.Point(599, 249);
+            this.grpAccessori.Location = new System.Drawing.Point(602, 245);
             this.grpAccessori.Name = "grpAccessori";
-            this.grpAccessori.Size = new System.Drawing.Size(315, 102);
+            this.grpAccessori.Size = new System.Drawing.Size(443, 102);
             this.grpAccessori.TabIndex = 1;
             this.grpAccessori.TabStop = false;
             this.grpAccessori.Text = "Accessori";
@@ -589,9 +455,9 @@ namespace Cassa.Forms.Pers
             this.btnProdotti.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnProdotti.BackgroundImage")));
             this.btnProdotti.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnProdotti.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnProdotti.Location = new System.Drawing.Point(601, 144);
+            this.btnProdotti.Location = new System.Drawing.Point(601, 133);
             this.btnProdotti.Name = "btnProdotti";
-            this.btnProdotti.Size = new System.Drawing.Size(204, 99);
+            this.btnProdotti.Size = new System.Drawing.Size(131, 106);
             this.btnProdotti.TabIndex = 0;
             this.btnProdotti.UseVisualStyleBackColor = true;
             this.btnProdotti.Click += new System.EventHandler(this.button2_Click_1);
@@ -861,23 +727,12 @@ namespace Cassa.Forms.Pers
         private InfoNominativo infoNominativo1;
         private System.Windows.Forms.Button btnIncassoCnt;
         private Microsoft.VisualBasic.PowerPacks.DataRepeater dataRepeater1;
-        private System.Windows.Forms.Button btnBraccialetto;
-        private System.Windows.Forms.Button btnRD5;
-        private System.Windows.Forms.Button btnRD2;
-        private System.Windows.Forms.Button btnRD1;
-        private System.Windows.Forms.Button btnRD02;
-        private System.Windows.Forms.Button btnRD142;
-        private System.Windows.Forms.Button btnRD56;
-        private System.Windows.Forms.Button btnRD10;
         private System.Windows.Forms.Button btnCAS142;
         private System.Windows.Forms.Button btnCAS056;
         private System.Windows.Forms.Button btnCAS030;
         private System.Windows.Forms.Button btnCAS014;
         private System.Windows.Forms.Button btnCAS007;
         private System.Windows.Forms.Button btnCAS001;
-        private System.Windows.Forms.Button btnTSH;
-        private System.Windows.Forms.Button btnTSA;
-        private System.Windows.Forms.Button btnTSK;
         private System.Windows.Forms.Button btnLR;
         private InfoDettaglioOccupazioneMin infoDettaglio;
         private System.Windows.Forms.Panel panel1;
@@ -906,7 +761,8 @@ namespace Cassa.Forms.Pers
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.Label lblAttenzione;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.ToolStripMenuItem registraResellToolStripMenuItem;
+        private System.Windows.Forms.ComboBox cboRicaricaDoccia;
+        private System.Windows.Forms.ComboBox cboFashion;
     }
 }

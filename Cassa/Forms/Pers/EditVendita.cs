@@ -117,6 +117,38 @@ namespace Cassa.Forms.Pers
 
             importiVendita1.RichiamaConvenzione += ImportiVendita1_RichiamaConvenzione;
 
+
+
+            cboRicaricaDoccia.Items.Clear();
+            Pacchetto p = new Pacchetto() { Sigla = "- ricarica -", Descrizione = "- ricarica -" };
+            cboRicaricaDoccia.Items.Add(p);
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x=> x.Sigla.ToLower()=="rd02"));
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd1"));
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd2"));
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd5"));
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd10")); 
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd56")); 
+            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd142"));
+            cboRicaricaDoccia.DisplayMember = "Descrizione";
+            cboRicaricaDoccia.ValueMember = "Sigla";
+            cboRicaricaDoccia.SelectedIndex = 0;
+
+            cboFashion.Items.Clear();
+            Pacchetto f = new Pacchetto() { Sigla = "- abbigliamento -", Descrizione = "- abbigliamento -" };
+            cboFashion.Items.Add(f);
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "bra"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsh"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "felpa"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tm"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tmk"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsa"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsk"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsm"));
+            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsmk"));
+            cboFashion.DisplayMember = "Descrizione";
+            cboFashion.ValueMember = "Sigla";
+            cboFashion.SelectedIndex = 0;
+
             try
             {
                 VenditaOriginale = Program.ClassePerOccupazione.GetSingolaVendita(VenditaInAtto.ID);
@@ -187,18 +219,6 @@ namespace Cassa.Forms.Pers
             toolTip.SetToolTip(btnCAS056, "Cassaforte supplementare all'ombrellone.");
             toolTip.SetToolTip(btnCAS142, "Cassaforte supplementare all'ombrellone.");
 
-            toolTip.SetToolTip(btnRD02, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnRD1, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnRD10, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnRD142, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnRD2, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnRD5, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnRD56, "Extra da inserire alla vendita corrente.");
-
-            toolTip.SetToolTip(btnBraccialetto, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnTSA, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnTSH, "Extra da inserire alla vendita corrente.");
-            toolTip.SetToolTip(btnTSK, "Extra da inserire alla vendita corrente.");
 
 
             if (Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetNumeroSaldi(VenditaInAtto.ID) >= 1)
@@ -1131,57 +1151,53 @@ namespace Cassa.Forms.Pers
 
         private void btnBraccialetto_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "bra", "s");
         }
 
         private void btnTSH_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "tsh", "s");
         }
 
         private void btnTSK_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "tsk", "s");
         }
 
         private void btnTSA_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "tsa", "s");
         }
 
         private void btnRD02_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd02", "s");
+            
         }
 
         private void btnRD1_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd1", "s");
+            
         }
 
         private void btnRD2_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd2", "s");
+            
         }
 
         private void btnRD5_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd5", "s");
+            
         }
 
         private void btnRD10_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd10", "s");
+            
         }
 
         private void btnRD56_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd56", "s");
+            
         }
 
         private void btnRD142_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "rd142", "s");
+            
         }
 
         private void btnLR_Click(object sender, EventArgs e)
@@ -1586,7 +1602,6 @@ namespace Cassa.Forms.Pers
 
         private void button2_Click(object sender, EventArgs e)
         {
-            AddExtraAccessorio(VenditaInAtto, "tm", "s");
         }
 
         private void registraResellToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1627,6 +1642,19 @@ namespace Cassa.Forms.Pers
 
             FrmSelectedIncassi(null, new ModalitaIncassoDenaro.IncassiSelezionatiEventArgs() { ListaIncassi = lista });
 
+
+        }
+
+        private void cboRicaricaDoccia_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cboRicaricaDoccia.SelectedIndex == -1) return;
+            if (cboRicaricaDoccia.SelectedIndex == 0) return;
+
+            string codice = ((Pacchetto)cboRicaricaDoccia.SelectedItem).Sigla;
+
+
+            AddExtraAccessorio(VenditaInAtto, codice.ToLower(), "s");
+            cboRicaricaDoccia.SelectedIndex = 0;
 
         }
     }
