@@ -469,6 +469,7 @@
     <Content Include="Media\OmbrellooneECabina.png" />
     <Content Include="Media\People.ico" />
     <Content Include="Media\sdraio gialla.jpg" />
+    <Content Include="Media\Voucher.jpg" />
     <Content Include="parasol_256.ico" />
   </ItemGroup>
   <ItemGroup>

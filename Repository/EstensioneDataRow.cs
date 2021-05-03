@@ -518,6 +518,7 @@ namespace Repository
                 p.ID = r["ID"].ValoreCampo<int>();
                 p.Data = r["data"].ValoreCampo<DateTime>();
                 p.Vendita.ID = r["idvendita"].ValoreCampo<int>();
+                p.CodiceLotteria = r["codicelotteria"].ValoreCampo<string>();
                 p.TipoOperazione = r["tipooperazione"].ValoreCampo<string>();
                 p.TipoIncasso.ID = r["idtipovoce"].ValoreCampo<int>();
                 p.ModalitaIncasso.ID = r["idmodalitaincasso"].ValoreCampo<int>();

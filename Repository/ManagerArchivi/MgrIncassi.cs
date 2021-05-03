@@ -406,9 +406,10 @@ namespace Repository.ManagerArchivi
         {
             try
             {
-                string st = "UPDATE Incassi.VociIncasso SET DATA = @DATA,IDVENDITA = @IDVENDITA,IDTIPOVOCE = @IDTIPOVOCE,TIPOOPERAZIONE=@TIPOOPERAZIONE,IDMODALITAINCASSO=@IDMODALITAINCASSO,IDBUONO = @IDBUONO,IDPUNTOVENDITA=@IDPUNTOVENDITA, IDSETTORE=@IDSETTORE, IMPORTO = @IMPORTO, DebitoInAperturaPratica=@DebitoInAperturaPratica, DebitoInChiusuraPratica = @DebitoInChiusuraPratica,IDOPERATORE = @IDOPERATORE, ANNOTAZIONI=@ANNOTAZIONI WHERE ID=@ID";
+                string st = "UPDATE Incassi.VociIncasso SET DATA = @DATA, CODICELOTTERIA=@CODICELOTTERIA, IDVENDITA = @IDVENDITA,IDTIPOVOCE = @IDTIPOVOCE,TIPOOPERAZIONE=@TIPOOPERAZIONE,IDMODALITAINCASSO=@IDMODALITAINCASSO,IDBUONO = @IDBUONO,IDPUNTOVENDITA=@IDPUNTOVENDITA, IDSETTORE=@IDSETTORE, IMPORTO = @IMPORTO, DebitoInAperturaPratica=@DebitoInAperturaPratica, DebitoInChiusuraPratica = @DebitoInChiusuraPratica,IDOPERATORE = @IDOPERATORE, ANNOTAZIONI=@ANNOTAZIONI WHERE ID=@ID";
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("DATA", record.Data));
+                lp.Add(new SqlParameter("CODICELOTTERIA", record.CodiceLotteria));
                 lp.Add(new SqlParameter("IDVENDITA", record.Vendita.ID));
                 lp.Add(new SqlParameter("IDTIPOVOCE", record.TipoIncasso.ID));
                 lp.Add(new SqlParameter("TIPOOPERAZIONE", record.TipoOperazione));
@@ -494,10 +495,11 @@ namespace Repository.ManagerArchivi
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Incassi.VociIncasso (DATA,IDVENDITA,IDTIPOVOCE,TIPOOPERAZIONE,IDMODALITAINCASSO,IDBUONO,IDPUNTOVENDITA,IDSETTORE,IMPORTO,DebitoInAperturaPratica,DebitoInChiusuraPratica,IDOPERATORE,ANNOTAZIONI,DATAREGISTRAZIONE) VALUES (@DATA,@IDVENDITA,@IDTIPOVOCE,@TIPOOPERAZIONE,@IDMODALITAINCASSO,@IDBUONO,@IDPUNTOVENDITA,@IDSETTORE,@IMPORTO,@DebitoInAperturaPratica,@DebitoInChiusuraPratica,@IDOPERATORE,@ANNOTAZIONI,@DATAREGISTRAZIONE);");
+                sb.Append("INSERT INTO Incassi.VociIncasso (DATA,CODICELOTTERIA,IDVENDITA,IDTIPOVOCE,TIPOOPERAZIONE,IDMODALITAINCASSO,IDBUONO,IDPUNTOVENDITA,IDSETTORE,IMPORTO,DebitoInAperturaPratica,DebitoInChiusuraPratica,IDOPERATORE,ANNOTAZIONI,DATAREGISTRAZIONE) VALUES (@DATA,@CODICELOTTERIA,@IDVENDITA,@IDTIPOVOCE,@TIPOOPERAZIONE,@IDMODALITAINCASSO,@IDBUONO,@IDPUNTOVENDITA,@IDSETTORE,@IMPORTO,@DebitoInAperturaPratica,@DebitoInChiusuraPratica,@IDOPERATORE,@ANNOTAZIONI,@DATAREGISTRAZIONE);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("DATA", record.Data));
+                lp.Add(new SqlParameter("CODICELOTTERIA", record.CodiceLotteria));
                 lp.Add(new SqlParameter("IDVENDITA", record.Vendita.ID));
                 lp.Add(new SqlParameter("IDTIPOVOCE", record.TipoIncasso.ID));
                 lp.Add(new SqlParameter("TIPOOPERAZIONE", record.TipoOperazione));

@@ -1645,7 +1645,7 @@ namespace Cassa.Forms.Pers
 
         }
 
-        private void cboRicaricaDoccia_SelectedIndexChanged(object sender, EventArgs e)
+        private void cboRicaricaDoccia_SelectionChangeCommitted(object sender, EventArgs e)
         {
             if (cboRicaricaDoccia.SelectedIndex == -1) return;
             if (cboRicaricaDoccia.SelectedIndex == 0) return;
@@ -1655,7 +1655,18 @@ namespace Cassa.Forms.Pers
 
             AddExtraAccessorio(VenditaInAtto, codice.ToLower(), "s");
             cboRicaricaDoccia.SelectedIndex = 0;
+        }
 
+        private void cboFashion_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (cboFashion.SelectedIndex == -1) return;
+            if (cboFashion.SelectedIndex == 0) return;
+
+            string codice = ((Pacchetto)cboFashion.SelectedItem).Sigla;
+
+
+            AddExtraAccessorio(VenditaInAtto, codice.ToLower(), "s");
+            cboFashion.SelectedIndex = 0;
         }
     }
 }

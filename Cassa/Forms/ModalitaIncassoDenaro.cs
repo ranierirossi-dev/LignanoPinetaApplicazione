@@ -90,7 +90,8 @@ namespace Cassa.Forms
                     TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower()== TipoIncasso.ToLower()),
                     TipoOperazione = TipoOperazione,
                     PuntoVendita = Program.PuntoVenditaSelezionato,
-                    Settore=Program.SettoreAttivo
+                    Settore=Program.SettoreAttivo,
+                    CodiceLotteria = ""
                 });
             }
             if (Distinta.Pos != 0)
@@ -105,7 +106,8 @@ namespace Cassa.Forms
                     TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
                     TipoOperazione = TipoOperazione,
                     PuntoVendita = Program.PuntoVenditaSelezionato,
-                    Settore = Program.SettoreAttivo
+                    Settore = Program.SettoreAttivo,
+                    CodiceLotteria = txtCodiceLotteria.Text
                 });
             }
             if (Distinta.Assegni != 0)
@@ -120,7 +122,8 @@ namespace Cassa.Forms
                     TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
                     TipoOperazione = TipoOperazione,
                     PuntoVendita = Program.PuntoVenditaSelezionato,
-                    Settore = Program.SettoreAttivo
+                    Settore = Program.SettoreAttivo,
+                    CodiceLotteria = ""
                 });
             }
             if (Distinta.Bonifico != 0)
@@ -135,7 +138,8 @@ namespace Cassa.Forms
                     TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
                     TipoOperazione = TipoOperazione,
                     PuntoVendita = Program.PuntoVenditaSelezionato,
-                    Settore = Program.SettoreAttivo
+                    Settore = Program.SettoreAttivo,
+                    CodiceLotteria = ""
                 });
             }
 

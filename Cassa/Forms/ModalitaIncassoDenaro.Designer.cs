@@ -42,19 +42,29 @@
             this.btnBonifico = new System.Windows.Forms.Button();
             this.numIncasso = new System.Windows.Forms.NumericUpDown();
             this.label2 = new System.Windows.Forms.Label();
+            this.txtCodiceLotteria = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            this.btnVoucher = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.button1 = new System.Windows.Forms.Button();
+            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numTotale)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numBonifico)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numContanti)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numAssegni)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numIncasso)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             this.SuspendLayout();
             // 
             // btnConferma
             // 
-            this.btnConferma.Location = new System.Drawing.Point(222, 347);
+            this.btnConferma.Location = new System.Drawing.Point(222, 491);
             this.btnConferma.Name = "btnConferma";
-            this.btnConferma.Size = new System.Drawing.Size(169, 50);
+            this.btnConferma.Size = new System.Drawing.Size(142, 50);
             this.btnConferma.TabIndex = 2;
             this.btnConferma.Text = "Conferma";
             this.btnConferma.UseVisualStyleBackColor = true;
@@ -77,7 +87,7 @@
             0,
             -2147483648});
             this.numTotale.Name = "numTotale";
-            this.numTotale.Size = new System.Drawing.Size(169, 29);
+            this.numTotale.Size = new System.Drawing.Size(142, 29);
             this.numTotale.TabIndex = 0;
             this.numTotale.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -93,9 +103,6 @@
             // 
             // numBonifico
             // 
-            this.numBonifico.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.numBonifico.DecimalPlaces = 2;
             this.numBonifico.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numBonifico.Location = new System.Drawing.Point(222, 273);
@@ -110,16 +117,13 @@
             0,
             -2147483648});
             this.numBonifico.Name = "numBonifico";
-            this.numBonifico.Size = new System.Drawing.Size(169, 29);
+            this.numBonifico.Size = new System.Drawing.Size(142, 29);
             this.numBonifico.TabIndex = 3;
             this.numBonifico.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.numBonifico.ValueChanged += new System.EventHandler(this.CalcoloQuadratura);
             // 
             // numContanti
             // 
-            this.numContanti.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.numContanti.DecimalPlaces = 2;
             this.numContanti.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numContanti.Location = new System.Drawing.Point(222, 111);
@@ -134,16 +138,13 @@
             0,
             -2147483648});
             this.numContanti.Name = "numContanti";
-            this.numContanti.Size = new System.Drawing.Size(169, 29);
+            this.numContanti.Size = new System.Drawing.Size(142, 29);
             this.numContanti.TabIndex = 0;
             this.numContanti.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.numContanti.ValueChanged += new System.EventHandler(this.CalcoloQuadratura);
             // 
             // numAssegni
             // 
-            this.numAssegni.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.numAssegni.DecimalPlaces = 2;
             this.numAssegni.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numAssegni.Location = new System.Drawing.Point(222, 165);
@@ -158,16 +159,13 @@
             0,
             -2147483648});
             this.numAssegni.Name = "numAssegni";
-            this.numAssegni.Size = new System.Drawing.Size(169, 29);
+            this.numAssegni.Size = new System.Drawing.Size(142, 29);
             this.numAssegni.TabIndex = 1;
             this.numAssegni.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.numAssegni.ValueChanged += new System.EventHandler(this.CalcoloQuadratura);
             // 
             // numPos
             // 
-            this.numPos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.numPos.DecimalPlaces = 2;
             this.numPos.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numPos.Location = new System.Drawing.Point(222, 219);
@@ -182,7 +180,7 @@
             0,
             -2147483648});
             this.numPos.Name = "numPos";
-            this.numPos.Size = new System.Drawing.Size(169, 29);
+            this.numPos.Size = new System.Drawing.Size(142, 29);
             this.numPos.TabIndex = 2;
             this.numPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.numPos.ValueChanged += new System.EventHandler(this.CalcoloQuadratura);
@@ -259,7 +257,7 @@
             0,
             -2147483648});
             this.numIncasso.Name = "numIncasso";
-            this.numIncasso.Size = new System.Drawing.Size(169, 29);
+            this.numIncasso.Size = new System.Drawing.Size(142, 29);
             this.numIncasso.TabIndex = 1;
             this.numIncasso.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -276,12 +274,123 @@
             this.label2.TabIndex = 5;
             this.label2.Text = "Incasso:";
             // 
+            // txtCodiceLotteria
+            // 
+            this.txtCodiceLotteria.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCodiceLotteria.Location = new System.Drawing.Point(370, 219);
+            this.txtCodiceLotteria.Name = "txtCodiceLotteria";
+            this.txtCodiceLotteria.Size = new System.Drawing.Size(170, 29);
+            this.txtCodiceLotteria.TabIndex = 17;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(371, 200);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(133, 13);
+            this.label3.TabIndex = 18;
+            this.label3.Text = "Lotteria degli scontrini";
+            // 
+            // numericUpDown1
+            // 
+            this.numericUpDown1.DecimalPlaces = 2;
+            this.numericUpDown1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numericUpDown1.Location = new System.Drawing.Point(222, 331);
+            this.numericUpDown1.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numericUpDown1.Minimum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            -2147483648});
+            this.numericUpDown1.Name = "numericUpDown1";
+            this.numericUpDown1.Size = new System.Drawing.Size(142, 29);
+            this.numericUpDown1.TabIndex = 19;
+            this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // btnVoucher
+            // 
+            this.btnVoucher.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnVoucher.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnVoucher.Image = ((System.Drawing.Image)(resources.GetObject("btnVoucher.Image")));
+            this.btnVoucher.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnVoucher.Location = new System.Drawing.Point(12, 321);
+            this.btnVoucher.Name = "btnVoucher";
+            this.btnVoucher.Size = new System.Drawing.Size(189, 52);
+            this.btnVoucher.TabIndex = 20;
+            this.btnVoucher.Text = "Voucher";
+            this.btnVoucher.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnVoucher.UseVisualStyleBackColor = true;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(371, 311);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(90, 13);
+            this.label4.TabIndex = 22;
+            this.label4.Text = "Lista vouchers";
+            // 
+            // textBox2
+            // 
+            this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox2.Location = new System.Drawing.Point(370, 330);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(170, 29);
+            this.textBox2.TabIndex = 21;
+            // 
+            // button1
+            // 
+            this.button1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.Location = new System.Drawing.Point(12, 379);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(189, 52);
+            this.button1.TabIndex = 23;
+            this.button1.Text = "Ingressi";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button1.UseVisualStyleBackColor = true;
+            // 
+            // textBox3
+            // 
+            this.textBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox3.Location = new System.Drawing.Point(370, 389);
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(170, 29);
+            this.textBox3.TabIndex = 24;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(367, 373);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(92, 13);
+            this.label5.TabIndex = 25;
+            this.label5.Text = "Codice plafond";
+            // 
             // ModalitaIncassoDenaro
             // 
             this.AcceptButton = this.btnConferma;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(549, 414);
+            this.ClientSize = new System.Drawing.Size(581, 553);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.textBox3);
+            this.Controls.Add(this.button1);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.numericUpDown1);
+            this.Controls.Add(this.btnVoucher);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.txtCodiceLotteria);
             this.Controls.Add(this.numBonifico);
             this.Controls.Add(this.numContanti);
             this.Controls.Add(this.label1);
@@ -306,6 +415,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numAssegni)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numIncasso)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -326,5 +436,14 @@
         private System.Windows.Forms.Button btnAssegni;
         private System.Windows.Forms.Button btnPos;
         private System.Windows.Forms.Button btnBonifico;
+        private System.Windows.Forms.TextBox txtCodiceLotteria;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.Button btnVoucher;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.Label label5;
     }
 }

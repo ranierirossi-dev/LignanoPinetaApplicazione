@@ -17,6 +17,7 @@ namespace Repository.Incassi
         public PuntoVendita PuntoVendita { get; set; }
         public Settore Settore { get; set; }
         public Buono Buono { get; set; }
+        public string CodiceLotteria { get; set; }
         public decimal Importo { get; set; }
         public decimal DebitoInAperturaPratica { get; set; }
         public decimal DebitoInChiusuraPratica { get; set; }
@@ -41,6 +42,7 @@ namespace Repository.Incassi
             Settore = new Settore();
             Buono = new Buono();
             Annotazioni = "";
+            CodiceLotteria = "";
         }
         public int CompareTo(Incasso other)
         {
