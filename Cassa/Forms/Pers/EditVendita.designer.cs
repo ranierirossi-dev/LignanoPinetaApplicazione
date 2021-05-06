@@ -397,6 +397,7 @@ namespace Cassa.Forms.Pers
             this.cboFashion.Name = "cboFashion";
             this.cboFashion.Size = new System.Drawing.Size(189, 27);
             this.cboFashion.TabIndex = 14;
+            this.cboFashion.SelectedIndexChanged += new System.EventHandler(this.cboFashion_SelectedIndexChanged);
             this.cboFashion.SelectionChangeCommitted += new System.EventHandler(this.cboFashion_SelectionChangeCommitted);
             // 
             // cboRicaricaDoccia

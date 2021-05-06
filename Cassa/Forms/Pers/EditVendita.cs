@@ -1664,9 +1664,13 @@ namespace Cassa.Forms.Pers
 
             string codice = ((Pacchetto)cboFashion.SelectedItem).Sigla;
 
-
             AddExtraAccessorio(VenditaInAtto, codice.ToLower(), "s");
             cboFashion.SelectedIndex = 0;
+        }
+
+        private void cboFashion_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

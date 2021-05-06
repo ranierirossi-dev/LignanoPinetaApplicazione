@@ -311,6 +311,7 @@
             this.numericUpDown1.Size = new System.Drawing.Size(142, 29);
             this.numericUpDown1.TabIndex = 19;
             this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.numericUpDown1.Visible = false;
             // 
             // btnVoucher
             // 
@@ -325,6 +326,7 @@
             this.btnVoucher.Text = "Voucher";
             this.btnVoucher.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnVoucher.UseVisualStyleBackColor = true;
+            this.btnVoucher.Visible = false;
             // 
             // label4
             // 
@@ -335,6 +337,7 @@
             this.label4.Size = new System.Drawing.Size(90, 13);
             this.label4.TabIndex = 22;
             this.label4.Text = "Lista vouchers";
+            this.label4.Visible = false;
             // 
             // textBox2
             // 
@@ -343,6 +346,7 @@
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(170, 29);
             this.textBox2.TabIndex = 21;
+            this.textBox2.Visible = false;
             // 
             // button1
             // 
@@ -357,6 +361,7 @@
             this.button1.Text = "Ingressi";
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Visible = false;
             // 
             // textBox3
             // 
@@ -365,6 +370,7 @@
             this.textBox3.Name = "textBox3";
             this.textBox3.Size = new System.Drawing.Size(170, 29);
             this.textBox3.TabIndex = 24;
+            this.textBox3.Visible = false;
             // 
             // label5
             // 
@@ -375,6 +381,7 @@
             this.label5.Size = new System.Drawing.Size(92, 13);
             this.label5.TabIndex = 25;
             this.label5.Text = "Codice plafond";
+            this.label5.Visible = false;
             // 
             // ModalitaIncassoDenaro
             // 
