@@ -23,6 +23,7 @@ using GemBox.Document;
 using Microsoft.VisualBasic;
 using Cassa.Eventi;
 using Cassa.Forms.Temp;
+using Repository.Incassi;
 
 namespace Cassa.Forms
 {
@@ -281,8 +282,6 @@ namespace Cassa.Forms
                         x.Insegna = $"{x.Insegna}+";
                         x.Insegna2 = $"{x.Insegna2}+";
                     }
-
-
                 });
 
 
@@ -509,6 +508,21 @@ namespace Cassa.Forms
                 e.Posto = attualizzato;
             }
 
+            /// REGOLA DEI POSTI VOUCHER
+            /// SE NELLE PRIME 3 FILE, ALLORA METTO TUTTO OCCUPATO
+            /// 
+            if (lblVoucherAttivo.Text != "")
+            {
+                if (e.Posto.Riga > 0 && e.Posto.Riga <= 3)
+                {
+                    MessageBox.Show("Attenzione, posto non vendibile con un voucher...", "Dr-Beach", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    DisegnaSingoloSettore(Program.SettoreAttivo);
+                    return;
+                }
+            }
+            /////////////////////////////////////////////////////////////
+
+
             if (!original.Occupato && attualizzato.Occupato)
             {
                 MessageBox.Show("Attenzione, posto appena venduto da altri..", "Dr-Beach", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -658,7 +672,7 @@ namespace Cassa.Forms
                 nuovaVendita.TariffaRilevata = 0;
                 nuovaVendita.Sconto = 0;
                 nuovaVendita.Annotazioni = "";
-
+                nuovaVendita.Voucher = lblVoucherAttivo.Text;
 
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(nuovaVendita);
 
@@ -771,6 +785,7 @@ namespace Cassa.Forms
         #region gestione della data
         private void BtnGiornoClick(object sender, EventArgs e)
         {
+            lblVoucherAttivo.Text = "";
             if (DateTime.Today.Date < Program.configFile.InizioStagione)
             {
                 dtaDal.Value = Program.configFile.InizioStagione;
@@ -810,7 +825,7 @@ namespace Cassa.Forms
 
         private void btnPeriodo_Click(object sender, EventArgs e)
         {
-
+            lblVoucherAttivo.Text = "";
 
             string strInputDal = Microsoft.VisualBasic.Interaction.InputBox("Inserire data INIZIALE.", "Visualizza periodo", dtaDal.Value.ToShortDateString());
             if (strInputDal == "") return;
@@ -865,6 +880,7 @@ namespace Cassa.Forms
 
         private void button1_Click_2(object sender, EventArgs e)
         {
+            lblVoucherAttivo.Text = "";
             DateTime iniziostagione = Program.configFile.InizioStagione;
 
            if (iniziostagione < DateTime.Today.Date)
@@ -950,6 +966,7 @@ namespace Cassa.Forms
 
         private void btnLg_Click(object sender, EventArgs e)
         {
+            lblVoucherAttivo.Text = "";
             OperazioneVendita(null, null);
         }
 
@@ -1390,6 +1407,31 @@ namespace Cassa.Forms
         {
             ListaFatture frm = new ListaFatture();
             frm.Show();
+
+        }
+
+        private void btnGetVoucher_Click(object sender, EventArgs e)
+        {
+            string codiceVoucher = Microsoft.VisualBasic.Interaction.InputBox("Inserire codice del voucher.", "Info voucher", "");
+            if (codiceVoucher == "") return;
+
+            Voucher voucher = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(codiceVoucher);
+            if (voucher.Valido)
+            {
+                dtaDal.Value = voucher.Dal;
+                DataFinePeriodo = voucher.Al;
+                lblVoucherAttivo.Text = voucher.Codice;
+                EventoRefreshSettore(null, EventArgs.Empty);
+            }
+            else
+            {
+                lblVoucherAttivo.Text = "";
+            }
+
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
 
         }
     }

@@ -21,6 +21,30 @@ namespace Repository.ManagerArchivi
             conn = new Crud.ConnessioneSql(sb.ConnectionString);
         }
 
+        public Voucher GetInfoVoucher(string codice)
+        {
+
+            DataTable dt = conn.GetDatasetFromStored("GetVoucherFromCode", new List<SqlParameter>() { new SqlParameter("codice",codice) }).Tables[0];
+
+            Voucher v = new Voucher();
+
+            if (dt.Rows.Count > 0)
+            {
+                v.Codice = dt.Rows[0]["Codice"].ToString();
+                v.Dal = dt.Rows[0]["Dal"].ValoreCampo<DateTime>();
+                v.Al = dt.Rows[0]["Al"].ValoreCampo<DateTime>();
+                v.Valido = dt.Rows[0]["valido"].ValoreCampo<bool>();
+            }
+            else
+            {
+                v.Codice = dt.Rows[0]["Codice"].ToString();
+                v.Dal = DateTime.Today;
+                v.Al = DateTime.Today;
+                v.Valido = false;
+            }
+            return v;
+        }
+
         public List<ItemChiusura> GetChiusura(int IDPuntoVendita, DateTime data)
         {
             List<SqlParameter> listaparametri = new List<SqlParameter>();

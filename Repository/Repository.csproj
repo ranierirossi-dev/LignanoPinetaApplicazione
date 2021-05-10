@@ -73,6 +73,7 @@
     <Compile Include="Fatture\FatturaTesta.cs" />
     <Compile Include="Incassi\IncassoToDettagli.cs" />
     <Compile Include="Incassi\ItemChiusura.cs" />
+    <Compile Include="Incassi\Voucher.cs" />
     <Compile Include="Listini\Listino.cs" />
     <Compile Include="Listini\ValoriGrigliaTariffe.cs" />
     <Compile Include="ManagerArchivi\ClasseFatturazione.cs" />

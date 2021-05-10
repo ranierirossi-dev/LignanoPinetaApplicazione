@@ -31,11 +31,12 @@ namespace Cassa.Forms
             public decimal Assegni { get; set; }
             public decimal Pos { get; set; }
             public decimal Bonifico { get; set; }
+            public decimal Voucher { get; set; }
             public decimal Quadratura 
             {
                 get
                 {
-                    return TotaleDaIncassare - Contanti - Assegni - Pos - Bonifico;
+                    return TotaleDaIncassare - Contanti - Assegni - Pos - Bonifico - Voucher;
                 }
             }
         }
@@ -48,6 +49,8 @@ namespace Cassa.Forms
             Distinta.Assegni = numAssegni.Value;
             Distinta.Pos = numPos.Value;
             Distinta.Bonifico = numBonifico.Value;
+            Distinta.Voucher = numVoucher.Value;
+
             numIncasso.Value = Distinta.Quadratura;
         }
 
@@ -143,6 +146,24 @@ namespace Cassa.Forms
                 });
             }
 
+            if (txtVoucher.Text != "" || Distinta.Voucher != 0)
+            {
+                lista.Add(new Incasso()
+                {
+                    Vendita = VenditaInAtto,
+                    Data = DateTime.Today.Date,
+                    Importo = Distinta.Bonifico,
+                    Operatore = Program.OperatoreAttivo,
+                    ModalitaIncasso = Program.ProxyProgramma.ModalitaIncasso.Find(x => x.Descrizione.ToLower() == "voucher"),
+                    TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
+                    TipoOperazione = TipoOperazione,
+                    PuntoVendita = Program.PuntoVenditaSelezionato,
+                    Settore = Program.SettoreAttivo,
+                    CodiceLotteria = ""
+                });
+            }
+
+
             SelectedIncassi?.Invoke(this, new IncassiSelezionatiEventArgs() { ListaIncassi = lista });
 
             Close();
@@ -171,6 +192,14 @@ namespace Cassa.Forms
         {
             numBonifico.Value = numIncasso.Value;
             numIncasso.Value = Distinta.Quadratura;
+        }
+
+        private void btnVoucher_Click(object sender, EventArgs e)
+        {
+            // verifica della validità del voucher
+            numVoucher.Value = numIncasso.Value;
+            numIncasso.Value = Distinta.Quadratura;
+
         }
     }
 }

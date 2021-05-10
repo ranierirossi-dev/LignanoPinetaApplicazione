@@ -71,6 +71,7 @@ namespace Cassa.Forms
             this.statisticheToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.peekColorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fatturazioneToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.archivioFattureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.convenzioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.convenzioneStagionaleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.modalitàNormaleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -93,7 +94,8 @@ namespace Cassa.Forms
             this.lblDensita = new System.Windows.Forms.Label();
             this.gridPostoImg1 = new Cassa.GridPostoImg();
             this.gridPostoImg2 = new Cassa.GridPostoImg();
-            this.archivioFattureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnGetVoucher = new System.Windows.Forms.Button();
+            this.lblVoucherAttivo = new System.Windows.Forms.Label();
             this.tabSettori.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -131,6 +133,7 @@ namespace Cassa.Forms
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "tabPage1";
             this.tabPage1.UseVisualStyleBackColor = true;
+            this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
             // 
             // tabPage2
             // 
@@ -229,7 +232,7 @@ namespace Cassa.Forms
             this.btnPeriodo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPeriodo.Location = new System.Drawing.Point(449, 26);
             this.btnPeriodo.Name = "btnPeriodo";
-            this.btnPeriodo.Size = new System.Drawing.Size(97, 35);
+            this.btnPeriodo.Size = new System.Drawing.Size(87, 35);
             this.btnPeriodo.TabIndex = 43;
             this.btnPeriodo.Text = "Periodo";
             this.btnPeriodo.UseVisualStyleBackColor = true;
@@ -270,7 +273,7 @@ namespace Cassa.Forms
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(552, 27);
+            this.button1.Location = new System.Drawing.Point(584, 27);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(113, 35);
             this.button1.TabIndex = 52;
@@ -283,7 +286,7 @@ namespace Cassa.Forms
             this.lblPostoX.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPostoX.Location = new System.Drawing.Point(12, 66);
             this.lblPostoX.Name = "lblPostoX";
-            this.lblPostoX.Size = new System.Drawing.Size(622, 17);
+            this.lblPostoX.Size = new System.Drawing.Size(519, 17);
             this.lblPostoX.TabIndex = 53;
             this.lblPostoX.Text = "...";
             // 
@@ -301,10 +304,10 @@ namespace Cassa.Forms
             // btnLg
             // 
             this.btnLg.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLg.Location = new System.Drawing.Point(668, 27);
+            this.btnLg.Location = new System.Drawing.Point(700, 27);
             this.btnLg.Margin = new System.Windows.Forms.Padding(0);
             this.btnLg.Name = "btnLg";
-            this.btnLg.Size = new System.Drawing.Size(120, 35);
+            this.btnLg.Size = new System.Drawing.Size(88, 35);
             this.btnLg.TabIndex = 44;
             this.btnLg.Text = "VENDITA";
             this.btnLg.UseVisualStyleBackColor = true;
@@ -312,6 +315,7 @@ namespace Cassa.Forms
             // 
             // menuStrip1
             // 
+            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.stampeToolStripMenuItem,
             this.cHIUSURAToolStripMenuItem,
@@ -429,14 +433,14 @@ namespace Cassa.Forms
             this.cercaToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("cercaToolStripMenuItem.Image")));
             this.cercaToolStripMenuItem.Name = "cercaToolStripMenuItem";
             this.cercaToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F3;
-            this.cercaToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
+            this.cercaToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
             this.cercaToolStripMenuItem.Text = "Cerca";
             this.cercaToolStripMenuItem.Click += new System.EventHandler(this.cercaToolStripMenuItem_Click);
             // 
             // pianoOmbrelloniToolStripMenuItem
             // 
             this.pianoOmbrelloniToolStripMenuItem.Name = "pianoOmbrelloniToolStripMenuItem";
-            this.pianoOmbrelloniToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
+            this.pianoOmbrelloniToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
             this.pianoOmbrelloniToolStripMenuItem.Text = "Piano ombrelloni";
             this.pianoOmbrelloniToolStripMenuItem.Click += new System.EventHandler(this.pianoOmbrelloniToolStripMenuItem_Click);
             // 
@@ -444,30 +448,37 @@ namespace Cassa.Forms
             // 
             this.unioneDiDueVenditeToolStripMenuItem.Name = "unioneDiDueVenditeToolStripMenuItem";
             this.unioneDiDueVenditeToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.U)));
-            this.unioneDiDueVenditeToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
+            this.unioneDiDueVenditeToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
             this.unioneDiDueVenditeToolStripMenuItem.Text = "Unione di due vendite";
             this.unioneDiDueVenditeToolStripMenuItem.Click += new System.EventHandler(this.unioneDiDueVenditeToolStripMenuItem_Click);
             // 
             // statisticheToolStripMenuItem
             // 
             this.statisticheToolStripMenuItem.Name = "statisticheToolStripMenuItem";
-            this.statisticheToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
+            this.statisticheToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
             this.statisticheToolStripMenuItem.Text = "Statistiche";
             this.statisticheToolStripMenuItem.Click += new System.EventHandler(this.statisticheToolStripMenuItem_Click);
             // 
             // peekColorToolStripMenuItem
             // 
             this.peekColorToolStripMenuItem.Name = "peekColorToolStripMenuItem";
-            this.peekColorToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
+            this.peekColorToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
             this.peekColorToolStripMenuItem.Text = "Peek Color";
             this.peekColorToolStripMenuItem.Click += new System.EventHandler(this.peekColorToolStripMenuItem_Click);
             // 
             // fatturazioneToolStripMenuItem
             // 
             this.fatturazioneToolStripMenuItem.Name = "fatturazioneToolStripMenuItem";
-            this.fatturazioneToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
+            this.fatturazioneToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
             this.fatturazioneToolStripMenuItem.Text = "Fatturazione";
             this.fatturazioneToolStripMenuItem.Click += new System.EventHandler(this.fatturazioneToolStripMenuItem_Click);
+            // 
+            // archivioFattureToolStripMenuItem
+            // 
+            this.archivioFattureToolStripMenuItem.Name = "archivioFattureToolStripMenuItem";
+            this.archivioFattureToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.archivioFattureToolStripMenuItem.Text = "Archivio Fatture";
+            this.archivioFattureToolStripMenuItem.Click += new System.EventHandler(this.archivioFattureToolStripMenuItem_Click);
             // 
             // convenzioniToolStripMenuItem
             // 
@@ -595,7 +606,7 @@ namespace Cassa.Forms
             this.stampaVenditeDaInternetToolStripMenuItem,
             this.scontrinoLiberoToolStripMenuItem});
             this.rTToolStripMenuItem.Name = "rTToolStripMenuItem";
-            this.rTToolStripMenuItem.Size = new System.Drawing.Size(39, 20);
+            this.rTToolStripMenuItem.Size = new System.Drawing.Size(38, 20);
             this.rTToolStripMenuItem.Text = "R.T.";
             // 
             // stampaVenditeDaInternetToolStripMenuItem
@@ -667,16 +678,31 @@ namespace Cassa.Forms
             this.gridPostoImg2.TipoInformazione = null;
             this.gridPostoImg2.VenditaDaEvidenziare = null;
             // 
-            // archivioFattureToolStripMenuItem
+            // btnGetVoucher
             // 
-            this.archivioFattureToolStripMenuItem.Name = "archivioFattureToolStripMenuItem";
-            this.archivioFattureToolStripMenuItem.Size = new System.Drawing.Size(241, 22);
-            this.archivioFattureToolStripMenuItem.Text = "Archivio Fatture";
-            this.archivioFattureToolStripMenuItem.Click += new System.EventHandler(this.archivioFattureToolStripMenuItem_Click);
+            this.btnGetVoucher.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGetVoucher.Location = new System.Drawing.Point(542, 26);
+            this.btnGetVoucher.Name = "btnGetVoucher";
+            this.btnGetVoucher.Size = new System.Drawing.Size(36, 35);
+            this.btnGetVoucher.TabIndex = 58;
+            this.btnGetVoucher.Text = "V";
+            this.btnGetVoucher.UseVisualStyleBackColor = true;
+            this.btnGetVoucher.Click += new System.EventHandler(this.btnGetVoucher_Click);
+            // 
+            // lblVoucherAttivo
+            // 
+            this.lblVoucherAttivo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVoucherAttivo.Location = new System.Drawing.Point(539, 64);
+            this.lblVoucherAttivo.Name = "lblVoucherAttivo";
+            this.lblVoucherAttivo.Size = new System.Drawing.Size(158, 19);
+            this.lblVoucherAttivo.TabIndex = 59;
+            this.lblVoucherAttivo.Text = "...";
             // 
             // ViewMappaGiornaliera
             // 
             this.ClientSize = new System.Drawing.Size(1086, 539);
+            this.Controls.Add(this.lblVoucherAttivo);
+            this.Controls.Add(this.btnGetVoucher);
             this.Controls.Add(this.lblDensita);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.lblVenditaX);
@@ -775,6 +801,8 @@ namespace Cassa.Forms
         private System.Windows.Forms.ToolStripMenuItem scontrinoLiberoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem fatturazioneToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem archivioFattureToolStripMenuItem;
+        private System.Windows.Forms.Button btnGetVoucher;
+        private System.Windows.Forms.Label lblVoucherAttivo;
     }
 }
 

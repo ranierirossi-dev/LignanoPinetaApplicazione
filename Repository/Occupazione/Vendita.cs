@@ -92,6 +92,8 @@ namespace Repository.Occupazione
 
         public List<Incasso> Incassi { get; set; }
 
+        public string Voucher { get; set; }
+
         public Vendita()
         {
 
@@ -115,6 +117,8 @@ namespace Repository.Occupazione
 
             OperatoreStorno = new Operatore() { ID = 0 };
             DataOraOperazioneStorno = new DateTime(1899, 12, 31);
+
+            Voucher = "";
         }
 
         /// <summary>
