@@ -435,6 +435,8 @@ namespace Cassa.Stampa
                     sb.Append(ecr.PagamentoCartaElettronica());
                 }
 
+
+
                 if (stampareScontrino)
                 {
                     if (ecr.Server != "1.1.1.1")
