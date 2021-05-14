@@ -407,6 +407,14 @@ namespace Cassa.Stampa
 
 
                 Incasso incasso = vendita.Incassi.OrderByDescending(x => x.ID).First();
+
+                bool stampareScontrino = true;
+
+                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
+                {
+                    stampareScontrino = false;
+                }
+
                 if (incasso.ModalitaIncasso.Descrizione.ToLower() == "contanti")
                 {
                     sb.Append(ecr.PagamentoContanti());
@@ -427,13 +435,16 @@ namespace Cassa.Stampa
                     sb.Append(ecr.PagamentoCartaElettronica());
                 }
 
-                if (ecr.Server != "1.1.1.1")
+                if (stampareScontrino)
                 {
-                    ecr.InviaAdECR(sb.ToString());
-                    Thread.Sleep(2000);
-                    sb.Clear();
-                    sb.Append(ecr.PagamentoContanti());
-                    ecr.InviaAdECR(sb.ToString());
+                    if (ecr.Server != "1.1.1.1")
+                    {
+                        ecr.InviaAdECR(sb.ToString());
+                        Thread.Sleep(2000);
+                        sb.Clear();
+                        sb.Append(ecr.PagamentoContanti());
+                        ecr.InviaAdECR(sb.ToString());
+                    }
                 }
             }
             //}

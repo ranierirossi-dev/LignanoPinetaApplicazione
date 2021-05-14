@@ -234,7 +234,16 @@ namespace Cassa.Forms
 
         private void textBox3_TextChanged(object sender, EventArgs e)
         {
-
+            if (txtPack.Text == "")
+            {
+                if (numPack.Value!=0)
+                    btnPack_Click(null, null);
+            }
+            else
+            {
+                if (numPack.Value==0)
+                    btnPack_Click(null, null);
+            }
         }
 
         private void btnPack_Click(object sender, EventArgs e)
