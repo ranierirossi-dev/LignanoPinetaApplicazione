@@ -32,11 +32,13 @@ namespace Cassa.Forms
             public decimal Pos { get; set; }
             public decimal Bonifico { get; set; }
             public decimal Voucher { get; set; }
+            public decimal Pack { get; set; }
+
             public decimal Quadratura 
             {
                 get
                 {
-                    return TotaleDaIncassare - Contanti - Assegni - Pos - Bonifico - Voucher;
+                    return TotaleDaIncassare - Contanti - Assegni - Pos - Bonifico - Voucher - Pack;
                 }
             }
         }
@@ -50,6 +52,7 @@ namespace Cassa.Forms
             Distinta.Pos = numPos.Value;
             Distinta.Bonifico = numBonifico.Value;
             Distinta.Voucher = numVoucher.Value;
+            Distinta.Pack = numPack.Value;
 
             numIncasso.Value = Distinta.Quadratura;
         }
@@ -152,9 +155,10 @@ namespace Cassa.Forms
                 {
                     Vendita = VenditaInAtto,
                     Data = DateTime.Today.Date,
-                    Importo = Distinta.Bonifico,
+                    Importo = Distinta.Voucher,
                     Operatore = Program.OperatoreAttivo,
                     ModalitaIncasso = Program.ProxyProgramma.ModalitaIncasso.Find(x => x.Descrizione.ToLower() == "voucher"),
+                    Voucher = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(txtVoucher.Text),
                     TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
                     TipoOperazione = TipoOperazione,
                     PuntoVendita = Program.PuntoVenditaSelezionato,
@@ -163,6 +167,32 @@ namespace Cassa.Forms
                 });
             }
 
+            if (txtPack.Text != "" || Distinta.Pack != 0)
+            {
+                /// verifica del numero ingressi
+                /// 
+                Pack p = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(txtPack.Text);
+                if (p.Usati >= p.Ingressi)
+                {
+                    MessageBox.Show("Pack esaurito, operazione impossibile", "incasso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                lista.Add(new Incasso()
+                {
+                    Vendita = VenditaInAtto,
+                    Data = DateTime.Today.Date,
+                    Importo = Distinta.Pack,
+                    Operatore = Program.OperatoreAttivo,
+                    ModalitaIncasso = Program.ProxyProgramma.ModalitaIncasso.Find(x => x.Descrizione.ToLower() == "pack"),
+                    Pack = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(txtPack.Text),
+                    TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
+                    TipoOperazione = TipoOperazione,
+                    PuntoVendita = Program.PuntoVenditaSelezionato,
+                    Settore = Program.SettoreAttivo,
+                    CodiceLotteria = ""
+                });
+            }
 
             SelectedIncassi?.Invoke(this, new IncassiSelezionatiEventArgs() { ListaIncassi = lista });
 
@@ -207,9 +237,10 @@ namespace Cassa.Forms
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnPack_Click(object sender, EventArgs e)
         {
-            string codicePack = Microsoft.VisualBasic.Interaction.InputBox("Inserire codice pack.", "Info pack", "");
+            numPack.Value = numIncasso.Value;
+            numIncasso.Value = Distinta.Quadratura;
         }
     }
 }

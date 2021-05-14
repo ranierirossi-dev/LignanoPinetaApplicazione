@@ -18,6 +18,7 @@ namespace Repository.Incassi
         public Settore Settore { get; set; }
         public Buono Buono { get; set; }
         public Voucher Voucher { get; set; }
+        public Pack Pack { get; set; }
         public string CodiceLotteria { get; set; }
         public decimal Importo { get; set; }
         public decimal DebitoInAperturaPratica { get; set; }
@@ -43,6 +44,7 @@ namespace Repository.Incassi
             Settore = new Settore();
             Buono = new Buono();
             Voucher = new Voucher();
+            Pack = new Pack();
             Annotazioni = "";
             CodiceLotteria = "";
         }

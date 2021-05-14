@@ -48,9 +48,10 @@
             this.btnVoucher = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.txtVoucher = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.btnPack = new System.Windows.Forms.Button();
+            this.txtPack = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.numPack = new System.Windows.Forms.NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)(this.numTotale)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numBonifico)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numContanti)).BeginInit();
@@ -58,6 +59,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numPos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numIncasso)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numVoucher)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numPack)).BeginInit();
             this.SuspendLayout();
             // 
             // btnConferma
@@ -311,6 +313,7 @@
             this.numVoucher.Size = new System.Drawing.Size(142, 29);
             this.numVoucher.TabIndex = 19;
             this.numVoucher.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.numVoucher.ValueChanged += new System.EventHandler(this.CalcoloQuadratura);
             // 
             // btnVoucher
             // 
@@ -345,29 +348,29 @@
             this.txtVoucher.Size = new System.Drawing.Size(170, 29);
             this.txtVoucher.TabIndex = 21;
             // 
-            // button1
+            // btnPack
             // 
-            this.button1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(12, 379);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(189, 52);
-            this.button1.TabIndex = 23;
-            this.button1.Text = "Ingressi";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.btnPack.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnPack.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPack.Image = ((System.Drawing.Image)(resources.GetObject("btnPack.Image")));
+            this.btnPack.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPack.Location = new System.Drawing.Point(12, 379);
+            this.btnPack.Name = "btnPack";
+            this.btnPack.Size = new System.Drawing.Size(189, 52);
+            this.btnPack.TabIndex = 23;
+            this.btnPack.Text = "Ingressi";
+            this.btnPack.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnPack.UseVisualStyleBackColor = true;
+            this.btnPack.Click += new System.EventHandler(this.btnPack_Click);
             // 
-            // textBox3
+            // txtPack
             // 
-            this.textBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox3.Location = new System.Drawing.Point(370, 389);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(170, 29);
-            this.textBox3.TabIndex = 24;
-            this.textBox3.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
+            this.txtPack.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPack.Location = new System.Drawing.Point(370, 389);
+            this.txtPack.Name = "txtPack";
+            this.txtPack.Size = new System.Drawing.Size(170, 29);
+            this.txtPack.TabIndex = 24;
+            this.txtPack.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
             // 
             // label5
             // 
@@ -379,15 +382,37 @@
             this.label5.TabIndex = 25;
             this.label5.Text = "Codice plafond";
             // 
+            // numPack
+            // 
+            this.numPack.DecimalPlaces = 2;
+            this.numPack.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numPack.Location = new System.Drawing.Point(222, 390);
+            this.numPack.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numPack.Minimum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            -2147483648});
+            this.numPack.Name = "numPack";
+            this.numPack.Size = new System.Drawing.Size(142, 29);
+            this.numPack.TabIndex = 26;
+            this.numPack.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.numPack.ValueChanged += new System.EventHandler(this.CalcoloQuadratura);
+            // 
             // ModalitaIncassoDenaro
             // 
             this.AcceptButton = this.btnConferma;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(581, 553);
+            this.Controls.Add(this.numPack);
             this.Controls.Add(this.label5);
-            this.Controls.Add(this.textBox3);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.txtPack);
+            this.Controls.Add(this.btnPack);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.txtVoucher);
             this.Controls.Add(this.numVoucher);
@@ -419,6 +444,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numPos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numIncasso)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numVoucher)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numPack)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -445,8 +471,9 @@
         private System.Windows.Forms.Button btnVoucher;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtVoucher;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.Button btnPack;
+        private System.Windows.Forms.TextBox txtPack;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.NumericUpDown numPack;
     }
 }

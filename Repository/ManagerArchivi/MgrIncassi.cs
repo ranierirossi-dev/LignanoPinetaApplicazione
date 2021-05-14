@@ -52,6 +52,25 @@ namespace Repository.ManagerArchivi
             }
             return v;
         }
+        public Pack GetInfoPack(string codice)
+        {
+            if (codice == null) codice = "";
+
+            DataTable dt = conn.GetDatasetFromStored("GetPackFromCode", new List<SqlParameter>() { new SqlParameter("codice", codice) }).Tables[0];
+
+
+            if (dt.Rows.Count == 0) { return new Pack() { ID=0, Codice=codice, Costo=0, Ingressi=0, Usati=0 }; }
+
+            Pack p = new Pack
+            {
+                ID = dt.Rows[0]["ID"].ValoreCampo<int>(),
+                Codice = dt.Rows[0]["Codice"].ToString(),
+                Costo = dt.Rows[0]["costo"].ValoreCampo<decimal>(),
+                Ingressi = dt.Rows[0]["ingressi"].ValoreCampo<int>(),
+                Usati = dt.Rows[0]["usati"].ValoreCampo<int>()
+            };
+            return p;
+        }
 
         public List<ItemChiusura> GetChiusura(int IDPuntoVendita, DateTime data)
         {
@@ -438,7 +457,7 @@ namespace Repository.ManagerArchivi
         {
             try
             {
-                string st = "UPDATE Incassi.VociIncasso SET DATA = @DATA, CODICELOTTERIA=@CODICELOTTERIA, IDVENDITA = @IDVENDITA,IDTIPOVOCE = @IDTIPOVOCE,TIPOOPERAZIONE=@TIPOOPERAZIONE,IDMODALITAINCASSO=@IDMODALITAINCASSO,IDBUONO = @IDBUONO,IDVOUCHER = @IDVOUCHER,IDPUNTOVENDITA=@IDPUNTOVENDITA, IDSETTORE=@IDSETTORE, IMPORTO = @IMPORTO, DebitoInAperturaPratica=@DebitoInAperturaPratica, DebitoInChiusuraPratica = @DebitoInChiusuraPratica,IDOPERATORE = @IDOPERATORE, ANNOTAZIONI=@ANNOTAZIONI WHERE ID=@ID";
+                string st = "UPDATE Incassi.VociIncasso SET DATA = @DATA, CODICELOTTERIA=@CODICELOTTERIA, IDVENDITA = @IDVENDITA,IDTIPOVOCE = @IDTIPOVOCE,TIPOOPERAZIONE=@TIPOOPERAZIONE,IDMODALITAINCASSO=@IDMODALITAINCASSO,IDBUONO = @IDBUONO,IDVOUCHER = @IDVOUCHER,IDPACK = @IDPACK,IDPUNTOVENDITA=@IDPUNTOVENDITA, IDSETTORE=@IDSETTORE, IMPORTO = @IMPORTO, DebitoInAperturaPratica=@DebitoInAperturaPratica, DebitoInChiusuraPratica = @DebitoInChiusuraPratica,IDOPERATORE = @IDOPERATORE, ANNOTAZIONI=@ANNOTAZIONI WHERE ID=@ID";
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("DATA", record.Data));
                 lp.Add(new SqlParameter("CODICELOTTERIA", record.CodiceLotteria));
@@ -447,10 +466,16 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("TIPOOPERAZIONE", record.TipoOperazione));
                 lp.Add(new SqlParameter("IDMODALITAINCASSO", record.ModalitaIncasso.ID));
                 lp.Add(new SqlParameter("IDBUONO", record.Buono.ID));
+                
                 if (record.Voucher!=null)
                     lp.Add(new SqlParameter("IDVOUCHER", record.Voucher.ID));
                 else
                     lp.Add(new SqlParameter("IDVOUCHER", 0));
+                
+                if (record.Pack != null)
+                    lp.Add(new SqlParameter("IDPACK", record.Pack.ID));
+                else
+                    lp.Add(new SqlParameter("IDPACK", 0));
 
                 lp.Add(new SqlParameter("IDPUNTOVENDITA", record.PuntoVendita.ID));
                 lp.Add(new SqlParameter("IDSETTORE", record.Settore.ID));
@@ -532,9 +557,9 @@ namespace Repository.ManagerArchivi
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Incassi.VociIncasso (DATA,CODICELOTTERIA,IDVENDITA,IDTIPOVOCE,TIPOOPERAZIONE,IDMODALITAINCASSO,IDBUONO,IDVOUCHER,IDPUNTOVENDITA,IDSETTORE,IMPORTO,DebitoInAperturaPratica,DebitoInChiusuraPratica,IDOPERATORE,ANNOTAZIONI,DATAREGISTRAZIONE) " +
+                sb.Append("INSERT INTO Incassi.VociIncasso (DATA,CODICELOTTERIA,IDVENDITA,IDTIPOVOCE,TIPOOPERAZIONE,IDMODALITAINCASSO,IDBUONO,IDVOUCHER,IDPACK,IDPUNTOVENDITA,IDSETTORE,IMPORTO,DebitoInAperturaPratica,DebitoInChiusuraPratica,IDOPERATORE,ANNOTAZIONI,DATAREGISTRAZIONE) " +
                     "VALUES " +
-                    "(@DATA,@CODICELOTTERIA,@IDVENDITA,@IDTIPOVOCE,@TIPOOPERAZIONE,@IDMODALITAINCASSO,@IDBUONO,@IDVOUCHER,@IDPUNTOVENDITA,@IDSETTORE,@IMPORTO,@DebitoInAperturaPratica,@DebitoInChiusuraPratica,@IDOPERATORE,@ANNOTAZIONI,@DATAREGISTRAZIONE);");
+                    "(@DATA,@CODICELOTTERIA,@IDVENDITA,@IDTIPOVOCE,@TIPOOPERAZIONE,@IDMODALITAINCASSO,@IDBUONO,@IDVOUCHER,@IDPACK,@IDPUNTOVENDITA,@IDSETTORE,@IMPORTO,@DebitoInAperturaPratica,@DebitoInChiusuraPratica,@IDOPERATORE,@ANNOTAZIONI,@DATAREGISTRAZIONE);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("DATA", record.Data));
@@ -548,6 +573,10 @@ namespace Repository.ManagerArchivi
                     lp.Add(new SqlParameter("IDVOUCHER", record.Voucher.ID));
                 else
                     lp.Add(new SqlParameter("IDVOUCHER", 0));
+                if (record.Pack != null)
+                    lp.Add(new SqlParameter("IDPACK", record.Pack.ID));
+                else
+                    lp.Add(new SqlParameter("IDPACK", 0));
 
                 lp.Add(new SqlParameter("IDPUNTOVENDITA", record.PuntoVendita.ID));
                 lp.Add(new SqlParameter("IDSETTORE", record.Settore.ID));
