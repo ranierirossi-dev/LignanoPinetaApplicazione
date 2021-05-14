@@ -699,7 +699,7 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("DATAORAOPERAZIONESTORNO", record.DataOraOperazioneStorno));
 
                 lp.Add(new SqlParameter("TEMPORANEA_INTERNET", record.TemporaneaInternet));
-                lp.Add(new SqlParameter("VOUCHER", record.Voucher));
+                lp.Add(new SqlParameter("VOUCHER", record.Voucher ?? ""));
 
                 record.ID = (int)(decimal)conn.GetDataTable(sb.ToString(), lp).Rows[0][0];
                 return true;

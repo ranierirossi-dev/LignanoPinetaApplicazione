@@ -433,14 +433,14 @@ namespace Cassa.Forms
             this.cercaToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("cercaToolStripMenuItem.Image")));
             this.cercaToolStripMenuItem.Name = "cercaToolStripMenuItem";
             this.cercaToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F3;
-            this.cercaToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.cercaToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.cercaToolStripMenuItem.Text = "Cerca";
             this.cercaToolStripMenuItem.Click += new System.EventHandler(this.cercaToolStripMenuItem_Click);
             // 
             // pianoOmbrelloniToolStripMenuItem
             // 
             this.pianoOmbrelloniToolStripMenuItem.Name = "pianoOmbrelloniToolStripMenuItem";
-            this.pianoOmbrelloniToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.pianoOmbrelloniToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.pianoOmbrelloniToolStripMenuItem.Text = "Piano ombrelloni";
             this.pianoOmbrelloniToolStripMenuItem.Click += new System.EventHandler(this.pianoOmbrelloniToolStripMenuItem_Click);
             // 
@@ -448,35 +448,35 @@ namespace Cassa.Forms
             // 
             this.unioneDiDueVenditeToolStripMenuItem.Name = "unioneDiDueVenditeToolStripMenuItem";
             this.unioneDiDueVenditeToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.U)));
-            this.unioneDiDueVenditeToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.unioneDiDueVenditeToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.unioneDiDueVenditeToolStripMenuItem.Text = "Unione di due vendite";
             this.unioneDiDueVenditeToolStripMenuItem.Click += new System.EventHandler(this.unioneDiDueVenditeToolStripMenuItem_Click);
             // 
             // statisticheToolStripMenuItem
             // 
             this.statisticheToolStripMenuItem.Name = "statisticheToolStripMenuItem";
-            this.statisticheToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.statisticheToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.statisticheToolStripMenuItem.Text = "Statistiche";
             this.statisticheToolStripMenuItem.Click += new System.EventHandler(this.statisticheToolStripMenuItem_Click);
             // 
             // peekColorToolStripMenuItem
             // 
             this.peekColorToolStripMenuItem.Name = "peekColorToolStripMenuItem";
-            this.peekColorToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.peekColorToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.peekColorToolStripMenuItem.Text = "Peek Color";
             this.peekColorToolStripMenuItem.Click += new System.EventHandler(this.peekColorToolStripMenuItem_Click);
             // 
             // fatturazioneToolStripMenuItem
             // 
             this.fatturazioneToolStripMenuItem.Name = "fatturazioneToolStripMenuItem";
-            this.fatturazioneToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.fatturazioneToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.fatturazioneToolStripMenuItem.Text = "Fatturazione";
             this.fatturazioneToolStripMenuItem.Click += new System.EventHandler(this.fatturazioneToolStripMenuItem_Click);
             // 
             // archivioFattureToolStripMenuItem
             // 
             this.archivioFattureToolStripMenuItem.Name = "archivioFattureToolStripMenuItem";
-            this.archivioFattureToolStripMenuItem.Size = new System.Drawing.Size(244, 26);
+            this.archivioFattureToolStripMenuItem.Size = new System.Drawing.Size(240, 22);
             this.archivioFattureToolStripMenuItem.Text = "Archivio Fatture";
             this.archivioFattureToolStripMenuItem.Click += new System.EventHandler(this.archivioFattureToolStripMenuItem_Click);
             // 
@@ -697,6 +697,8 @@ namespace Cassa.Forms
             this.lblVoucherAttivo.Size = new System.Drawing.Size(158, 19);
             this.lblVoucherAttivo.TabIndex = 59;
             this.lblVoucherAttivo.Text = "...";
+            this.lblVoucherAttivo.TextChanged += new System.EventHandler(this.lblVoucherAttivo_TextChanged);
+            this.lblVoucherAttivo.Click += new System.EventHandler(this.lblVoucherAttivo_Click);
             // 
             // ViewMappaGiornaliera
             // 

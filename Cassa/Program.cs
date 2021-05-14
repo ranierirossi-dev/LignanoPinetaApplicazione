@@ -16,9 +16,13 @@ namespace Cassa
 {
     static class Program
     {
+        public static string VoucherImpostato { get; set; }
+
+
         [STAThread]
         static void Main()
         {
+            Program.VoucherImpostato = "";
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             try

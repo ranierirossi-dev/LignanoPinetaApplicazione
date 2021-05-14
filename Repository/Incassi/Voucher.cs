@@ -8,6 +8,7 @@ namespace Repository.Incassi
 {
     public class Voucher
     {
+        public int ID { get; set; }
         public string Codice { get; set; }
         public DateTime Dal { get; set; }
         public DateTime Al { get; set; }

@@ -201,5 +201,15 @@ namespace Cassa.Forms
             numIncasso.Value = Distinta.Quadratura;
 
         }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string codicePack = Microsoft.VisualBasic.Interaction.InputBox("Inserire codice pack.", "Info pack", "");
+        }
     }
 }

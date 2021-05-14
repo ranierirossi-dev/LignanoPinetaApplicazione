@@ -84,6 +84,7 @@ namespace Cassa.Forms.Pers
         #region eventi personalizzati
 
         public event EventHandler<VenditaEventArgs> VenditaEffettuata;
+        public event EventHandler<EventArgs> AzzeraVoucher;
         public event EventHandler<VenditaEventArgs> OpenVendita;
         #endregion
 
@@ -509,7 +510,7 @@ namespace Cassa.Forms.Pers
 
 
             SalvaVenditaInAtto();
-
+            
             #region registrazione dell'incasso della vendita
             // ORA REGISTRO L'INCASSO DELLA VENDITA
             // REGISTRO UNA VOCE D'INCASSO PER IL BUONO ED UNA PER IL DENARO INCASSATO
@@ -597,6 +598,9 @@ namespace Cassa.Forms.Pers
                 ModalitaIncasso = SaveModalitaIncasso;
             }
             LayoutFinestra();
+
+            AzzeraVoucher?.Invoke(this, null);
+
         }
 
         #endregion
@@ -923,7 +927,7 @@ namespace Cassa.Forms.Pers
 
             importo = numIncasso.Value;
 
-            if (importo == 0)
+            if (importo == 0 && Program.VoucherImpostato == "")
             {
                 if (MessageBox.Show("Importo a ZERO.\nContinuo con l'incasso?", "DR - Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                 {
@@ -965,7 +969,7 @@ namespace Cassa.Forms.Pers
 
             #region Controllo Validità dei dati inseriti
             //AVVISI PER L'INCASSO DEGLI IMPORTI
-            if (importo == 0)
+            if (importo == 0 && Program.VoucherImpostato=="")
             {
                 if (MessageBox.Show("Procedere senza incassare nulla?\nQuesto produrrà una prenotazione.", "DR - Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == System.Windows.Forms.DialogResult.No)
                     return;
@@ -994,7 +998,24 @@ namespace Cassa.Forms.Pers
                 TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower()==TipoIncasso.ToLower()),
                 TipoOperazione = TipoOperazione
             });
-
+            if (Program.VoucherImpostato != "")
+            {
+                Voucher v = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(Program.VoucherImpostato);
+                lista.Add(new Incasso()
+                {
+                    Buono = new Buono(),
+                    PuntoVendita = Program.PuntoVenditaSelezionato,
+                    Settore = Program.SettoreAttivo,
+                    Vendita = VenditaInAtto,
+                    Voucher = v,
+                    Data = DateTime.Today.Date,
+                    Importo = 0,
+                    Operatore = Program.OperatoreAttivo,
+                    ModalitaIncasso = Program.ProxyProgramma.ModalitaIncasso.Find(x => x.Descrizione.ToLower() == "voucher"),
+                    TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
+                    TipoOperazione = TipoOperazione
+                });
+            }
             numIncasso.Value = importo;
 
             FrmSelectedIncassi(null, new ModalitaIncassoDenaro.IncassiSelezionatiEventArgs() { ListaIncassi = lista });

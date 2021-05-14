@@ -426,6 +426,7 @@ namespace Repository.ManagerArchivi
             List<DettaglioVendita> listaDettagli = ds.Tables[2].TransformToList<DettaglioVendita>();
 
             List<Incasso> listaIncassi = ds.Tables[3].TransformToList<Incasso>();
+
             List<Buono> listaBuoni = ds.Tables[4].TransformToList<Buono>();
             List<Nominativo> listaNomi = ds.Tables[5].TransformToList<Nominativo>();
             List<Settore> listaSettori = ds.Tables[6].TransformToList<Settore>();

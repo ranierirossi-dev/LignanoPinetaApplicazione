@@ -86,6 +86,8 @@ namespace Cassa.Forms.Default
 
         public event EventHandler<VenditaEventArgs> VenditaEffettuata;
         public event EventHandler<VenditaEventArgs> OpenVendita;
+        public event EventHandler<EventArgs> AzzeraVoucher;
+
         #endregion
         public EditVendita()
         {
@@ -439,6 +441,8 @@ namespace Cassa.Forms.Default
 
             SalvaVenditaInAtto();
 
+            
+
             #region registrazione dell'incasso della vendita
             // ORA REGISTRO L'INCASSO DELLA VENDITA
             // REGISTRO UNA VOCE D'INCASSO PER IL BUONO ED UNA PER IL DENARO INCASSATO
@@ -526,6 +530,9 @@ namespace Cassa.Forms.Default
                 ModalitaIncasso = SaveModalitaIncasso;
             }
             LayoutFinestra();
+
+            AzzeraVoucher?.Invoke(this, null);
+
         }
 
         #endregion
@@ -797,7 +804,7 @@ namespace Cassa.Forms.Default
 
             importo = numIncasso.Value;
 
-            if (importo == 0)
+            if (importo == 0 && Program.VoucherImpostato == "")
             {
                 if (MessageBox.Show("Importo a ZERO.\nContinuo con l'incasso?", "DR - Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                 {
@@ -814,8 +821,6 @@ namespace Cassa.Forms.Default
 
             ModalitaIncasso = "contanti";
             
-
-
 
             SetDalAl();
 
@@ -837,7 +842,7 @@ namespace Cassa.Forms.Default
 
             #region Controllo Validità dei dati inseriti
             //AVVISI PER L'INCASSO DEGLI IMPORTI
-            if (importo == 0)
+            if (importo == 0 && Program.VoucherImpostato == "")
             {
                 if (MessageBox.Show("Procedere senza incassare nulla?\nQuesto produrrà una prenotazione.", "DR - Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == System.Windows.Forms.DialogResult.No)
                     return;
@@ -848,7 +853,6 @@ namespace Cassa.Forms.Default
             if (infoNominativo1.NominativoCliente == null)
             {
                 // se vanno testati i giorni
-
                 infoNominativo1.NominativoCliente = new Nominativo() { ID = 0 };
             }
             
@@ -867,9 +871,29 @@ namespace Cassa.Forms.Default
                 TipoOperazione = TipoOperazione
             });
 
+            if (Program.VoucherImpostato != "")
+            {
+                Voucher v = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(Program.VoucherImpostato);
+                lista.Add(new Incasso()
+                {
+                    Buono = new Buono(),
+                    PuntoVendita = Program.PuntoVenditaSelezionato,
+                    Settore = Program.SettoreAttivo,
+                    Vendita = VenditaInAtto,
+                    Voucher = v,
+                    Data = DateTime.Today.Date,
+                    Importo = 0,
+                    Operatore = Program.OperatoreAttivo,
+                    ModalitaIncasso = Program.ProxyProgramma.ModalitaIncasso.Find(x => x.Descrizione.ToLower() == "voucher"),
+                    TipoIncasso = Program.ProxyProgramma.TipoIncasso.Find(x => x.Descrizione.ToLower() == TipoIncasso.ToLower()),
+                    TipoOperazione = TipoOperazione
+                });
+            }
+
             numIncasso.Value = importo;
 
             FrmSelectedIncassi(null, new ModalitaIncassoDenaro.IncassiSelezionatiEventArgs() { ListaIncassi = lista });
+
 
         }
 

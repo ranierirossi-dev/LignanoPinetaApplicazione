@@ -411,6 +411,13 @@ namespace Cassa.Stampa
                 {
                     sb.Append(ecr.PagamentoContanti());
                 }
+                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "voucher")
+                {
+                    sb.Append(ecr.Messaggio("Voucher:" + incasso.Voucher.Codice));
+                    sb.Append(ecr.PagamentoContanti());
+                }
+
+
                 if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pos")
                 {
                     if (incasso.CodiceLotteria != "")

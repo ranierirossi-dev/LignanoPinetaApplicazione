@@ -523,6 +523,7 @@ namespace Repository
                 p.TipoIncasso.ID = r["idtipovoce"].ValoreCampo<int>();
                 p.ModalitaIncasso.ID = r["idmodalitaincasso"].ValoreCampo<int>();
                 p.Buono.ID = r["idbuono"].ValoreCampo<int>();
+                p.Voucher.ID = r["idvoucher"].ValoreCampo<int>();
                 p.PuntoVendita.ID = r["idpuntovendita"].ValoreCampo<int>();
                 p.Settore.ID = r["idsettore"].ValoreCampo<int>();
                 p.Importo = r["importo"].ValoreCampo<decimal>();

@@ -29,17 +29,11 @@ namespace Cassa.Forms
 {
     public partial class ViewMappaGiornaliera : Form
     {
-
         private float ZoomFactor = 1f;
-
-        private bool ByPassEsistenzaForm = false;
-
-
+        //private bool ByPassEsistenzaForm = false;
         public DateTime FineStagione { get; set; }
 
         private Vendita venditaTmp;
-        
-
 
         private Convenzione convenzioneTmp;
         public Convenzione ConvenzioneAttiva 
@@ -156,6 +150,9 @@ namespace Cassa.Forms
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            
+            
+            
             this.Icon = Properties.Resources.ombrellone;
             
             timer1.Enabled = true;
@@ -203,6 +200,9 @@ namespace Cassa.Forms
         {
             DisegnaSingoloSettore(tabSettori.SelectedTab.Tag as Settore);
         }
+
+
+
 
         #region Disegno dei Settori
         private void CostruzioneSettori(List<Settore> listaSettori)
@@ -511,7 +511,7 @@ namespace Cassa.Forms
             /// REGOLA DEI POSTI VOUCHER
             /// SE NELLE PRIME 3 FILE, ALLORA METTO TUTTO OCCUPATO
             /// 
-            if (lblVoucherAttivo.Text != "")
+            if (Program.VoucherImpostato != "")
             {
                 if (e.Posto.Riga > 0 && e.Posto.Riga <= 3)
                 {
@@ -672,7 +672,7 @@ namespace Cassa.Forms
                 nuovaVendita.TariffaRilevata = 0;
                 nuovaVendita.Sconto = 0;
                 nuovaVendita.Annotazioni = "";
-                nuovaVendita.Voucher = lblVoucherAttivo.Text;
+                nuovaVendita.Voucher = Program.VoucherImpostato;
 
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(nuovaVendita);
 
@@ -693,8 +693,15 @@ namespace Cassa.Forms
                     if (posto.PacchettoPredefinito.ID != 0)
                     {
                         frm.AddProdottoCompleto(nuovaVendita, posto, nuovaVendita.Dal, nuovaVendita.Al);
+                        if (Program.VoucherImpostato != "")
+                        {
+                            Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetImportoAZaroPerVoucher(nuovaVendita);
+                            nuovaVendita = Program.ClassePerOccupazione.GetSingolaVendita(nuovaVendita.ID);
+                            frm.VenditaInAtto = nuovaVendita;
+                        }
                     }
                     frm.Owner = this;
+                    frm.AzzeraVoucher += Frm_AzzeraVoucher;
                     frm.Show();
                 }
                 if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "lp")
@@ -713,8 +720,15 @@ namespace Cassa.Forms
                     if (posto.PacchettoPredefinito.ID != 0)
                     {
                         frm.AddProdottoCompleto(nuovaVendita, posto, nuovaVendita.Dal, nuovaVendita.Al);
+                        if (Program.VoucherImpostato != "")
+                        {
+                            Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetImportoAZaroPerVoucher(nuovaVendita);
+                            nuovaVendita = Program.ClassePerOccupazione.GetSingolaVendita(nuovaVendita.ID);
+                            frm.VenditaInAtto = nuovaVendita;
+                        }
                     }
                     frm.Owner = this;
+                    frm.AzzeraVoucher += Frm_AzzeraVoucher;
                     frm.Show();
 
                 }
@@ -724,6 +738,11 @@ namespace Cassa.Forms
 
             }
             return;
+        }
+
+        private void Frm_AzzeraVoucher(object sender, EventArgs e)
+        {
+            lblVoucherAttivo.Text = "";
         }
 
         private void Frm_OpenVendita(object sender, VenditaEventArgs e)
@@ -785,7 +804,7 @@ namespace Cassa.Forms
         #region gestione della data
         private void BtnGiornoClick(object sender, EventArgs e)
         {
-            lblVoucherAttivo.Text = "";
+            
             if (DateTime.Today.Date < Program.configFile.InizioStagione)
             {
                 dtaDal.Value = Program.configFile.InizioStagione;
@@ -825,7 +844,7 @@ namespace Cassa.Forms
 
         private void btnPeriodo_Click(object sender, EventArgs e)
         {
-            lblVoucherAttivo.Text = "";
+            
 
             string strInputDal = Microsoft.VisualBasic.Interaction.InputBox("Inserire data INIZIALE.", "Visualizza periodo", dtaDal.Value.ToShortDateString());
             if (strInputDal == "") return;
@@ -880,7 +899,7 @@ namespace Cassa.Forms
 
         private void button1_Click_2(object sender, EventArgs e)
         {
-            lblVoucherAttivo.Text = "";
+            
             DateTime iniziostagione = Program.configFile.InizioStagione;
 
            if (iniziostagione < DateTime.Today.Date)
@@ -966,7 +985,7 @@ namespace Cassa.Forms
 
         private void btnLg_Click(object sender, EventArgs e)
         {
-            lblVoucherAttivo.Text = "";
+            
             OperazioneVendita(null, null);
         }
 
@@ -1413,18 +1432,21 @@ namespace Cassa.Forms
         private void btnGetVoucher_Click(object sender, EventArgs e)
         {
             string codiceVoucher = Microsoft.VisualBasic.Interaction.InputBox("Inserire codice del voucher.", "Info voucher", "");
-            if (codiceVoucher == "") return;
 
             Voucher voucher = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(codiceVoucher);
             if (voucher.Valido)
             {
                 dtaDal.Value = voucher.Dal;
                 DataFinePeriodo = voucher.Al;
+
+                
                 lblVoucherAttivo.Text = voucher.Codice;
+
                 EventoRefreshSettore(null, EventArgs.Empty);
             }
             else
             {
+                
                 lblVoucherAttivo.Text = "";
             }
 
@@ -1433,6 +1455,16 @@ namespace Cassa.Forms
         private void tabPage1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void lblVoucherAttivo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblVoucherAttivo_TextChanged(object sender, EventArgs e)
+        {
+            Program.VoucherImpostato = lblVoucherAttivo.Text;
         }
     }
 }
