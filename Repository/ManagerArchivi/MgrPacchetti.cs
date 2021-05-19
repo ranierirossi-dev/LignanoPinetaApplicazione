@@ -333,7 +333,7 @@ namespace Repository.ManagerArchivi
         {
             try
             {
-                string st = "UPDATE Pacchetti.Pacchetti SET SIGLA=@SIGLA, DESCRIZIONE=@DESCRIZIONE, DESCRIZIONEESTESA=@DESCRIZIONEESTESA, PRODOTTO=@PRODOTTO, ACCESSORIO = @ACCESSORIO, EXTRA = @EXTRA, RICHIEDI_PERIODO=@RICHIEDI_PERIODO, IDIVA=@IDIVA, COLORE=@COLORE WHERE ID = @ID";
+                string st = "UPDATE Pacchetti.Pacchetti SET SIGLA=@SIGLA, DESCRIZIONE=@DESCRIZIONE, DESCRIZIONEESTESA=@DESCRIZIONEESTESA, PRODOTTO=@PRODOTTO, ACCESSORIO = @ACCESSORIO, EXTRA = @EXTRA, PACK=@PACK, RICHIEDI_PERIODO=@RICHIEDI_PERIODO, IDIVA=@IDIVA, COLORE=@COLORE WHERE ID = @ID";
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("SIGLA", record.Sigla));
                 lp.Add(new SqlParameter("DESCRIZIONE", record.Descrizione));
@@ -342,6 +342,7 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("PRODOTTO", record.IsProdotto));
                 lp.Add(new SqlParameter("ACCESSORIO", record.IsAccessorio));
                 lp.Add(new SqlParameter("EXTRA", record.IsExtra));
+                lp.Add(new SqlParameter("PACK", record.IsPack));
 
                 lp.Add(new SqlParameter("Richiedi_Periodo", record.RichiediPeriodo));
 
@@ -421,7 +422,7 @@ namespace Repository.ManagerArchivi
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Pacchetti.Pacchetti (SIGLA, DESCRIZIONE, DESCRIZIONEESTESA, PRODOTTO, ACCESSORIO, EXTRA, RICHIEDI_PERIODO, REPARTOFISCALE, IDIVA, COLORE) VALUES (@SIGLA, @DESCRIZIONE, @DESCRIZIONEESTESA, @PRODOTTO, @ACCESSORIO, @EXTRA, @RICHIEDI_PERIODO, @REPARTOFISCALE, @IDIVA, @COLORE);");
+                sb.Append("INSERT INTO Pacchetti.Pacchetti (SIGLA, DESCRIZIONE, DESCRIZIONEESTESA, PRODOTTO, ACCESSORIO, EXTRA, PACK, RICHIEDI_PERIODO, REPARTOFISCALE, IDIVA, COLORE) VALUES (@SIGLA, @DESCRIZIONE, @DESCRIZIONEESTESA, @PRODOTTO, @ACCESSORIO, @EXTRA, @PACK, @RICHIEDI_PERIODO, @REPARTOFISCALE, @IDIVA, @COLORE);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("SIGLA", record.Sigla));
@@ -431,6 +432,7 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("PRODOTTO", record.IsProdotto));
                 lp.Add(new SqlParameter("ACCESSORIO", record.IsAccessorio));
                 lp.Add(new SqlParameter("EXTRA", record.IsExtra));
+                lp.Add(new SqlParameter("PACK", record.IsPack));
 
                 lp.Add(new SqlParameter("Richiedi_Periodo", record.RichiediPeriodo));
 

@@ -365,6 +365,17 @@ namespace Cassa.Stampa
                 sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
                 foreach (DettaglioVendita dettaglio in dettaglidastampare)
                 {
+                    // aggiornamento del codice del pack venduto
+                    if (dettaglio.Pacchetto.IsPack)
+                    {
+                        Pack pack = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(dettaglio.InsegnaPosto2);
+                        if (pack != null)
+                        {
+                            Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetVenditaPack(pack);
+                            Program.DescrizionePackInVendita = "";
+                        }
+                    }
+
                     if (ImportiRigaPerRiga)
                     {
                         sb.Append(ecr.Messaggio(dettaglio.Dal.ToString("dd/MM") + " -> " + dettaglio.Al.ToString("dd/MM") + " (" + "Giorni: " + (vendita.Al.Subtract(vendita.Dal).Days + 1).ToString() + ")"));
@@ -405,15 +416,10 @@ namespace Cassa.Stampa
                     }
                 }
 
-
                 Incasso incasso = vendita.Incassi.OrderByDescending(x => x.ID).First();
 
                 bool stampareScontrino = true;
 
-                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
-                {
-                    stampareScontrino = false;
-                }
 
                 if (incasso.ModalitaIncasso.Descrizione.ToLower() == "contanti")
                 {

@@ -48,7 +48,7 @@ namespace Cassa.Forms
             this.lblGiorni = new System.Windows.Forms.Label();
             this.lblOrario = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnStagionale = new System.Windows.Forms.Button();
             this.lblPostoX = new System.Windows.Forms.Label();
             this.lblVenditaX = new System.Windows.Forms.Label();
             this.btnLg = new System.Windows.Forms.Button();
@@ -96,6 +96,7 @@ namespace Cassa.Forms
             this.gridPostoImg2 = new Cassa.GridPostoImg();
             this.btnGetVoucher = new System.Windows.Forms.Button();
             this.lblVoucherAttivo = new System.Windows.Forms.Label();
+            this.btnPack = new System.Windows.Forms.Button();
             this.tabSettori.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -229,10 +230,10 @@ namespace Cassa.Forms
             // 
             // btnPeriodo
             // 
-            this.btnPeriodo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPeriodo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPeriodo.Location = new System.Drawing.Point(449, 26);
             this.btnPeriodo.Name = "btnPeriodo";
-            this.btnPeriodo.Size = new System.Drawing.Size(87, 35);
+            this.btnPeriodo.Size = new System.Drawing.Size(76, 35);
             this.btnPeriodo.TabIndex = 43;
             this.btnPeriodo.Text = "Periodo";
             this.btnPeriodo.UseVisualStyleBackColor = true;
@@ -243,9 +244,9 @@ namespace Cassa.Forms
             this.lblDataFinePeriodo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDataFinePeriodo.Location = new System.Drawing.Point(274, 35);
             this.lblDataFinePeriodo.Name = "lblDataFinePeriodo";
-            this.lblDataFinePeriodo.Size = new System.Drawing.Size(95, 20);
+            this.lblDataFinePeriodo.Size = new System.Drawing.Size(96, 20);
             this.lblDataFinePeriodo.TabIndex = 49;
-            this.lblDataFinePeriodo.Text = "...";
+            this.lblDataFinePeriodo.Text = "55/55/2021";
             // 
             // lblGiorni
             // 
@@ -259,7 +260,7 @@ namespace Cassa.Forms
             // lblOrario
             // 
             this.lblOrario.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOrario.Location = new System.Drawing.Point(375, 34);
+            this.lblOrario.Location = new System.Drawing.Point(376, 34);
             this.lblOrario.Name = "lblOrario";
             this.lblOrario.Size = new System.Drawing.Size(72, 23);
             this.lblOrario.TabIndex = 51;
@@ -270,16 +271,16 @@ namespace Cassa.Forms
             this.timer1.Interval = 30000;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
-            // button1
+            // btnStagionale
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(584, 27);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(113, 35);
-            this.button1.TabIndex = 52;
-            this.button1.Text = "Stagionale";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click_2);
+            this.btnStagionale.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnStagionale.Location = new System.Drawing.Point(685, 27);
+            this.btnStagionale.Name = "btnStagionale";
+            this.btnStagionale.Size = new System.Drawing.Size(95, 35);
+            this.btnStagionale.TabIndex = 52;
+            this.btnStagionale.Text = "Stagionale";
+            this.btnStagionale.UseVisualStyleBackColor = true;
+            this.btnStagionale.Click += new System.EventHandler(this.button1_Click_2);
             // 
             // lblPostoX
             // 
@@ -289,6 +290,7 @@ namespace Cassa.Forms
             this.lblPostoX.Size = new System.Drawing.Size(519, 17);
             this.lblPostoX.TabIndex = 53;
             this.lblPostoX.Text = "...";
+            this.lblPostoX.Click += new System.EventHandler(this.lblPostoX_Click);
             // 
             // lblVenditaX
             // 
@@ -304,12 +306,12 @@ namespace Cassa.Forms
             // btnLg
             // 
             this.btnLg.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLg.Location = new System.Drawing.Point(700, 27);
+            this.btnLg.Location = new System.Drawing.Point(783, 27);
             this.btnLg.Margin = new System.Windows.Forms.Padding(0);
             this.btnLg.Name = "btnLg";
-            this.btnLg.Size = new System.Drawing.Size(88, 35);
+            this.btnLg.Size = new System.Drawing.Size(79, 35);
             this.btnLg.TabIndex = 44;
-            this.btnLg.Text = "VENDITA";
+            this.btnLg.Text = "Vendita";
             this.btnLg.UseVisualStyleBackColor = true;
             this.btnLg.Click += new System.EventHandler(this.btnLg_Click);
             // 
@@ -630,12 +632,12 @@ namespace Cassa.Forms
             this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button2.ImageIndex = 0;
             this.button2.ImageList = this.imageList1;
-            this.button2.Location = new System.Drawing.Point(788, 27);
+            this.button2.Location = new System.Drawing.Point(862, 27);
             this.button2.Margin = new System.Windows.Forms.Padding(0);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(95, 34);
+            this.button2.Size = new System.Drawing.Size(77, 34);
             this.button2.TabIndex = 56;
-            this.button2.Text = "CERCA";
+            this.button2.Text = "Cerca";
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button2.UseCompatibleTextRendering = true;
             this.button2.UseVisualStyleBackColor = true;
@@ -644,7 +646,7 @@ namespace Cassa.Forms
             // lblDensita
             // 
             this.lblDensita.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDensita.Location = new System.Drawing.Point(886, 31);
+            this.lblDensita.Location = new System.Drawing.Point(942, 31);
             this.lblDensita.Name = "lblDensita";
             this.lblDensita.Size = new System.Drawing.Size(72, 23);
             this.lblDensita.TabIndex = 57;
@@ -680,12 +682,12 @@ namespace Cassa.Forms
             // 
             // btnGetVoucher
             // 
-            this.btnGetVoucher.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGetVoucher.Location = new System.Drawing.Point(542, 26);
+            this.btnGetVoucher.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGetVoucher.Location = new System.Drawing.Point(531, 26);
             this.btnGetVoucher.Name = "btnGetVoucher";
-            this.btnGetVoucher.Size = new System.Drawing.Size(36, 35);
+            this.btnGetVoucher.Size = new System.Drawing.Size(80, 35);
             this.btnGetVoucher.TabIndex = 58;
-            this.btnGetVoucher.Text = "V";
+            this.btnGetVoucher.Text = "Voucher";
             this.btnGetVoucher.UseVisualStyleBackColor = true;
             this.btnGetVoucher.Click += new System.EventHandler(this.btnGetVoucher_Click);
             // 
@@ -700,9 +702,21 @@ namespace Cassa.Forms
             this.lblVoucherAttivo.TextChanged += new System.EventHandler(this.lblVoucherAttivo_TextChanged);
             this.lblVoucherAttivo.Click += new System.EventHandler(this.lblVoucherAttivo_Click);
             // 
+            // btnPack
+            // 
+            this.btnPack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPack.Location = new System.Drawing.Point(617, 26);
+            this.btnPack.Name = "btnPack";
+            this.btnPack.Size = new System.Drawing.Size(62, 35);
+            this.btnPack.TabIndex = 60;
+            this.btnPack.Text = "Pack";
+            this.btnPack.UseVisualStyleBackColor = true;
+            this.btnPack.Click += new System.EventHandler(this.btnPack_Click);
+            // 
             // ViewMappaGiornaliera
             // 
             this.ClientSize = new System.Drawing.Size(1086, 539);
+            this.Controls.Add(this.btnPack);
             this.Controls.Add(this.lblVoucherAttivo);
             this.Controls.Add(this.btnGetVoucher);
             this.Controls.Add(this.lblDensita);
@@ -711,7 +725,7 @@ namespace Cassa.Forms
             this.Controls.Add(this.lblPostoX);
             this.Controls.Add(this.btnBasso);
             this.Controls.Add(this.button3);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnStagionale);
             this.Controls.Add(this.btnAlto);
             this.Controls.Add(this.lblOrario);
             this.Controls.Add(this.lblGiorni);
@@ -756,7 +770,7 @@ namespace Cassa.Forms
         private System.Windows.Forms.Label lblGiorni;
         private System.Windows.Forms.Label lblOrario;
         private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnStagionale;
         private System.Windows.Forms.Button btnBasso;
         private System.Windows.Forms.Button btnAlto;
         private System.Windows.Forms.Label lblPostoX;
@@ -805,6 +819,7 @@ namespace Cassa.Forms
         private System.Windows.Forms.ToolStripMenuItem archivioFattureToolStripMenuItem;
         private System.Windows.Forms.Button btnGetVoucher;
         private System.Windows.Forms.Label lblVoucherAttivo;
+        private System.Windows.Forms.Button btnPack;
     }
 }
 

@@ -640,7 +640,7 @@ namespace Cassa.Forms
             Posto posto;
             if (e == null)
             {
-                posto = new Posto() { ID = 0, Occupato = false, PacchettoPredefinito= new Pacchetto() { ID=0 } };
+                posto = new Posto() { ID = 0, Occupato = false, PacchettoPredefinito = new Pacchetto() { ID=0 } };
             }
             else
             {
@@ -675,7 +675,6 @@ namespace Cassa.Forms
                 nuovaVendita.Voucher = Program.VoucherImpostato;
 
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(nuovaVendita);
-
 
                 if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "default")
                 {
@@ -732,10 +731,7 @@ namespace Cassa.Forms
                     frm.Show();
 
                 }
-
-
                 #endregion
-
             }
             return;
         }
@@ -1465,6 +1461,29 @@ namespace Cassa.Forms
         private void lblVoucherAttivo_TextChanged(object sender, EventArgs e)
         {
             Program.VoucherImpostato = lblVoucherAttivo.Text;
+        }
+
+        private void lblPostoX_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnPack_Click(object sender, EventArgs e)
+        {
+            string codicePack = Microsoft.VisualBasic.Interaction.InputBox("Inserire codice del pacK da vendere.", "Info pack", "");
+            Pack pack = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(codicePack);
+
+            InfoPack frm = new InfoPack();
+            frm.VendiPack += Frm_VendiPack;
+            frm.PackToInfo = pack;
+            frm.ShowDialog();
+
+        }
+
+        private void Frm_VendiPack(object sender, PackEventArgs e)
+        {
+            Program.DescrizionePackInVendita = e.PackToSell.Codice;
+            OperazioneVendita(null, null);
         }
     }
 }

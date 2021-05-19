@@ -21,6 +21,13 @@ namespace Repository.ManagerArchivi
             conn = new Crud.ConnessioneSql(sb.ConnectionString);
         }
 
+        public void SetVenditaPack(Pack pack)
+        {
+            string updatePack = "UPDATE INCASSI.PACKS SET VENDUTO = 1, DATAVENDITA = GETDATE() WHERE CODICE = '" + pack.Codice + "'";
+            conn.ExecuteSql(updatePack);
+        }
+
+
         public void SetImportoAZaroPerVoucher(Vendita v)
         {
             conn.ExecuteSql("UPDATE OCCUPAZIONE.DETTAGLIVENDITA SET IMPORTODALISTINO = 0, LOCK_IMPORTO=1, IMPORTO=0 WHERE IDVENDITA = " + v.ID);
@@ -67,7 +74,10 @@ namespace Repository.ManagerArchivi
                 Codice = dt.Rows[0]["Codice"].ToString(),
                 Costo = dt.Rows[0]["costo"].ValoreCampo<decimal>(),
                 Ingressi = dt.Rows[0]["ingressi"].ValoreCampo<int>(),
-                Usati = dt.Rows[0]["usati"].ValoreCampo<int>()
+                Usati = dt.Rows[0]["usati"].ValoreCampo<int>(),
+                Venduto = dt.Rows[0]["venduto"].ValoreCampo<bool>(),
+                DataVendita = dt.Rows[0]["datavendita"].ValoreCampo<DateTime>()
+
             };
             return p;
         }

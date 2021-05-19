@@ -475,9 +475,9 @@ namespace Cassa.Forms.Default
             // 
             this.lblAttenzione.Font = new System.Drawing.Font("Calibri", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAttenzione.ForeColor = System.Drawing.Color.Red;
-            this.lblAttenzione.Location = new System.Drawing.Point(601, 271);
+            this.lblAttenzione.Location = new System.Drawing.Point(601, 299);
             this.lblAttenzione.Name = "lblAttenzione";
-            this.lblAttenzione.Size = new System.Drawing.Size(309, 46);
+            this.lblAttenzione.Size = new System.Drawing.Size(309, 51);
             this.lblAttenzione.TabIndex = 179;
             this.lblAttenzione.Text = "2021";
             this.lblAttenzione.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

@@ -52,6 +52,8 @@
             this.chkIsExtra = new System.Windows.Forms.CheckBox();
             this.chkRichiediPeriodo = new System.Windows.Forms.CheckBox();
             this.lblTitolo = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.chkIsPack = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numReparto)).BeginInit();
             this.SuspendLayout();
@@ -94,50 +96,53 @@
             this.tableLayoutPanel1.Controls.Add(this.chkIsProdotto, 1, 7);
             this.tableLayoutPanel1.Controls.Add(this.chkIsAccessorio, 1, 8);
             this.tableLayoutPanel1.Controls.Add(this.chkIsExtra, 1, 9);
-            this.tableLayoutPanel1.Controls.Add(this.chkRichiediPeriodo, 1, 10);
+            this.tableLayoutPanel1.Controls.Add(this.label6, 0, 11);
+            this.tableLayoutPanel1.Controls.Add(this.chkRichiediPeriodo, 1, 11);
+            this.tableLayoutPanel1.Controls.Add(this.chkIsPack, 1, 10);
             this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 54);
             this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(3, 20, 3, 3);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 11;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(340, 274);
+            this.tableLayoutPanel1.RowCount = 12;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8.333333F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(340, 323);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // label5
             // 
-            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(3, 253);
+            this.label5.Location = new System.Drawing.Point(3, 263);
             this.label5.Margin = new System.Windows.Forms.Padding(3);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(114, 18);
+            this.label5.Size = new System.Drawing.Size(44, 20);
             this.label5.TabIndex = 29;
-            this.label5.Text = "Richiedi periodo";
+            this.label5.Text = "E\' Pack";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label4
             // 
-            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(3, 228);
+            this.label4.Location = new System.Drawing.Point(3, 237);
             this.label4.Margin = new System.Windows.Forms.Padding(3);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(114, 19);
+            this.label4.Size = new System.Drawing.Size(42, 20);
             this.label4.TabIndex = 25;
             this.label4.Text = "E\' extra";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblColore
             // 
@@ -145,10 +150,10 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblColore.AutoSize = true;
-            this.lblColore.Location = new System.Drawing.Point(123, 153);
+            this.lblColore.Location = new System.Drawing.Point(123, 159);
             this.lblColore.Margin = new System.Windows.Forms.Padding(3);
             this.lblColore.Name = "lblColore";
-            this.lblColore.Size = new System.Drawing.Size(214, 19);
+            this.lblColore.Size = new System.Drawing.Size(214, 20);
             this.lblColore.TabIndex = 17;
             this.lblColore.Text = "Colore (clicca per cambiare)";
             this.lblColore.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -160,19 +165,20 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(3, 103);
+            this.label1.Location = new System.Drawing.Point(3, 107);
             this.label1.Margin = new System.Windows.Forms.Padding(3);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(114, 19);
+            this.label1.Size = new System.Drawing.Size(114, 20);
             this.label1.TabIndex = 22;
             this.label1.Text = "Reparto fiscale";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // numReparto
             // 
             this.numReparto.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.numReparto.Location = new System.Drawing.Point(123, 103);
+            this.numReparto.Location = new System.Drawing.Point(123, 107);
             this.numReparto.Name = "numReparto";
             this.numReparto.Size = new System.Drawing.Size(214, 20);
             this.numReparto.TabIndex = 4;
@@ -182,7 +188,7 @@
             this.txtDescrizioneEstesa.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtDescrizioneEstesa.Location = new System.Drawing.Point(123, 78);
+            this.txtDescrizioneEstesa.Location = new System.Drawing.Point(123, 81);
             this.txtDescrizioneEstesa.Name = "txtDescrizioneEstesa";
             this.txtDescrizioneEstesa.Size = new System.Drawing.Size(214, 20);
             this.txtDescrizioneEstesa.TabIndex = 3;
@@ -193,12 +199,13 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDescrizioneEstesa.AutoSize = true;
-            this.lblDescrizioneEstesa.Location = new System.Drawing.Point(3, 78);
+            this.lblDescrizioneEstesa.Location = new System.Drawing.Point(3, 81);
             this.lblDescrizioneEstesa.Margin = new System.Windows.Forms.Padding(3);
             this.lblDescrizioneEstesa.Name = "lblDescrizioneEstesa";
-            this.lblDescrizioneEstesa.Size = new System.Drawing.Size(114, 19);
+            this.lblDescrizioneEstesa.Size = new System.Drawing.Size(114, 20);
             this.lblDescrizioneEstesa.TabIndex = 20;
             this.lblDescrizioneEstesa.Text = "Descrizione estesa";
+            this.lblDescrizioneEstesa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtId
             // 
@@ -221,9 +228,10 @@
             this.lblId.Location = new System.Drawing.Point(3, 3);
             this.lblId.Margin = new System.Windows.Forms.Padding(3);
             this.lblId.Name = "lblId";
-            this.lblId.Size = new System.Drawing.Size(114, 19);
+            this.lblId.Size = new System.Drawing.Size(114, 20);
             this.lblId.TabIndex = 7;
             this.lblId.Text = "ID";
+            this.lblId.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblSigla
             // 
@@ -231,12 +239,13 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSigla.AutoSize = true;
-            this.lblSigla.Location = new System.Drawing.Point(3, 28);
+            this.lblSigla.Location = new System.Drawing.Point(3, 29);
             this.lblSigla.Margin = new System.Windows.Forms.Padding(3);
             this.lblSigla.Name = "lblSigla";
-            this.lblSigla.Size = new System.Drawing.Size(114, 19);
+            this.lblSigla.Size = new System.Drawing.Size(114, 20);
             this.lblSigla.TabIndex = 18;
             this.lblSigla.Text = "Sigla";
+            this.lblSigla.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblDescrizione
             // 
@@ -244,19 +253,20 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDescrizione.AutoSize = true;
-            this.lblDescrizione.Location = new System.Drawing.Point(3, 53);
+            this.lblDescrizione.Location = new System.Drawing.Point(3, 55);
             this.lblDescrizione.Margin = new System.Windows.Forms.Padding(3);
             this.lblDescrizione.Name = "lblDescrizione";
-            this.lblDescrizione.Size = new System.Drawing.Size(114, 19);
+            this.lblDescrizione.Size = new System.Drawing.Size(114, 20);
             this.lblDescrizione.TabIndex = 2;
             this.lblDescrizione.Text = "Descrizione";
+            this.lblDescrizione.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtSigla
             // 
             this.txtSigla.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSigla.Location = new System.Drawing.Point(123, 28);
+            this.txtSigla.Location = new System.Drawing.Point(123, 29);
             this.txtSigla.Name = "txtSigla";
             this.txtSigla.Size = new System.Drawing.Size(214, 20);
             this.txtSigla.TabIndex = 1;
@@ -266,7 +276,7 @@
             this.txtDescrizione.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtDescrizione.Location = new System.Drawing.Point(123, 53);
+            this.txtDescrizione.Location = new System.Drawing.Point(123, 55);
             this.txtDescrizione.Name = "txtDescrizione";
             this.txtDescrizione.Size = new System.Drawing.Size(214, 20);
             this.txtDescrizione.TabIndex = 2;
@@ -277,12 +287,13 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblIva.AutoSize = true;
-            this.lblIva.Location = new System.Drawing.Point(3, 128);
+            this.lblIva.Location = new System.Drawing.Point(3, 133);
             this.lblIva.Margin = new System.Windows.Forms.Padding(3);
             this.lblIva.Name = "lblIva";
-            this.lblIva.Size = new System.Drawing.Size(114, 19);
+            this.lblIva.Size = new System.Drawing.Size(114, 20);
             this.lblIva.TabIndex = 21;
             this.lblIva.Text = "Aliquota iva";
+            this.lblIva.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // cboIva
             // 
@@ -291,71 +302,79 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.cboIva.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboIva.FormattingEnabled = true;
-            this.cboIva.Location = new System.Drawing.Point(123, 128);
+            this.cboIva.Location = new System.Drawing.Point(123, 133);
             this.cboIva.Name = "cboIva";
             this.cboIva.Size = new System.Drawing.Size(214, 21);
             this.cboIva.TabIndex = 5;
             // 
             // label2
             // 
-            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(3, 178);
+            this.label2.Location = new System.Drawing.Point(3, 185);
             this.label2.Margin = new System.Windows.Forms.Padding(3);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(114, 19);
+            this.label2.Size = new System.Drawing.Size(58, 20);
             this.label2.TabIndex = 23;
             this.label2.Text = "E\' prodotto";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label3
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(3, 203);
+            this.label3.Location = new System.Drawing.Point(3, 211);
             this.label3.Margin = new System.Windows.Forms.Padding(3);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(114, 19);
+            this.label3.Size = new System.Drawing.Size(70, 20);
             this.label3.TabIndex = 24;
             this.label3.Text = "E\' accessorio";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // chkIsProdotto
             // 
+            this.chkIsProdotto.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.chkIsProdotto.AutoSize = true;
-            this.chkIsProdotto.Location = new System.Drawing.Point(123, 178);
+            this.chkIsProdotto.Location = new System.Drawing.Point(123, 185);
             this.chkIsProdotto.Name = "chkIsProdotto";
-            this.chkIsProdotto.Size = new System.Drawing.Size(15, 14);
+            this.chkIsProdotto.Size = new System.Drawing.Size(15, 20);
             this.chkIsProdotto.TabIndex = 26;
             this.chkIsProdotto.UseVisualStyleBackColor = true;
             // 
             // chkIsAccessorio
             // 
+            this.chkIsAccessorio.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.chkIsAccessorio.AutoSize = true;
-            this.chkIsAccessorio.Location = new System.Drawing.Point(123, 203);
+            this.chkIsAccessorio.Location = new System.Drawing.Point(123, 211);
             this.chkIsAccessorio.Name = "chkIsAccessorio";
-            this.chkIsAccessorio.Size = new System.Drawing.Size(15, 14);
+            this.chkIsAccessorio.Size = new System.Drawing.Size(15, 20);
             this.chkIsAccessorio.TabIndex = 27;
             this.chkIsAccessorio.UseVisualStyleBackColor = true;
             // 
             // chkIsExtra
             // 
+            this.chkIsExtra.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.chkIsExtra.AutoSize = true;
-            this.chkIsExtra.Location = new System.Drawing.Point(123, 228);
+            this.chkIsExtra.Location = new System.Drawing.Point(123, 237);
             this.chkIsExtra.Name = "chkIsExtra";
-            this.chkIsExtra.Size = new System.Drawing.Size(15, 14);
+            this.chkIsExtra.Size = new System.Drawing.Size(15, 20);
             this.chkIsExtra.TabIndex = 28;
             this.chkIsExtra.UseVisualStyleBackColor = true;
             // 
             // chkRichiediPeriodo
             // 
+            this.chkRichiediPeriodo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.chkRichiediPeriodo.AutoSize = true;
-            this.chkRichiediPeriodo.Location = new System.Drawing.Point(123, 253);
+            this.chkRichiediPeriodo.Location = new System.Drawing.Point(123, 289);
             this.chkRichiediPeriodo.Name = "chkRichiediPeriodo";
-            this.chkRichiediPeriodo.Size = new System.Drawing.Size(15, 14);
+            this.chkRichiediPeriodo.Size = new System.Drawing.Size(15, 31);
             this.chkRichiediPeriodo.TabIndex = 30;
             this.chkRichiediPeriodo.UseVisualStyleBackColor = true;
             // 
@@ -369,6 +388,30 @@
             this.lblTitolo.Size = new System.Drawing.Size(117, 25);
             this.lblTitolo.TabIndex = 16;
             this.lblTitolo.Text = "Pacchetto";
+            // 
+            // label6
+            // 
+            this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(3, 289);
+            this.label6.Margin = new System.Windows.Forms.Padding(3);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(83, 31);
+            this.label6.TabIndex = 31;
+            this.label6.Text = "Richiedi periodo";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // chkIsPack
+            // 
+            this.chkIsPack.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.chkIsPack.AutoSize = true;
+            this.chkIsPack.Location = new System.Drawing.Point(123, 263);
+            this.chkIsPack.Name = "chkIsPack";
+            this.chkIsPack.Size = new System.Drawing.Size(15, 20);
+            this.chkIsPack.TabIndex = 32;
+            this.chkIsPack.UseVisualStyleBackColor = true;
             // 
             // SchedaPacchetto
             // 
@@ -417,5 +460,7 @@
         private System.Windows.Forms.CheckBox chkIsExtra;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.CheckBox chkRichiediPeriodo;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.CheckBox chkIsPack;
     }
 }

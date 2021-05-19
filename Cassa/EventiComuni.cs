@@ -1,4 +1,5 @@
-﻿using Repository.Occupazione;
+﻿using Repository.Incassi;
+using Repository.Occupazione;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,16 @@ namespace Cassa.Eventi
         {
             Vendita = new Vendita();
 
+        }
+    }
+    public class PackEventArgs : EventArgs
+    {
+        public Pack PackOriginal { get; set; }
+        public Pack PackToSell { get; set; }
+        public PackEventArgs()
+        {
+            PackToSell = new Pack();
+            PackOriginal = new Pack();
         }
     }
 

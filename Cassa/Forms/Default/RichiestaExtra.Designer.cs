@@ -34,6 +34,8 @@
             this.btnConferma = new System.Windows.Forms.Button();
             this.cboPacchetti = new System.Windows.Forms.ComboBox();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
+            this.label1 = new System.Windows.Forms.Label();
+            this.txtDescrizioneSupplementare = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // btnCancel
@@ -70,7 +72,7 @@
             this.cboPacchetti.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboPacchetti.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboPacchetti.FormattingEnabled = true;
-            this.cboPacchetti.Location = new System.Drawing.Point(12, 63);
+            this.cboPacchetti.Location = new System.Drawing.Point(12, 12);
             this.cboPacchetti.Name = "cboPacchetti";
             this.cboPacchetti.Size = new System.Drawing.Size(485, 37);
             this.cboPacchetti.TabIndex = 149;
@@ -82,22 +84,46 @@
             this.imageList1.Images.SetKeyName(0, "Search.ico");
             this.imageList1.Images.SetKeyName(1, "Calendar.ico");
             // 
-            // RichiestaAccessorio
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(12, 106);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(311, 29);
+            this.label1.TabIndex = 150;
+            this.label1.Text = "Descrizione Supplementare";
+            // 
+            // txtDescrizioneSupplementare
+            // 
+            this.txtDescrizioneSupplementare.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtDescrizioneSupplementare.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDescrizioneSupplementare.Location = new System.Drawing.Point(12, 138);
+            this.txtDescrizioneSupplementare.Name = "txtDescrizioneSupplementare";
+            this.txtDescrizioneSupplementare.Size = new System.Drawing.Size(485, 35);
+            this.txtDescrizioneSupplementare.TabIndex = 151;
+            this.txtDescrizioneSupplementare.TextChanged += new System.EventHandler(this.txtDescrizioneSupplementare_TextChanged);
+            // 
+            // RichiestaExtra
             // 
             this.AcceptButton = this.btnConferma;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(509, 311);
+            this.Controls.Add(this.txtDescrizioneSupplementare);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.cboPacchetti);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnConferma);
             this.MinimumSize = new System.Drawing.Size(525, 350);
-            this.Name = "RichiestaAccessorio";
+            this.Name = "RichiestaExtra";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Richiesta Accessorio";
             this.Load += new System.EventHandler(this.RichiestaServizioDefault_Load);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -106,5 +132,7 @@
         private System.Windows.Forms.Button btnConferma;
         private System.Windows.Forms.ComboBox cboPacchetti;
         private System.Windows.Forms.ImageList imageList1;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TextBox txtDescrizioneSupplementare;
     }
 }

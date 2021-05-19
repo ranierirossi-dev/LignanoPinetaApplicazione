@@ -13,48 +13,34 @@ using Repository.Mappa;
 using Repository;
 using Repository.Pacchetti;
 using Cassa.Eventi;
+using Repository.Incassi;
 
 namespace Cassa.Forms.Default
 {
     public partial class RichiestaExtra : Form
     {
 
+        public string TestoPersonalizzato { get; set; }
+
         #region eventi personalizzati
 
         public event EventHandler<DettaglioEventArgs> DettaglioSelezionato;
         #endregion
 
-        public DateTime MinDate { get; set; }
-        public DateTime MaxDate { get; set; }
-
-
-        // queste date sono l'inizio e fine della vendita globale
-        public DateTime Dal { get; set; }
-        public DateTime Al { get; set; }
-        public Vendita VenditaDaIncludere { get; set; }
-
-
         public DettaglioVendita DettaglioInAtto { get; set; }
-        private IntervalloGiorni Intervallo
-        {
-            get
-            {
-                return Program.ProxyProgramma.IntervalloFromDate(Dal.Date, Al.Date, VenditaDaIncludere.Stagionale);
-            }
-        }
 
         public RichiestaExtra()
         {
             InitializeComponent();
         }
 
-
-        private bool PrimaVolta = true;
-
         private void RichiestaServizioDefault_Load(object sender, EventArgs e)
         {
+
+            txtDescrizioneSupplementare.Text = Program.DescrizionePackInVendita;
+            
             // inizializzazione dei tag sui bottoni dei servizi
-            List<Pacchetto> lPac = Program.ProxyProgramma.RepositoryAttivo.RepoPacchetti.GetPacchetti().Where(x => x.IsExtra).ToList();
+            List<Pacchetto> lPac = Program.ProxyProgramma.RepositoryAttivo.RepoPacchetti.GetPacchetti().Where(x => x.IsExtra || x.IsPack).ToList();
             cboPacchetti.DataSource = lPac;
             cboPacchetti.ValueMember = "ID";
             cboPacchetti.DisplayMember = "PerCombo";
@@ -68,22 +54,47 @@ namespace Cassa.Forms.Default
 
         private void BtnConfermaClick(object sender, EventArgs e)
         {
+
             if (cboPacchetti.Items.Count == 0) return;
             if (cboPacchetti.SelectedIndex == -1) return;
 
             Pacchetto pac = cboPacchetti.SelectedItem as Pacchetto;
+
+            if (pac.IsPack && txtDescrizioneSupplementare.Text == "")
+            {
+                txtDescrizioneSupplementare.Focus();
+                return;
+            }
+            if (pac.IsPack && txtDescrizioneSupplementare.Text != "")
+            {
+                Pack pack = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(txtDescrizioneSupplementare.Text);
+                if (pack.Venduto || pack.ID==0)
+                {
+                    InfoPack frm = new InfoPack
+                    {
+                        PackToInfo = pack
+                    };
+                    frm.ShowDialog();
+                    return;
+                }
+            }
 
             if (DettaglioSelezionato != null)
             {
                 if (DettaglioInAtto == null) DettaglioInAtto = new DettaglioVendita();
 
                 DettaglioInAtto.Pacchetto = pac;
-                DettaglioInAtto.InsegnaPosto = "";
-                DettaglioInAtto.InsegnaPosto2 = "";
+                DettaglioInAtto.InsegnaPosto = txtDescrizioneSupplementare.Text;
+                DettaglioInAtto.InsegnaPosto2 = txtDescrizioneSupplementare.Text;
 
                 DettaglioSelezionato(this, new DettaglioEventArgs() { Dettaglio = DettaglioInAtto });
             }
             Close();
+        }
+
+        private void txtDescrizioneSupplementare_TextChanged(object sender, EventArgs e)
+        {
+            TestoPersonalizzato = txtDescrizioneSupplementare.Text;
         }
     }
 }

@@ -16,6 +16,8 @@ namespace Repository.Pacchetti
         public bool IsProdotto { get; set; }
         public bool IsAccessorio { get; set; }
         public bool IsExtra { get; set; }
+        public bool IsPack { get; set; }
+
         public bool RichiediPeriodo { get; set; }
         public int RepartoFiscale { get; set; }
         public Iva Iva { get; set; }
@@ -39,6 +41,7 @@ namespace Repository.Pacchetti
             IsProdotto = false;
             IsAccessorio = false;
             IsExtra = false;
+            IsPack = false;
             RichiediPeriodo = true;
             Iva = new Pacchetti.Iva();
             Composizione = new List<ComposizionePacchetto>();

@@ -62,7 +62,7 @@ namespace Repository.Occupazione
         {
             get
             {
-                return Pacchetto.IsExtra;
+                return Pacchetto.IsExtra || Pacchetto.IsPack;
             }
         }
 

@@ -71,10 +71,10 @@
     <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="PresentationCore" />
-    <Reference Include="PresentationFramework" />
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
     <Reference Include="System.Design" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
@@ -131,6 +131,12 @@
     </Compile>
     <Compile Include="Forms\FormListaVenditeInternet.Designer.cs">
       <DependentUpon>FormListaVenditeInternet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\InfoPack.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InfoPack.Designer.cs">
+      <DependentUpon>InfoPack.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\InputDataSingola.cs">
       <SubType>Form</SubType>
@@ -336,6 +342,9 @@
     <EmbeddedResource Include="Forms\FormListaVenditeInternet.resx">
       <DependentUpon>FormListaVenditeInternet.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\InfoPack.resx">
+      <DependentUpon>InfoPack.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\InputDataSingola.resx">
       <DependentUpon>InputDataSingola.cs</DependentUpon>
     </EmbeddedResource>
@@ -423,6 +432,7 @@
     <EmbeddedResource Include="Ods\OrdiniDiServizio.resx">
       <DependentUpon>OrdiniDiServizio.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

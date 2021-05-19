@@ -34,6 +34,7 @@ namespace DrBeachAdmin.Pacchetti
             chkIsProdotto.DataBindings.Add("checked", Pacchetto, "isprodotto");
             chkIsAccessorio.DataBindings.Add("checked", Pacchetto, "isaccessorio");
             chkIsExtra.DataBindings.Add("checked", Pacchetto, "isextra");
+            chkIsPack.DataBindings.Add("checked", Pacchetto, "ispack");
 
             chkRichiediPeriodo.DataBindings.Add("checked", Pacchetto, "richiediperiodo");
 
@@ -53,13 +54,11 @@ namespace DrBeachAdmin.Pacchetti
         {
             if (Pacchetto.ID == 0)
             {
-                if (NewPacchetto != null)
-                    NewPacchetto(this, new ModifiedEventArgs() { Pacchetto = this.Pacchetto });
+                NewPacchetto?.Invoke(this, new ModifiedEventArgs() { Pacchetto = Pacchetto });
             }
             else
             {
-                if (UpdPacchetto != null)
-                    UpdPacchetto(this, new ModifiedEventArgs() { Pacchetto = this.Pacchetto });
+                UpdPacchetto?.Invoke(this, new ModifiedEventArgs() { Pacchetto = Pacchetto });
             }
             Close();
         }

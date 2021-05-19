@@ -913,29 +913,8 @@ namespace Cassa.Forms.Default
 
             Dal = DateTime.Today;
 
-            //DettaglioVendita dettaglioPadre = null;
-            //if (dataRepeater1.CurrentItem != null)
-            //{
-            //    dettaglioPadre = (dataRepeater1.CurrentItem.Controls["infoDettaglio"] as InfoDettaglioOccupazioneMin).Dettaglio;
-            //    Dal = dettaglioPadre.Dal;
-            //    Al = dettaglioPadre.Al;
-            //}
-
-            ///// VERIFICA DELL'AGGANCIO DELL'ACCESSORIO AD UN PRODOTTO
-            //// PROVIAMO UN TEST DI QUESTO GENERE
-            //if (dettaglioPadre == null)
-            //{
-            //    MessageBox.Show("Un accessorio va agganciato ad un prodotto.", "DR - Beach", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    return;
-            //}
-            //if (!dettaglioPadre.IsProdotto)
-            //{
-            //    MessageBox.Show("Un accessorio va agganciato ad un prodotto.", "DR - Beach", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    return;
-            //}
-
             RichiestaExtra   frm = new RichiestaExtra();
-            frm.VenditaDaIncludere = VenditaInAtto;
+            //frm.VenditaDaIncludere = VenditaInAtto;
             DettaglioVendita dv = new DettaglioVendita()
             {
                 Dal = DateTime.Today.Date,
@@ -950,7 +929,6 @@ namespace Cassa.Forms.Default
             frm.DettaglioSelezionato += frmDettaglioExtraSelezionato;
             frm.Owner = this;
             frm.Show();
-
         }
 
         private void frmDettaglioExtraSelezionato(object sender, DettaglioEventArgs e)

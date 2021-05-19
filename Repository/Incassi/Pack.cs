@@ -13,6 +13,9 @@ namespace Repository.Incassi
         public decimal Costo { get; set; }
         public int Ingressi { get; set; }
         public int Usati { get; set; }
+        public bool Venduto { get; set; }
+        public DateTime DataVendita { get; set; }
+
         public int CompareTo(Voucher other)
         {
             return Codice.CompareTo(other.Codice);

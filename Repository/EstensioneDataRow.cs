@@ -830,6 +830,7 @@ namespace Repository
                 p.IsProdotto = r["prodotto"].ValoreCampo<bool>();
                 p.IsAccessorio = r["accessorio"].ValoreCampo<bool>();
                 p.IsExtra = r["extra"].ValoreCampo<bool>();
+                p.IsPack = r["pack"].ValoreCampo<bool>();
 
                 p.RichiediPeriodo = r["Richiedi_Periodo"].ValoreCampo<bool>();
 
