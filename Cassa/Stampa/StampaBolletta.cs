@@ -147,6 +147,9 @@ namespace Cassa.Stampa
                 case "caparra":
                     modelName = "caparra.docx";
                     break;
+                case "acconto":
+                    modelName = "acconto.docx";
+                    break;
                 case "saldo":
                     modelName = "saldo.docx";
                     break;

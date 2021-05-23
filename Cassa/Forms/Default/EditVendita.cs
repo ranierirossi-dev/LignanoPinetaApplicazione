@@ -164,12 +164,13 @@ namespace Cassa.Forms.Default
                 ShowAlways=false
             };
             toolTip.SetToolTip(btnProdotti, "Aggiunge prodotti - ombrellone cabina ecc ecc - \nalla vendita corrente");
-            toolTip.SetToolTip(btnAnticipo, "Regstra un incasso caparra per la vendita corrente.");
+            toolTip.SetToolTip(btnCaparra, "Regstra un incasso CAPARRA per la vendita corrente.");
+            toolTip.SetToolTip(btnCaparra, "Regstra un incasso ACCONTO per la vendita corrente.");
             toolTip.SetToolTip(btnSaldo, "Regstra un incasso a saldo per la vendita corrente.");
             toolTip.SetToolTip(btnL, "Lettino supplementare all'ombrellone.");
             if (Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetNumeroSaldi(VenditaInAtto.ID) >= 1)
             {
-                btnAnticipo.Visible = false;
+                btnCaparra.Visible = false;
             }
             if (VenditaInAtto.Stornata || VenditaInAtto.Chiusa)
             {
@@ -210,7 +211,7 @@ namespace Cassa.Forms.Default
                     break;
             }
             // DECIDO IL COLORE DEI VARI BOTTONI A SECONDA DELL'OPZIONE SPECIFICATA
-            btnAnticipo.BackColor = btnPreventivo.BackColor = btnSaldo.BackColor = SystemColors.Control;
+            btnCaparra.BackColor = btnPreventivo.BackColor = btnSaldo.BackColor = btnAcconto.BackColor = SystemColors.Control;
             switch (TipoIncasso.ToLower())
             {
                 case "saldo": 
@@ -224,11 +225,16 @@ namespace Cassa.Forms.Default
                         numIncasso.Value = Program.ProxyProgramma.RepositoryAttivo.RepoTariffe.GetImportoCaparra(VenditaInAtto.ID);
                     }
                     numIncasso.ReadOnly = false;
-                    btnAnticipo.BackColor = Color.Green; 
+                    btnCaparra.BackColor = Color.Green; 
                     break;
-                //case "anticipo": 
-                //    btnAnticipo.BackColor = Color.Green; 
-                //    break;
+                case "acconto":
+                    if (numIncasso.Value == 0)
+                    {
+                        numIncasso.Value = Program.ProxyProgramma.RepositoryAttivo.RepoTariffe.GetImportoCaparra(VenditaInAtto.ID);
+                    }
+                    numIncasso.ReadOnly = false;
+                    btnAcconto.BackColor = Color.Green;
+                    break;
                 default:
                     btnPreventivo.BackColor = Color.Green; 
                     break;
@@ -477,6 +483,8 @@ namespace Cassa.Forms.Default
             {
                 dettagli.RemoveAll(x => VenditaOriginale.Dettagli.Contains(x));
             }
+            
+            
             Stampa.StampaBolletta.Stampa(VenditaInAtto, TipoIncasso, e.ListaIncassi.Sum(x=> x.Importo), dettagli);
 
             // QUI E' DOVE SI VA A CHIEDERE DELLA PRENOTAZIONE PER L'ANNO PROSSIMO
@@ -1382,6 +1390,13 @@ namespace Cassa.Forms.Default
 
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            TipoIncasso = "acconto";
+            LayoutFinestra();
 
         }
     }

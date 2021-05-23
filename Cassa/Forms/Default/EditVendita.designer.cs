@@ -39,7 +39,7 @@ namespace Cassa.Forms.Default
             this.txtNote = new System.Windows.Forms.TextBox();
             this.infoNominativo1 = new Cassa.InfoNominativo();
             this.btnPreventivo = new System.Windows.Forms.Button();
-            this.btnAnticipo = new System.Windows.Forms.Button();
+            this.btnCaparra = new System.Windows.Forms.Button();
             this.btnSaldo = new System.Windows.Forms.Button();
             this.numIncasso = new System.Windows.Forms.NumericUpDown();
             this.btnIncassoCnt = new System.Windows.Forms.Button();
@@ -54,6 +54,7 @@ namespace Cassa.Forms.Default
             this.panel2 = new System.Windows.Forms.Panel();
             this.importiVendita1 = new Cassa.ImportiVendita();
             this.panelModalitaIncasso = new System.Windows.Forms.Panel();
+            this.btnAcconto = new System.Windows.Forms.Button();
             this.panelinoPreventivo = new System.Windows.Forms.Panel();
             this.chkDaFatturare = new System.Windows.Forms.CheckBox();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -135,11 +136,11 @@ namespace Cassa.Forms.Default
             this.tblNominativo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 26.6436F));
             this.tblNominativo.Controls.Add(this.txtNote, 1, 0);
             this.tblNominativo.Controls.Add(this.infoNominativo1, 0, 0);
-            this.tblNominativo.Location = new System.Drawing.Point(601, 34);
+            this.tblNominativo.Location = new System.Drawing.Point(599, 34);
             this.tblNominativo.Name = "tblNominativo";
             this.tblNominativo.RowCount = 1;
             this.tblNominativo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblNominativo.Size = new System.Drawing.Size(313, 104);
+            this.tblNominativo.Size = new System.Drawing.Size(315, 104);
             this.tblNominativo.TabIndex = 125;
             // 
             // txtNote
@@ -148,7 +149,7 @@ namespace Cassa.Forms.Default
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNote.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNote.Location = new System.Drawing.Point(232, 3);
+            this.txtNote.Location = new System.Drawing.Point(234, 3);
             this.txtNote.Multiline = true;
             this.txtNote.Name = "txtNote";
             this.txtNote.Size = new System.Drawing.Size(78, 98);
@@ -162,7 +163,7 @@ namespace Cassa.Forms.Default
             this.infoNominativo1.Location = new System.Drawing.Point(3, 3);
             this.infoNominativo1.Name = "infoNominativo1";
             this.infoNominativo1.NominativoCliente = ((Repository.Anagrafiche.Nominativo)(resources.GetObject("infoNominativo1.NominativoCliente")));
-            this.infoNominativo1.Size = new System.Drawing.Size(223, 98);
+            this.infoNominativo1.Size = new System.Drawing.Size(225, 98);
             this.infoNominativo1.TabIndex = 2;
             // 
             // btnPreventivo
@@ -177,24 +178,24 @@ namespace Cassa.Forms.Default
             this.btnPreventivo.UseVisualStyleBackColor = true;
             this.btnPreventivo.Click += new System.EventHandler(this.BtnPreventivoClick);
             // 
-            // btnAnticipo
+            // btnCaparra
             // 
-            this.btnAnticipo.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnAnticipo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAnticipo.Location = new System.Drawing.Point(2, 3);
-            this.btnAnticipo.Name = "btnAnticipo";
-            this.btnAnticipo.Size = new System.Drawing.Size(84, 50);
-            this.btnAnticipo.TabIndex = 2;
-            this.btnAnticipo.Text = "Caparra";
-            this.btnAnticipo.UseVisualStyleBackColor = true;
-            this.btnAnticipo.Click += new System.EventHandler(this.BtnAnticipoClick);
+            this.btnCaparra.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCaparra.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCaparra.Location = new System.Drawing.Point(3, 3);
+            this.btnCaparra.Name = "btnCaparra";
+            this.btnCaparra.Size = new System.Drawing.Size(153, 49);
+            this.btnCaparra.TabIndex = 2;
+            this.btnCaparra.Text = "Caparra\r\n(no scontrino)";
+            this.btnCaparra.UseVisualStyleBackColor = true;
+            this.btnCaparra.Click += new System.EventHandler(this.BtnAnticipoClick);
             // 
             // btnSaldo
             // 
             this.btnSaldo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSaldo.Location = new System.Drawing.Point(92, 3);
+            this.btnSaldo.Location = new System.Drawing.Point(3, 52);
             this.btnSaldo.Name = "btnSaldo";
-            this.btnSaldo.Size = new System.Drawing.Size(89, 49);
+            this.btnSaldo.Size = new System.Drawing.Size(153, 52);
             this.btnSaldo.TabIndex = 3;
             this.btnSaldo.Text = "Saldo";
             this.btnSaldo.UseVisualStyleBackColor = true;
@@ -204,7 +205,7 @@ namespace Cassa.Forms.Default
             // 
             this.numIncasso.DecimalPlaces = 2;
             this.numIncasso.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numIncasso.Location = new System.Drawing.Point(189, 12);
+            this.numIncasso.Location = new System.Drawing.Point(164, 62);
             this.numIncasso.Maximum = new decimal(new int[] {
             -1594967296,
             0,
@@ -216,7 +217,7 @@ namespace Cassa.Forms.Default
             0,
             -2147483648});
             this.numIncasso.Name = "numIncasso";
-            this.numIncasso.Size = new System.Drawing.Size(123, 31);
+            this.numIncasso.Size = new System.Drawing.Size(145, 31);
             this.numIncasso.TabIndex = 4;
             this.numIncasso.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -226,7 +227,7 @@ namespace Cassa.Forms.Default
             this.btnIncassoCnt.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnIncassoCnt.ImageIndex = 2;
             this.btnIncassoCnt.ImageList = this.imageList1;
-            this.btnIncassoCnt.Location = new System.Drawing.Point(113, 60);
+            this.btnIncassoCnt.Location = new System.Drawing.Point(113, 110);
             this.btnIncassoCnt.Name = "btnIncassoCnt";
             this.btnIncassoCnt.Size = new System.Drawing.Size(199, 78);
             this.btnIncassoCnt.TabIndex = 5;
@@ -246,7 +247,7 @@ namespace Cassa.Forms.Default
             // btnIncassoAltri
             // 
             this.btnIncassoAltri.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnIncassoAltri.Location = new System.Drawing.Point(4, 60);
+            this.btnIncassoAltri.Location = new System.Drawing.Point(4, 110);
             this.btnIncassoAltri.Name = "btnIncassoAltri";
             this.btnIncassoAltri.Size = new System.Drawing.Size(103, 78);
             this.btnIncassoAltri.TabIndex = 6;
@@ -268,7 +269,7 @@ namespace Cassa.Forms.Default
             this.btnProdotti.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnProdotti.BackgroundImage")));
             this.btnProdotti.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnProdotti.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnProdotti.Location = new System.Drawing.Point(601, 144);
+            this.btnProdotti.Location = new System.Drawing.Point(599, 144);
             this.btnProdotti.Name = "btnProdotti";
             this.btnProdotti.Size = new System.Drawing.Size(200, 100);
             this.btnProdotti.TabIndex = 0;
@@ -345,15 +346,28 @@ namespace Cassa.Forms.Default
             // 
             // panelModalitaIncasso
             // 
+            this.panelModalitaIncasso.Controls.Add(this.btnAcconto);
             this.panelModalitaIncasso.Controls.Add(this.numIncasso);
             this.panelModalitaIncasso.Controls.Add(this.btnSaldo);
             this.panelModalitaIncasso.Controls.Add(this.btnIncassoAltri);
-            this.panelModalitaIncasso.Controls.Add(this.btnAnticipo);
+            this.panelModalitaIncasso.Controls.Add(this.btnCaparra);
             this.panelModalitaIncasso.Controls.Add(this.btnIncassoCnt);
-            this.panelModalitaIncasso.Location = new System.Drawing.Point(599, 429);
+            this.panelModalitaIncasso.Location = new System.Drawing.Point(599, 374);
             this.panelModalitaIncasso.Name = "panelModalitaIncasso";
-            this.panelModalitaIncasso.Size = new System.Drawing.Size(315, 143);
+            this.panelModalitaIncasso.Size = new System.Drawing.Size(315, 198);
             this.panelModalitaIncasso.TabIndex = 173;
+            // 
+            // btnAcconto
+            // 
+            this.btnAcconto.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnAcconto.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAcconto.Location = new System.Drawing.Point(164, 3);
+            this.btnAcconto.Name = "btnAcconto";
+            this.btnAcconto.Size = new System.Drawing.Size(147, 49);
+            this.btnAcconto.TabIndex = 7;
+            this.btnAcconto.Text = "Acconto\r\n(scontrino)";
+            this.btnAcconto.UseVisualStyleBackColor = true;
+            this.btnAcconto.Click += new System.EventHandler(this.button1_Click);
             // 
             // panelinoPreventivo
             // 
@@ -361,9 +375,9 @@ namespace Cassa.Forms.Default
             this.panelinoPreventivo.Controls.Add(this.btnPreventivo);
             this.panelinoPreventivo.Controls.Add(this.dtaOpzione);
             this.panelinoPreventivo.Controls.Add(this.lblOpzione);
-            this.panelinoPreventivo.Location = new System.Drawing.Point(601, 356);
+            this.panelinoPreventivo.Location = new System.Drawing.Point(599, 301);
             this.panelinoPreventivo.Name = "panelinoPreventivo";
-            this.panelinoPreventivo.Size = new System.Drawing.Size(313, 67);
+            this.panelinoPreventivo.Size = new System.Drawing.Size(315, 67);
             this.panelinoPreventivo.TabIndex = 174;
             // 
             // chkDaFatturare
@@ -475,9 +489,9 @@ namespace Cassa.Forms.Default
             // 
             this.lblAttenzione.Font = new System.Drawing.Font("Calibri", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAttenzione.ForeColor = System.Drawing.Color.Red;
-            this.lblAttenzione.Location = new System.Drawing.Point(601, 299);
+            this.lblAttenzione.Location = new System.Drawing.Point(602, 247);
             this.lblAttenzione.Name = "lblAttenzione";
-            this.lblAttenzione.Size = new System.Drawing.Size(309, 51);
+            this.lblAttenzione.Size = new System.Drawing.Size(312, 51);
             this.lblAttenzione.TabIndex = 179;
             this.lblAttenzione.Text = "2021";
             this.lblAttenzione.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -544,7 +558,7 @@ namespace Cassa.Forms.Default
 
         #endregion
         private System.Windows.Forms.Button btnPreventivo;
-        private System.Windows.Forms.Button btnAnticipo;
+        private System.Windows.Forms.Button btnCaparra;
         private System.Windows.Forms.Button btnSaldo;
         private System.Windows.Forms.Button btnIncassoAltri;
         private System.Windows.Forms.NumericUpDown numIncasso;
@@ -579,5 +593,6 @@ namespace Cassa.Forms.Default
         private System.Windows.Forms.Label lblAttenzione;
         private System.Windows.Forms.Button btnCAS001;
         private System.Windows.Forms.CheckBox chkDaFatturare;
+        private System.Windows.Forms.Button btnAcconto;
     }
 }
