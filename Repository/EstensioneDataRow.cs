@@ -189,6 +189,14 @@ namespace Repository
             {
                 return (T)(object)TransformToBuono(valore);
             }
+            if (typeof(T) == typeof(Pack))
+            {
+                return (T)(object)TransformToPack(valore);
+            }
+            if (typeof(T) == typeof(Voucher))
+            {
+                return (T)(object)TransformToVoucher(valore);
+            }
             if (typeof(T) == typeof(TipoIncasso))
             {
                 return (T)(object)TransformToTipoIncasso(valore);
@@ -524,6 +532,7 @@ namespace Repository
                 p.ModalitaIncasso.ID = r["idmodalitaincasso"].ValoreCampo<int>();
                 p.Buono.ID = r["idbuono"].ValoreCampo<int>();
                 p.Voucher.ID = r["idvoucher"].ValoreCampo<int>();
+                p.Pack.ID = r["idpack"].ValoreCampo<int>();
                 p.PuntoVendita.ID = r["idpuntovendita"].ValoreCampo<int>();
                 p.Settore.ID = r["idsettore"].ValoreCampo<int>();
                 p.Importo = r["importo"].ValoreCampo<decimal>();
@@ -557,6 +566,44 @@ namespace Repository
                 throw;
             }
         }
+        private static Pack TransformToPack(DataRow r)
+        {
+            Pack p = new Pack();
+            try
+            {
+                p.ID = r["ID"].ValoreCampo<int>();
+                p.Codice = r["codice"].ValoreCampo<string>();
+                p.Costo = r["costo"].ValoreCampo<decimal>();
+                p.Ingressi = r["ingressi"].ValoreCampo<int>();
+                p.Venduto = r["venduto"].ValoreCampo<bool>();
+                p.DataVendita = r["DataVendita"].ValoreCampo<DateTime>();
+                return p;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        private static Voucher TransformToVoucher(DataRow r)
+        {
+            Voucher p = new Voucher();
+            try
+            {
+                p.ID = r["ID"].ValoreCampo<int>();
+                p.Codice = r["codice"].ValoreCampo<string>();
+                p.Dal = r["Dal"].ValoreCampo<DateTime>();
+                p.Al = r["Al"].ValoreCampo<DateTime>();
+                p.Valido = r["valido"].ValoreCampo<bool>();
+                return p;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+
+
         private static TipoIncasso TransformToTipoIncasso(DataRow r)
         {
             TipoIncasso p = new TipoIncasso();

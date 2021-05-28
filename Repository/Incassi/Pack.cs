@@ -16,7 +16,7 @@ namespace Repository.Incassi
         public bool Venduto { get; set; }
         public DateTime DataVendita { get; set; }
 
-        public int CompareTo(Voucher other)
+        public int CompareTo(Pack other)
         {
             return Codice.CompareTo(other.Codice);
         }
@@ -26,7 +26,7 @@ namespace Repository.Incassi
             return this.GetHashCode();
         }
 
-        public bool Equals(Voucher other)
+        public bool Equals(Pack other)
         {
             if (ReferenceEquals(null, other))
             {
@@ -36,20 +36,20 @@ namespace Repository.Incassi
             {
                 return true;
             }
-            return this.Codice == other.Codice;
+            return this.ID == other.ID;
         }
 
         public override bool Equals(object obj)
         {
-            Voucher temp = obj as Voucher;
+            Pack temp = obj as Pack;
             if (temp == null)
                 return false;
             return this.Equals(temp);
         }
-        public Voucher Clone()
+        public Pack Clone()
         {
             Type type = this.GetType();
-            Voucher r = new Voucher();
+            Pack r = new Pack();
             var props = type.GetProperties();
             foreach (var prop in props)
             {

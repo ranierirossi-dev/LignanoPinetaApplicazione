@@ -357,6 +357,12 @@ namespace Cassa.Stampa
 
             if (TipoIncasso == "saldo" || TipoIncasso == "acconto")
             {
+                /// QUA DETERMINO IL TIPO DI INCASSO
+                /// 
+                Incasso incasso = vendita.Incassi.OrderByDescending(x => x.ID).First();
+                Pack packUtilizzato = null;
+                ///////////////////////////////////////////////////////////////////////
+
                 XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
                 ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
                 ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
@@ -377,6 +383,17 @@ namespace Cassa.Stampa
                             Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetVenditaPack(pack);
                             Program.DescrizionePackInVendita = "";
                         }
+                    }
+
+
+
+                    
+                    // SE PAGO CON UN PACCHETTO INGRESSI, ALLORA AZZERO L'IMPORTO DEL PAGAMENTO 
+                    if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
+                    {
+                        packUtilizzato = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(incasso.Pack.Codice);
+                        dettaglio.ImportoLordo = 0;
+                        importoincassato = 0;
                     }
 
                     if (ImportiRigaPerRiga)
@@ -419,10 +436,20 @@ namespace Cassa.Stampa
                     }
                 }
 
-                Incasso incasso = vendita.Incassi.OrderByDescending(x => x.ID).First();
+                
 
                 bool stampareScontrino = true;
 
+                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
+                {
+                    if (packUtilizzato != null)
+                    {
+                        sb.Append(ecr.Messaggio($"Pack {packUtilizzato.Codice}"));
+                        sb.Append(ecr.Messaggio($"Ingresso {packUtilizzato.Usati} di {packUtilizzato.Ingressi}"));
+
+                    }
+
+                }
 
                 if (incasso.ModalitaIncasso.Descrizione.ToLower() == "contanti")
                 {

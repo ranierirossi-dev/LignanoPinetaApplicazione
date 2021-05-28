@@ -583,6 +583,7 @@ namespace Repository.ManagerArchivi
                     lp.Add(new SqlParameter("IDVOUCHER", record.Voucher.ID));
                 else
                     lp.Add(new SqlParameter("IDVOUCHER", 0));
+
                 if (record.Pack != null)
                     lp.Add(new SqlParameter("IDPACK", record.Pack.ID));
                 else

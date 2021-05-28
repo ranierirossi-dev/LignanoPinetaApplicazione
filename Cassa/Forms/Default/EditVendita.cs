@@ -865,6 +865,8 @@ namespace Cassa.Forms.Default
             }
             
             List<Incasso> lista = new List<Incasso>();
+
+
             lista.Add(new Incasso()
             {
                 Buono = new Buono(),
@@ -881,6 +883,12 @@ namespace Cassa.Forms.Default
 
             if (Program.VoucherImpostato != "")
             {
+                // PER EVITARE 2 REGISTRAZIONI E QUINDI ANCHE 2 SALDI
+                if (importo == 0)
+                {
+                    lista.Clear();
+                }
+
                 Voucher v = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(Program.VoucherImpostato);
                 lista.Add(new Incasso()
                 {

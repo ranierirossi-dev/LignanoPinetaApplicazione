@@ -433,6 +433,11 @@ namespace Repository.ManagerArchivi
             List<Zona> listaZone = ds.Tables[7].TransformToList<Zona>();
             List<Convenzione> listaConvenzioni = ds.Tables[8].TransformToList<Convenzione>();
 
+            List<Pack> listaPack = ds.Tables[9].TransformToList<Pack>();
+            List<Voucher> listaVoucher = ds.Tables[10].TransformToList<Voucher>();
+
+
+
             listaZone.ForEach(zona =>
             {
                 zona.Settori = listaSettori.Where(isettore => isettore.Zona.ID == zona.ID).ToList();
@@ -516,6 +521,15 @@ namespace Repository.ManagerArchivi
                     Buono buono = listaBuoni.Find(x => x.Equals(incassoDettaglio.Buono));
                     if (buono!=null)
                         incassoDettaglio.Buono = buono;
+
+                    Pack pack = listaPack.Find(x => x.ID == incassoDettaglio.Pack.ID);
+                    if (pack != null)
+                        incassoDettaglio.Pack = pack;
+
+
+                    Voucher voucher = listaVoucher.Find(x => x.ID==incassoDettaglio.Voucher.ID);
+                    if (voucher != null)
+                        incassoDettaglio.Voucher = voucher;
 
                     TipoIncasso tipoincassoDettaglio = proxyLocale.TipoIncasso.Find(x => x.Equals(incassoDettaglio.TipoIncasso));
                     if (tipoincassoDettaglio!=null)
