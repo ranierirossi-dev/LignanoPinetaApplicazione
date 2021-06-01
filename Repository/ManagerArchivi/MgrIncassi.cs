@@ -26,8 +26,7 @@ namespace Repository.ManagerArchivi
             string updatePack = "UPDATE INCASSI.PACKS SET VENDUTO = 1, DATAVENDITA = GETDATE() WHERE CODICE = '" + pack.Codice + "'";
             conn.ExecuteSql(updatePack);
         }
-
-
+        
         public void SetImportoAZaroPerVoucher(Vendita v)
         {
             conn.ExecuteSql("UPDATE OCCUPAZIONE.DETTAGLIVENDITA SET IMPORTODALISTINO = 0, LOCK_IMPORTO=1, IMPORTO=0 WHERE IDVENDITA = " + v.ID);
