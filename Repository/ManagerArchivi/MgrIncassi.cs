@@ -578,16 +578,19 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("TIPOOPERAZIONE", record.TipoOperazione));
                 lp.Add(new SqlParameter("IDMODALITAINCASSO", record.ModalitaIncasso.ID));
                 lp.Add(new SqlParameter("IDBUONO", record.Buono.ID));
+                
                 if (record.Voucher!=null)
                     lp.Add(new SqlParameter("IDVOUCHER", record.Voucher.ID));
                 else
                     lp.Add(new SqlParameter("IDVOUCHER", 0));
 
+                
                 if (record.Pack != null)
                     lp.Add(new SqlParameter("IDPACK", record.Pack.ID));
                 else
                     lp.Add(new SqlParameter("IDPACK", 0));
 
+                
                 lp.Add(new SqlParameter("IDPUNTOVENDITA", record.PuntoVendita.ID));
                 lp.Add(new SqlParameter("IDSETTORE", record.Settore.ID));
                 lp.Add(new SqlParameter("IMPORTO", record.Importo));

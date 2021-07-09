@@ -1432,7 +1432,11 @@ namespace Cassa.Forms
             Voucher voucher = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoVoucher(codiceVoucher);
             if (voucher.Valido)
             {
-                dtaDal.Value = voucher.Dal;
+                if (voucher.Dal < DateTime.Today)
+                { dtaDal.Value = DateTime.Today; }
+                else
+                { dtaDal.Value = voucher.Dal; }
+                
                 DataFinePeriodo = voucher.Al;
 
                 
