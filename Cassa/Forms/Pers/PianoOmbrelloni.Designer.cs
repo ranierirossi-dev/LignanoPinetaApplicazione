@@ -42,6 +42,9 @@
             this.btnAggiorna = new System.Windows.Forms.Button();
             this.splitContainerPiano = new System.Windows.Forms.SplitContainer();
             this.button1 = new System.Windows.Forms.Button();
+            this.dtaAl = new System.Windows.Forms.DateTimePicker();
+            this.label1 = new System.Windows.Forms.Label();
+            this.chkNascondiOccupati = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.picPiano)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picPosti)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picGiorni)).BeginInit();
@@ -103,7 +106,7 @@
             // 
             // btnGiu
             // 
-            this.btnGiu.Location = new System.Drawing.Point(251, 13);
+            this.btnGiu.Location = new System.Drawing.Point(513, 13);
             this.btnGiu.Name = "btnGiu";
             this.btnGiu.Size = new System.Drawing.Size(48, 23);
             this.btnGiu.TabIndex = 5;
@@ -113,7 +116,7 @@
             // 
             // btnSu
             // 
-            this.btnSu.Location = new System.Drawing.Point(305, 13);
+            this.btnSu.Location = new System.Drawing.Point(567, 13);
             this.btnSu.Name = "btnSu";
             this.btnSu.Size = new System.Drawing.Size(48, 23);
             this.btnSu.TabIndex = 6;
@@ -123,7 +126,7 @@
             // 
             // btnLeft
             // 
-            this.btnLeft.Location = new System.Drawing.Point(359, 13);
+            this.btnLeft.Location = new System.Drawing.Point(621, 13);
             this.btnLeft.Name = "btnLeft";
             this.btnLeft.Size = new System.Drawing.Size(48, 23);
             this.btnLeft.TabIndex = 7;
@@ -133,7 +136,7 @@
             // 
             // btnRight
             // 
-            this.btnRight.Location = new System.Drawing.Point(413, 13);
+            this.btnRight.Location = new System.Drawing.Point(675, 13);
             this.btnRight.Name = "btnRight";
             this.btnRight.Size = new System.Drawing.Size(48, 23);
             this.btnRight.TabIndex = 8;
@@ -226,7 +229,7 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(467, 14);
+            this.button1.Location = new System.Drawing.Point(729, 14);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(93, 23);
             this.button1.TabIndex = 11;
@@ -234,11 +237,46 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.Button1Click1);
             // 
+            // dtaAl
+            // 
+            this.dtaAl.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtaAl.Location = new System.Drawing.Point(272, 13);
+            this.dtaAl.Name = "dtaAl";
+            this.dtaAl.Size = new System.Drawing.Size(105, 20);
+            this.dtaAl.TabIndex = 12;
+            this.dtaAl.Value = new System.DateTime(2100, 6, 7, 0, 0, 0, 0);
+            this.dtaAl.ValueChanged += new System.EventHandler(this.dtaAl_ValueChanged);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(250, 15);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(16, 13);
+            this.label1.TabIndex = 11;
+            this.label1.Text = "->";
+            // 
+            // chkNascondiOccupati
+            // 
+            this.chkNascondiOccupati.AutoSize = true;
+            this.chkNascondiOccupati.Checked = true;
+            this.chkNascondiOccupati.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkNascondiOccupati.Location = new System.Drawing.Point(384, 15);
+            this.chkNascondiOccupati.Name = "chkNascondiOccupati";
+            this.chkNascondiOccupati.Size = new System.Drawing.Size(113, 17);
+            this.chkNascondiOccupati.TabIndex = 13;
+            this.chkNascondiOccupati.Text = "nascondi occupati";
+            this.chkNascondiOccupati.UseVisualStyleBackColor = true;
+            this.chkNascondiOccupati.CheckedChanged += new System.EventHandler(this.chkNascondiOccupati_CheckedChanged);
+            // 
             // PianoOmbrelloni
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(953, 479);
+            this.Controls.Add(this.chkNascondiOccupati);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.dtaAl);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.btnRight);
@@ -266,6 +304,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerPiano)).EndInit();
             this.splitContainerPiano.ResumeLayout(false);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -285,5 +324,8 @@
         private System.Windows.Forms.SplitContainer splitContainerPiano;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnAggiorna;
+        private System.Windows.Forms.DateTimePicker dtaAl;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.CheckBox chkNascondiOccupati;
     }
 }

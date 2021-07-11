@@ -16,6 +16,36 @@ namespace Cassa.Forms.Lsg
 {
     public partial class PianoOmbrelloni : Form
     {
+        private class PostoTemp
+        {
+            public string Posto { get; set; }
+            public DateTime Dal { get; set; }
+            public DateTime Al { get; set; }
+            public bool Full { 
+                get {
+                    int giorni = Al.Date.Subtract(Dal.Date).Days+1;
+                    int occupati = Giorni.Count(x => x.Occupato);
+                    return (giorni==occupati); 
+                } 
+            }
+            public HashSet<PostoDay> Giorni { get; set; }
+        }
+
+        private class PostoDay: IEquatable<PostoDay>
+        {
+            public DateTime Giorno { get; set; }
+            public bool Occupato { get; set; }
+
+            public bool Equals(PostoDay other)
+            {
+                return Giorno==other.Giorno;
+            }
+            public override int GetHashCode()
+            {
+                return base.GetHashCode();
+            }
+        }
+
         private Bitmap bmPianoClean;
         private class PostoDisegno
         {
@@ -55,21 +85,60 @@ namespace Cassa.Forms.Lsg
             cboSettori.DisplayMember = "DescrizioneCompleta";
             cboSettori.DataSource = Program.PuntoVenditaSelezionato.Settori;
             dtaDal.Value = DataIniziale;
+            dtaAl.Value = DateTime.Today.AddDays(14);
         }
         private void CboSettoriSelectedIndexChanged(object sender, EventArgs e)
         {
             if ((cboSettori.SelectedItem as Settore) == null) return;
             RefreshDati();
         }
-        void DisegnaPiano(DateTime dal, DateTime al, Settore s)
+        void DisegnaPiano(DateTime dal, DateTime al, Settore s, bool nascondiOccupati)
         {
             int altGiorno = 12;
             int larGiorno = 20;
 
 
             List<Posto> listaPostiReali = Program.ProxyProgramma.RepositoryAttivo.RepoMappa.GetPosti(s);
+
             List<Vendita> listaOccupazione = Program.ClassePerOccupazione.GetOccupazione(dal, al, s);
 
+            /// sequenza di filtro delle occupazioni full periodo
+            /// 
+            List<PostoTemp> listaPostiDisponibili = new List<PostoTemp>();
+            foreach (Posto item in listaPostiReali)
+            {
+                PostoTemp pt = new PostoTemp()
+                {
+                    Dal = dal,
+                    Al = al,
+                    Posto = item.Insegna2,
+                    Giorni = new HashSet<PostoDay>()
+                };
+                List<DettaglioVendita> listaDettagliTemp = new List<DettaglioVendita>();
+                foreach (Vendita v in listaOccupazione)
+                {
+                    foreach (DettaglioVendita d in v.Dettagli.Where(x => x.IsProdotto && x.Riga == item.Riga && x.Colonna == item.Colonna && x.Settore.Equals(item.Settore)))
+                    {
+                        for (DateTime data = d.Dal; data <= d.Al; data = data.AddDays(1))
+                        {
+                            if (data >= pt.Dal && data <= pt.Al)
+                            {
+                                pt.Giorni.Add(new PostoDay() { Giorno = data, Occupato = true });
+                            }
+                        }
+                    }
+                }
+                listaPostiDisponibili.Add(pt);
+            }
+            List<PostoTemp> postiFull = listaPostiDisponibili.Where(x => x.Full).ToList();
+            List<PostoTemp> postiUtili = listaPostiDisponibili.Where(x => !x.Full).ToList();
+
+            if (nascondiOccupati)
+                listaPostiReali.RemoveAll(x => postiFull.Select(y => y.Posto).Contains(x.Insegna2));
+
+
+
+            ////////////////////////////////////////////////////////////////////////////////
             //List<Posto> lista = Program.ClassePerOccupazione.GetDisponibilita(dal, al, s);
 
             Bitmap bmPiano = new Bitmap(((al.Subtract(dal).Days + 1) * larGiorno) + 1, (altGiorno * listaPostiReali.Count) + 1);
@@ -274,6 +343,8 @@ namespace Cassa.Forms.Lsg
         private void dtaDal_ValueChanged(object sender, EventArgs e)
         {
             DataIniziale = dtaDal.Value.Date;
+            dtaAl.MinDate = dtaDal.Value.Date;
+            dtaAl.MaxDate = dtaDal.Value.Date.AddDays(180);
             RefreshDati();
         }
         private void button1_Click(object sender, EventArgs e)
@@ -352,7 +423,25 @@ namespace Cassa.Forms.Lsg
             picPiano.Location = new Point(0, 0);
             picPosti.Location = new Point(0, 0);
             picGiorni.Location = new Point(0, 0);
-            DisegnaPiano(dtaDal.Value.Date, dtaDal.Value.Date.AddDays(180), cboSettori.SelectedItem as Settore);
+            DisegnaPiano(dtaDal.Value.Date, dtaAl.Value.Date, cboSettori.SelectedItem as Settore, chkNascondiOccupati.Checked);
+        }
+
+        private void dtaAl_ValueChanged(object sender, EventArgs e)
+        {
+            DataIniziale = dtaDal.Value.Date;
+            dtaAl.MinDate = dtaDal.Value.Date;
+            RefreshDati();
+
+        }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chkNascondiOccupati_CheckedChanged(object sender, EventArgs e)
+        {
+            RefreshDati();
         }
     }
 }
