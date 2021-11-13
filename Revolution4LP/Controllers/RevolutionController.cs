@@ -141,9 +141,13 @@ namespace Revolution4LP.Controllers
                 foreach (Rate4Program rate in lista)
                 {
                     revenue.Add(new rateRevenue() { data = rate.date, code = "light", sub = "d", intera = rate.light });
+                    revenue.Add(new rateRevenue() { data = rate.date, code = "light", sub = "q", intera = rate.light });
                     revenue.Add(new rateRevenue() { data = rate.date, code = "elite", sub = "d", intera = rate.elite });
+                    revenue.Add(new rateRevenue() { data = rate.date, code = "elite", sub = "q", intera = rate.elite });
                     revenue.Add(new rateRevenue() { data = rate.date, code = "vip", sub = "d", intera = rate.vip });
+                    revenue.Add(new rateRevenue() { data = rate.date, code = "vip", sub = "q", intera = rate.vip });
                     revenue.Add(new rateRevenue() { data = rate.date, code = "rb", sub = "d", intera = rate.vip + 10 });
+                    revenue.Add(new rateRevenue() { data = rate.date, code = "rb", sub = "q", intera = rate.vip + 10 });
                     /////////////////////
                     revenue.Add(new rateRevenue() { data = rate.date, code = "light", sub = "c", intera = rate.light + 1 });
                     revenue.Add(new rateRevenue() { data = rate.date, code = "elite", sub = "c", intera = rate.elite + 1 });

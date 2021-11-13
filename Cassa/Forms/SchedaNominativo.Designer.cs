@@ -233,7 +233,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtCognome.Location = new System.Drawing.Point(222, 3);
             this.txtCognome.Name = "txtCognome";
-            this.txtCognome.Size = new System.Drawing.Size(141, 20);
+            this.txtCognome.Size = new System.Drawing.Size(140, 20);
             this.txtCognome.TabIndex = 1;
             this.txtCognome.Leave += new System.EventHandler(this.txtCognome_Leave);
             // 
@@ -343,9 +343,9 @@
             this.txtNome.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtNome.Location = new System.Drawing.Point(369, 3);
+            this.txtNome.Location = new System.Drawing.Point(368, 3);
             this.txtNome.Name = "txtNome";
-            this.txtNome.Size = new System.Drawing.Size(188, 20);
+            this.txtNome.Size = new System.Drawing.Size(189, 20);
             this.txtNome.TabIndex = 2;
             this.txtNome.TextChanged += new System.EventHandler(this.txtNome_TextChanged);
             this.txtNome.Leave += new System.EventHandler(this.txtNome_Leave);
@@ -399,7 +399,7 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 31.97674F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68.02325F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 193F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 194F));
             this.tableLayoutPanel2.Controls.Add(this.lblNominativo, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.txtNome, 3, 0);
             this.tableLayoutPanel2.Controls.Add(this.txtCognome, 2, 0);

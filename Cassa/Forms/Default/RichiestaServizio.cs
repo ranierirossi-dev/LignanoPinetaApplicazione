@@ -241,22 +241,38 @@ namespace Cassa.Forms.Default
 
         private void btnOggi_Click(object sender, EventArgs e)
         {
-            dtaDal.Value = DateTime.Today.Date;
-            dtaAl.Value = DateTime.Today.Date;
+            if (dtaDal.MinDate.Subtract(DateTime.Today.Date).TotalSeconds < 0)
+                dtaDal.Value = DateTime.Today.Date;
+            else
+                dtaDal.Value = Program.configFile.InizioStagione;
+
+            if (dtaAl.MinDate.Subtract(DateTime.Today.Date).TotalSeconds < 0)
+                dtaAl.Value = DateTime.Today.Date;
+            else
+                dtaAl.Value = Program.configFile.InizioStagione;
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            dtaDal.Value = DateTime.Today.Date.AddDays(1);
-            dtaAl.Value = DateTime.Today.Date.AddDays(1);
+            if (dtaDal.MinDate.Subtract(DateTime.Today.Date.AddDays(1)).TotalSeconds < 0)
+                dtaDal.Value = DateTime.Today.Date.AddDays(1);
+            else
+                dtaDal.Value = Program.configFile.InizioStagione;
 
+            if (dtaAl.MinDate.Subtract(DateTime.Today.Date).TotalSeconds < 0)
+                dtaAl.Value = DateTime.Today.Date.AddDays(1);
+            else
+                dtaAl.Value = Program.configFile.InizioStagione;
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            // se oggi è sabato allora seleziono oggi e domani
-            // se oggi è domenica allora weekend successivo
-            var oggi = DateTime.Today.Date.DayOfWeek;
+            if (dtaDal.MinDate.Subtract(DateTime.Today.Date).TotalSeconds > 0)
+                return;
+
+                // se oggi è sabato allora seleziono oggi e domani
+                // se oggi è domenica allora weekend successivo
+                var oggi = DateTime.Today.Date.DayOfWeek;
             switch (oggi)
             {
                 case DayOfWeek.Sunday:
