@@ -456,6 +456,9 @@ namespace Cassa.Forms.Default
 
             foreach (Incasso incasso in e.ListaIncassi)
             {
+                if (incasso.TipoIncasso == null)
+                { incasso.TipoIncasso = Program.ProxyProgramma.TipoIncasso.Single(x => x.Descrizione.ToLower() == "saldo"); }
+
                 incasso.DebitoInAperturaPratica = SaveDebitoInAperturaPratica;
                 incasso.DebitoInChiusuraPratica = VenditaInAtto.TotaleDaPagare;
 
@@ -949,6 +952,8 @@ namespace Cassa.Forms.Default
 
         private void frmDettaglioExtraSelezionato(object sender, DettaglioEventArgs e)
         {
+            
+            
             Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(e.Dettaglio);
             VenditaInAtto.Dettagli.Add(e.Dettaglio);
             ElaboraTariffa();
@@ -988,7 +993,8 @@ namespace Cassa.Forms.Default
                 Dal = dettaglioPadre.Dal,
                 Al = dettaglioPadre.Al,
                 Vendita = VenditaInAtto,
-                Posizione = Program.ProxyProgramma.Posizioni.Find(x => x.Sigla.ToLower() == "s"),
+                //Posizione = Program.ProxyProgramma.Posizioni.Find(x => x.Sigla.ToLower() == "s"),
+                Posizione = dettaglioPadre.Posizione,
                 InsegnaPosto = "",
                 InsegnaPosto2 = "",
                 IDPadre = dettaglioPadre.ID,

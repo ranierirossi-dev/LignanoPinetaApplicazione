@@ -152,7 +152,14 @@ namespace Cassa.Forms.Default
                 DettaglioInAtto.Pacchetto = pac;
                 DettaglioInAtto.InsegnaPosto = "";
                 DettaglioInAtto.InsegnaPosto2 = "";
-
+                if (DettaglioInAtto.Posizione == null)
+                {
+                    DettaglioInAtto.Posizione = Program.ProxyProgramma.Posizioni.Single(x => x.Sigla.ToLower() == "std");
+                }
+                //else
+                //{
+                //    DettaglioInAtto.Posizione = Program.ProxyProgramma.Posizioni.Single(x => x.Sigla.ToLower() == "std");
+                //}
                 DettaglioSelezionato(this, new DettaglioEventArgs() { Dettaglio = DettaglioInAtto });
             }
             Close();

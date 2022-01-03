@@ -65,6 +65,7 @@
     <Reference Include="System">
       <Name>System</Name>
     </Reference>
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data">
       <Name>System.Data</Name>
     </Reference>
@@ -75,6 +76,159 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DatabaseUpdate\Updater.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Bagnini.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Bagnini.Designer.cs">
+      <DependentUpon>Anagrafiche_Bagnini.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Convenzioni.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Convenzioni.Designer.cs">
+      <DependentUpon>Anagrafiche_Convenzioni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Nominativi.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Nominativi.Designer.cs">
+      <DependentUpon>Anagrafiche_Nominativi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Operatori.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_Operatori.Designer.cs">
+      <DependentUpon>Anagrafiche_Operatori.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_OperatoriPuntoVendita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_OperatoriPuntoVendita.Designer.cs">
+      <DependentUpon>Anagrafiche_OperatoriPuntoVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_PostiAbbinatiConvenzione.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_PostiAbbinatiConvenzione.Designer.cs">
+      <DependentUpon>Anagrafiche_PostiAbbinatiConvenzione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_PuntiVendita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Anagrafiche_PuntiVendita.Designer.cs">
+      <DependentUpon>Anagrafiche_PuntiVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\CALENDARIO.cs" />
+    <Compile Include="DRBEACHDataModelCode\CALENDARIO.Designer.cs">
+      <DependentUpon>CALENDARIO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Configurazione_Parametri.cs" />
+    <Compile Include="DRBEACHDataModelCode\Configurazione_Parametri.Designer.cs">
+      <DependentUpon>Configurazione_Parametri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\ConnectionHelper.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_Buoni.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_Buoni.Designer.cs">
+      <DependentUpon>Incassi_Buoni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Incassi_ModalitaIncasso.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_ModalitaIncasso.Designer.cs">
+      <DependentUpon>Incassi_ModalitaIncasso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Incassi_Packs.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_Packs.Designer.cs">
+      <DependentUpon>Incassi_Packs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Incassi_TipoIncasso.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_TipoIncasso.Designer.cs">
+      <DependentUpon>Incassi_TipoIncasso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Incassi_VoceIncasso_DettagliVendita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_VoceIncasso_DettagliVendita.Designer.cs">
+      <DependentUpon>Incassi_VoceIncasso_DettagliVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Incassi_VociIncasso.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_VociIncasso.Designer.cs">
+      <DependentUpon>Incassi_VociIncasso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Incassi_Vouchers.cs" />
+    <Compile Include="DRBEACHDataModelCode\Incassi_Vouchers.Designer.cs">
+      <DependentUpon>Incassi_Vouchers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Listini_Listini.cs" />
+    <Compile Include="DRBEACHDataModelCode\Listini_Listini.Designer.cs">
+      <DependentUpon>Listini_Listini.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Listini_LunghezzaPeriodo.cs" />
+    <Compile Include="DRBEACHDataModelCode\Listini_LunghezzaPeriodo.Designer.cs">
+      <DependentUpon>Listini_LunghezzaPeriodo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Listini_Posizioni.cs" />
+    <Compile Include="DRBEACHDataModelCode\Listini_Posizioni.Designer.cs">
+      <DependentUpon>Listini_Posizioni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Listini_Stagionalita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Listini_Stagionalita.Designer.cs">
+      <DependentUpon>Listini_Stagionalita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Listini_StagionalitaPeriodi.cs" />
+    <Compile Include="DRBEACHDataModelCode\Listini_StagionalitaPeriodi.Designer.cs">
+      <DependentUpon>Listini_StagionalitaPeriodi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Listini_Tariffe.cs" />
+    <Compile Include="DRBEACHDataModelCode\Listini_Tariffe.Designer.cs">
+      <DependentUpon>Listini_Tariffe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Mappa_ElementiGrafici.cs" />
+    <Compile Include="DRBEACHDataModelCode\Mappa_ElementiGrafici.Designer.cs">
+      <DependentUpon>Mappa_ElementiGrafici.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Mappa_Posti.cs" />
+    <Compile Include="DRBEACHDataModelCode\Mappa_Posti.Designer.cs">
+      <DependentUpon>Mappa_Posti.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Mappa_PuntoVenditaSettore.cs" />
+    <Compile Include="DRBEACHDataModelCode\Mappa_PuntoVenditaSettore.Designer.cs">
+      <DependentUpon>Mappa_PuntoVenditaSettore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Mappa_Settori.cs" />
+    <Compile Include="DRBEACHDataModelCode\Mappa_Settori.Designer.cs">
+      <DependentUpon>Mappa_Settori.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Mappa_Zone.cs" />
+    <Compile Include="DRBEACHDataModelCode\Mappa_Zone.Designer.cs">
+      <DependentUpon>Mappa_Zone.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_CanaleVendita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_CanaleVendita.Designer.cs">
+      <DependentUpon>Occupazione_CanaleVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_DettagliVendita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_DettagliVendita.Designer.cs">
+      <DependentUpon>Occupazione_DettagliVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Ospiti.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Ospiti.Designer.cs">
+      <DependentUpon>Occupazione_Ospiti.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_StatusContratto.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_StatusContratto.Designer.cs">
+      <DependentUpon>Occupazione_StatusContratto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_TipoVoceContratto.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_TipoVoceContratto.Designer.cs">
+      <DependentUpon>Occupazione_TipoVoceContratto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Tracciabilita.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Tracciabilita.Designer.cs">
+      <DependentUpon>Occupazione_Tracciabilita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Vendite.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Vendite.Designer.cs">
+      <DependentUpon>Occupazione_Vendite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_Iva.cs" />
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_Iva.Designer.cs">
+      <DependentUpon>Pacchetti_Iva.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_Materiale.cs" />
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_Materiale.Designer.cs">
+      <DependentUpon>Pacchetti_Materiale.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_Pacchetti.cs" />
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_Pacchetti.Designer.cs">
+      <DependentUpon>Pacchetti_Pacchetti.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_PacchettiComposizione.cs" />
+    <Compile Include="DRBEACHDataModelCode\Pacchetti_PacchettiComposizione.Designer.cs">
+      <DependentUpon>Pacchetti_PacchettiComposizione.cs</DependentUpon>
+    </Compile>
     <Compile Include="Module.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -87,9 +241,14 @@
     <EmbeddedResource Include="Model.DesignedDiffs.xafml" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="BusinessObjects\ReadMe.txt" />
     <None Include="Controllers\ReadMe.txt" />
     <None Include="DatabaseUpdate\ReadMe.txt" />
+    <None Include="DRBEACHDataModel.xpo" />
+    <None Include="DRBEACHDataModel.xpo.diagram">
+      <DependentUpon>DRBEACHDataModel.xpo</DependentUpon>
+    </None>
     <None Include="Images\ReadMe.txt" />
     <None Include="ReadMe.txt" />
   </ItemGroup>

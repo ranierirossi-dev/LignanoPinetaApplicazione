@@ -357,131 +357,130 @@ namespace Cassa.Stampa
 
             if (TipoIncasso == "saldo" || TipoIncasso == "acconto")
             {
-                /// QUA DETERMINO IL TIPO DI INCASSO
-                /// 
-                Incasso incasso = vendita.Incassi.OrderByDescending(x => x.ID).First();
-                Pack packUtilizzato = null;
-                ///////////////////////////////////////////////////////////////////////
-
-                XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
-                ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
-                ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
-                StringBuilder sb = new StringBuilder();
-
-                titoloUfficio = Program.PuntoVenditaSelezionato.Insegna;
-
-                sb.Append(ecr.Messaggio(TipoIncasso.ToUpper()));
-                sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
-                foreach (DettaglioVendita dettaglio in dettaglidastampare)
+                if (vendita.Incassi.Count != 0)
                 {
-                    // aggiornamento del codice del pack venduto
-                    if (dettaglio.Pacchetto.IsPack)
+                    /// QUA DETERMINO IL TIPO DI INCASSO
+                    /// 
+                    Incasso incasso = vendita.Incassi.OrderByDescending(x => x.ID).First();
+                    Pack packUtilizzato = null;
+                    ///////////////////////////////////////////////////////////////////////
+
+                    XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
+                    ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
+                    ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
+                    StringBuilder sb = new StringBuilder();
+
+                    titoloUfficio = Program.PuntoVenditaSelezionato.Insegna;
+
+                    sb.Append(ecr.Messaggio(TipoIncasso.ToUpper()));
+                    sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
+                    foreach (DettaglioVendita dettaglio in dettaglidastampare)
                     {
-                        Pack pack = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(dettaglio.InsegnaPosto2);
-                        if (pack != null)
+                        // aggiornamento del codice del pack venduto
+                        if (dettaglio.Pacchetto.IsPack)
                         {
-                            Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetVenditaPack(pack);
-                            Program.DescrizionePackInVendita = "";
+                            Pack pack = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(dettaglio.InsegnaPosto2);
+                            if (pack != null)
+                            {
+                                Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetVenditaPack(pack);
+                                Program.DescrizionePackInVendita = "";
+                            }
+                        }
+                        // SE PAGO CON UN PACCHETTO INGRESSI, ALLORA AZZERO L'IMPORTO DEL PAGAMENTO 
+                        if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
+                        {
+                            packUtilizzato = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(incasso.Pack.Codice);
+                            dettaglio.ImportoLordo = 0;
+                            importoincassato = 0;
+                        }
+
+                        if (ImportiRigaPerRiga)
+                        {
+                            sb.Append(ecr.Messaggio(dettaglio.Dal.ToString("dd/MM") + " -> " + dettaglio.Al.ToString("dd/MM") + " (" + "Giorni: " + (vendita.Al.Subtract(vendita.Dal).Days + 1).ToString() + ")"));
+                            sb.Append(ecr.VenditaReparto(dettaglio.Pacchetto.RepartoFiscale, dettaglio.Pacchetto.Descrizione + " " + dettaglio.InsegnaPosto2, 1, (float)dettaglio.ImportoNetto));
+                        }
+                        else
+                        {
+                            sb.Append(ecr.Messaggio(dettaglio.Pacchetto.Descrizione + " " + dettaglio.InsegnaPosto2));
+                            sb.Append(ecr.Messaggio(dettaglio.Dal.ToString("dd/MM") + " -> " + dettaglio.Al.ToString("dd/MM")));
+                            sb.Append(ecr.Messaggio("Giorni: " + (vendita.Al.Subtract(vendita.Dal).Days + 1).ToString()));
+                            sb.Append(ecr.Messaggio(""));
+                        }
+                    }
+
+                    if (vendita.NominativoCliente.ID != 0)
+                    {
+                        sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
+                        sb.Append(ecr.Messaggio(vendita.NominativoCliente.NominativoCompleto));
+                        sb.Append(ecr.Messaggio(vendita.NominativoCliente.Indirizzo));
+                        sb.Append(ecr.Messaggio(vendita.NominativoCliente.LocalitaCompleta));
+                        sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
+                    }
+
+                    sb.Append(ecr.Messaggio(""));
+                    sb.Append(ecr.Messaggio(string.Format("Pre. n. {0}", vendita.ID.ToString())));
+                    sb.Append(ecr.Messaggio(""));
+
+                    if (!ImportiRigaPerRiga)
+                    {
+                        switch (TipoIncasso.ToLower())
+                        {
+                            case "acconto":
+                                sb.Append(ecr.VenditaReparto(1, "Acconto", 1, (float)importoincassato));
+                                break;
+                            default:
+                                sb.Append(ecr.VenditaReparto(1, "Saldo", 1, (float)importoincassato));
+                                break;
                         }
                     }
 
 
 
-                    
-                    // SE PAGO CON UN PACCHETTO INGRESSI, ALLORA AZZERO L'IMPORTO DEL PAGAMENTO 
+                    bool stampareScontrino = true;
+
                     if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
                     {
-                        packUtilizzato = Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.GetInfoPack(incasso.Pack.Codice);
-                        dettaglio.ImportoLordo = 0;
-                        importoincassato = 0;
-                    }
+                        if (packUtilizzato != null)
+                        {
+                            sb.Append(ecr.Messaggio($"Pack {packUtilizzato.Codice}"));
+                            sb.Append(ecr.Messaggio($"Ingresso {packUtilizzato.Usati} di {packUtilizzato.Ingressi}"));
 
-                    if (ImportiRigaPerRiga)
-                    {
-                        sb.Append(ecr.Messaggio(dettaglio.Dal.ToString("dd/MM") + " -> " + dettaglio.Al.ToString("dd/MM") + " (" + "Giorni: " + (vendita.Al.Subtract(vendita.Dal).Days + 1).ToString() + ")"));
-                        sb.Append(ecr.VenditaReparto(dettaglio.Pacchetto.RepartoFiscale, dettaglio.Pacchetto.Descrizione + " " + dettaglio.InsegnaPosto2, 1, (float)dettaglio.ImportoNetto));
-                    }
-                    else
-                    {
-                        sb.Append(ecr.Messaggio(dettaglio.Pacchetto.Descrizione + " " + dettaglio.InsegnaPosto2));
-                        sb.Append(ecr.Messaggio(dettaglio.Dal.ToString("dd/MM") + " -> " + dettaglio.Al.ToString("dd/MM")));
-                        sb.Append(ecr.Messaggio("Giorni: " + (vendita.Al.Subtract(vendita.Dal).Days + 1).ToString()));
-                        sb.Append(ecr.Messaggio(""));
-                    }
-                }
-
-                if (vendita.NominativoCliente.ID != 0)
-                {
-                    sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
-                    sb.Append(ecr.Messaggio(vendita.NominativoCliente.NominativoCompleto));
-                    sb.Append(ecr.Messaggio(vendita.NominativoCliente.Indirizzo));
-                    sb.Append(ecr.Messaggio(vendita.NominativoCliente.LocalitaCompleta));
-                    sb.Append(ecr.Messaggio("".PadLeft(32, '-')));
-                }
-
-                sb.Append(ecr.Messaggio(""));
-                sb.Append(ecr.Messaggio(string.Format("Pre. n. {0}", vendita.ID.ToString())));
-                sb.Append(ecr.Messaggio(""));
-
-                if (!ImportiRigaPerRiga)
-                {
-                    switch (TipoIncasso.ToLower())
-                    {
-                        case "acconto":
-                            sb.Append(ecr.VenditaReparto(1, "Acconto", 1, (float)importoincassato));
-                            break;
-                        default:
-                            sb.Append(ecr.VenditaReparto(1, "Saldo", 1, (float)importoincassato));
-                            break;
-                    }
-                }
-
-                
-
-                bool stampareScontrino = true;
-
-                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pack")
-                {
-                    if (packUtilizzato != null)
-                    {
-                        sb.Append(ecr.Messaggio($"Pack {packUtilizzato.Codice}"));
-                        sb.Append(ecr.Messaggio($"Ingresso {packUtilizzato.Usati} di {packUtilizzato.Ingressi}"));
+                        }
 
                     }
 
-                }
-
-                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "contanti")
-                {
-                    sb.Append(ecr.PagamentoContanti());
-                }
-                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "voucher")
-                {
-                    sb.Append(ecr.Messaggio("Voucher:" + incasso.Voucher.Codice));
-                    sb.Append(ecr.PagamentoContanti());
-                }
-
-
-                if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pos")
-                {
-                    if (incasso.CodiceLotteria != "")
+                    if (incasso.ModalitaIncasso.Descrizione.ToLower() == "contanti")
                     {
-                        sb.Append(@"""" + incasso.CodiceLotteria + @"""@37F");
-                    }
-                    sb.Append(ecr.PagamentoCartaElettronica());
-                }
-
-
-
-                if (stampareScontrino)
-                {
-                    if (ecr.Server != "1.1.1.1")
-                    {
-                        ecr.InviaAdECR(sb.ToString());
-                        Thread.Sleep(2000);
-                        sb.Clear();
                         sb.Append(ecr.PagamentoContanti());
-                        ecr.InviaAdECR(sb.ToString());
+                    }
+                    if (incasso.ModalitaIncasso.Descrizione.ToLower() == "voucher")
+                    {
+                        sb.Append(ecr.Messaggio("Voucher:" + incasso.Voucher.Codice));
+                        sb.Append(ecr.PagamentoContanti());
+                    }
+
+
+                    if (incasso.ModalitaIncasso.Descrizione.ToLower() == "pos")
+                    {
+                        if (incasso.CodiceLotteria != "")
+                        {
+                            sb.Append(@"""" + incasso.CodiceLotteria + @"""@37F");
+                        }
+                        sb.Append(ecr.PagamentoCartaElettronica());
+                    }
+
+
+
+                    if (stampareScontrino)
+                    {
+                        if (ecr.Server != "1.1.1.1")
+                        {
+                            ecr.InviaAdECR(sb.ToString());
+                            Thread.Sleep(2000);
+                            sb.Clear();
+                            sb.Append(ecr.PagamentoContanti());
+                            ecr.InviaAdECR(sb.ToString());
+                        }
                     }
                 }
             }
