@@ -318,20 +318,13 @@ namespace Cassa.Forms
                 g.AbbinamentiPostoConvenzione = labbinamenti;
             }
 
-
             g.OrigineDisegnoPosti = new Point(0, 0);
             g.DataDaVisualizzare = DataFinePeriodo.Date;
-
-
             
             g.TipoInformazione = tipoMappa;
 
-
-
             g.DrawListaPosti(saveImpianto, saveImpiantoFinale);
             g.DrawAbbinamenti();
-            
-
 
             int wmax = 0;
             int hmax = 0;
@@ -538,6 +531,26 @@ namespace Cassa.Forms
                 if ((ConvenzioneAttiva == null) || TipoPrenotazioneConvenzione != "stagionale")
                 {
                     Vendita v = Program.ClassePerOccupazione.GetSingolaVendita(posto.VenditaAssegnata.ID);
+                    /// gestione dei permessi dell'operatore esterno
+                    /// 
+                    bool puoiProcedere = false;
+                    if (Program.OperatoreAttivo.OperatoreEsterno)
+                    {
+                        if (Program.OperatoreAttivo.Equals(v.OperatoreCassa))
+                        {
+                            puoiProcedere = true;
+                        }
+                        else
+                        {
+                            puoiProcedere = false;
+                        }
+                    }
+                    else
+                    {
+                        puoiProcedere = true;
+                    }
+
+                    if (!puoiProcedere) return;
 
                     if (!Program.OperatoreAttivo.ModifyAllotment)
                     {
@@ -546,6 +559,9 @@ namespace Cassa.Forms
                             v.ConvenzioneOperatoreTuristico.ID != Program.ProxyProgramma.Convenzioni.Single(x => x.ID==1).ID
                         ) return;
                     }
+                    
+                    
+                    
                     if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "default")
                     {
                         Cassa.Forms.Default.EditVendita formInformazioni = new Cassa.Forms.Default.EditVendita();
@@ -1488,6 +1504,11 @@ namespace Cassa.Forms
         {
             Program.DescrizionePackInVendita = e.PackToSell.Codice;
             OperazioneVendita(null, null);
+        }
+
+        private void lblVenditaX_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

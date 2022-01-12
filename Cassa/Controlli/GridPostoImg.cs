@@ -200,6 +200,9 @@ namespace Cassa
 
         public string TipoInformazione { get; set; }
 
+        public bool OperatoreEsterno { get; set; }
+        public Color ColoreOperatore { get; set; }
+
         public void DrawListaPosti()
         {
             graph = null;
@@ -422,6 +425,20 @@ namespace Cassa
                                     Graph.FillRectangles(new SolidBrush(ColoreOccupato), new RectangleF[] { postoInterno.Rectangle });
                                 }
                             }
+
+                            /// se sta lavorando un operatore esterno, allora marco tutti in grigio tranne i suoi
+                            /// 
+                            if (Program.OperatoreAttivo.OperatoreEsterno)
+                            {
+                                if (v.OperatoreCassa.Equals(Program.OperatoreAttivo))
+                                {
+                                    Graph.FillRectangles(new SolidBrush(v.OperatoreCassa.Colore), new RectangleF[] { postoInterno.Rectangle });
+                                }
+                                else
+                                {
+                                    Graph.FillRectangles(new SolidBrush(Color.Gray), new RectangleF[] { postoInterno.Rectangle });
+                                }
+                            }
                         }
                         else
                         {
@@ -501,7 +518,7 @@ namespace Cassa
                 {
                     Graph.DrawString(postoInterno.Posto.Insegna, Program.configFile.FontGriglia, Brushes.Black, postoInterno.Rectangle, formato);
                 }
-                
+
                 Graph.DrawRectangles(pen, new RectangleF[] { postoInterno.Rectangle });
             }
         }

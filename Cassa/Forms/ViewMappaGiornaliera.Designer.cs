@@ -92,11 +92,11 @@ namespace Cassa.Forms
             this.scontrinoLiberoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.button2 = new System.Windows.Forms.Button();
             this.lblDensita = new System.Windows.Forms.Label();
-            this.gridPostoImg1 = new Cassa.GridPostoImg();
-            this.gridPostoImg2 = new Cassa.GridPostoImg();
             this.btnGetVoucher = new System.Windows.Forms.Button();
             this.lblVoucherAttivo = new System.Windows.Forms.Label();
             this.btnPack = new System.Windows.Forms.Button();
+            this.gridPostoImg1 = new Cassa.GridPostoImg();
+            this.gridPostoImg2 = new Cassa.GridPostoImg();
             this.tabSettori.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -302,6 +302,7 @@ namespace Cassa.Forms
             this.lblVenditaX.Size = new System.Drawing.Size(1058, 18);
             this.lblVenditaX.TabIndex = 54;
             this.lblVenditaX.Text = "...";
+            this.lblVenditaX.Click += new System.EventHandler(this.lblVenditaX_Click_1);
             // 
             // btnLg
             // 
@@ -652,34 +653,6 @@ namespace Cassa.Forms
             this.lblDensita.TabIndex = 57;
             this.lblDensita.Text = "---";
             // 
-            // gridPostoImg1
-            // 
-            this.gridPostoImg1.AbbinamentiPostoConvenzione = null;
-            this.gridPostoImg1.DataDaVisualizzare = new System.DateTime(((long)(0)));
-            this.gridPostoImg1.ElementiGrafici = null;
-            this.gridPostoImg1.ListaPosti = null;
-            this.gridPostoImg1.Location = new System.Drawing.Point(0, 0);
-            this.gridPostoImg1.Name = "gridPostoImg1";
-            this.gridPostoImg1.OrigineDisegnoPosti = new System.Drawing.Point(0, 0);
-            this.gridPostoImg1.Size = new System.Drawing.Size(150, 150);
-            this.gridPostoImg1.TabIndex = 0;
-            this.gridPostoImg1.TipoInformazione = null;
-            this.gridPostoImg1.VenditaDaEvidenziare = null;
-            // 
-            // gridPostoImg2
-            // 
-            this.gridPostoImg2.AbbinamentiPostoConvenzione = null;
-            this.gridPostoImg2.DataDaVisualizzare = new System.DateTime(((long)(0)));
-            this.gridPostoImg2.ElementiGrafici = null;
-            this.gridPostoImg2.ListaPosti = null;
-            this.gridPostoImg2.Location = new System.Drawing.Point(0, 0);
-            this.gridPostoImg2.Name = "gridPostoImg2";
-            this.gridPostoImg2.OrigineDisegnoPosti = new System.Drawing.Point(0, 0);
-            this.gridPostoImg2.Size = new System.Drawing.Size(150, 150);
-            this.gridPostoImg2.TabIndex = 0;
-            this.gridPostoImg2.TipoInformazione = null;
-            this.gridPostoImg2.VenditaDaEvidenziare = null;
-            // 
             // btnGetVoucher
             // 
             this.btnGetVoucher.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -712,6 +685,34 @@ namespace Cassa.Forms
             this.btnPack.Text = "Pack";
             this.btnPack.UseVisualStyleBackColor = true;
             this.btnPack.Click += new System.EventHandler(this.btnPack_Click);
+            // 
+            // gridPostoImg1
+            // 
+            this.gridPostoImg1.AbbinamentiPostoConvenzione = null;
+            this.gridPostoImg1.DataDaVisualizzare = new System.DateTime(((long)(0)));
+            this.gridPostoImg1.ElementiGrafici = null;
+            this.gridPostoImg1.ListaPosti = null;
+            this.gridPostoImg1.Location = new System.Drawing.Point(0, 0);
+            this.gridPostoImg1.Name = "gridPostoImg1";
+            this.gridPostoImg1.OrigineDisegnoPosti = new System.Drawing.Point(0, 0);
+            this.gridPostoImg1.Size = new System.Drawing.Size(150, 150);
+            this.gridPostoImg1.TabIndex = 0;
+            this.gridPostoImg1.TipoInformazione = null;
+            this.gridPostoImg1.VenditaDaEvidenziare = null;
+            // 
+            // gridPostoImg2
+            // 
+            this.gridPostoImg2.AbbinamentiPostoConvenzione = null;
+            this.gridPostoImg2.DataDaVisualizzare = new System.DateTime(((long)(0)));
+            this.gridPostoImg2.ElementiGrafici = null;
+            this.gridPostoImg2.ListaPosti = null;
+            this.gridPostoImg2.Location = new System.Drawing.Point(0, 0);
+            this.gridPostoImg2.Name = "gridPostoImg2";
+            this.gridPostoImg2.OrigineDisegnoPosti = new System.Drawing.Point(0, 0);
+            this.gridPostoImg2.Size = new System.Drawing.Size(150, 150);
+            this.gridPostoImg2.TabIndex = 0;
+            this.gridPostoImg2.TipoInformazione = null;
+            this.gridPostoImg2.VenditaDaEvidenziare = null;
             // 
             // ViewMappaGiornaliera
             // 

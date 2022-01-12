@@ -647,11 +647,17 @@ namespace Repository.ManagerArchivi
                 st += " UPDATE [Anagrafiche].[Operatori] ";
                 st += " SET NOMINATIVO=@NOMINATIVO";
                 st += " ,PASSWORD =    @PASSWORD";
+                st += " ,COLORE =    @COLORE";
+                st += " ,OPERATOREESTERNO =    @OPERATOREESTERNO";
+
                 st += " WHERE ID =     @ID";
 
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("NOMINATIVO", record.Nominativo));
                 lp.Add(new SqlParameter("PASSWORD", record.Password));
+                lp.Add(new SqlParameter("COLORE", record.Colore.ToArgb()));
+                lp.Add(new SqlParameter("OPERATOREESTERNO", record.OperatoreEsterno));
+
                 lp.Add(new SqlParameter("ID", record.ID));
                 if (conn.ExecuteSql(st, lp) == 0)
                     return false;
@@ -866,12 +872,15 @@ namespace Repository.ManagerArchivi
             {
 
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Anagrafiche.Operatori (NOMINATIVO, PASSWORD) VALUES (@NOMINATIVO, @PASSWORD);");
+                sb.Append("INSERT INTO Anagrafiche.Operatori (NOMINATIVO, PASSWORD, COLORE, OPERATOREESTERNO) VALUES (@NOMINATIVO, @PASSWORD, @COLORE, @OPERATOREESTERNO);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
 
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("NOMINATIVO", record.Nominativo));
                 lp.Add(new SqlParameter("PASSWORD", record.Password));
+                lp.Add(new SqlParameter("COLORE", record.Colore.ToArgb()));
+                lp.Add(new SqlParameter("OPERATOREESTERNO", record.OperatoreEsterno));
+
                 record.ID = (int)(decimal)conn.GetDataTable(sb.ToString(), lp).Rows[0][0];
                 return true;
             }

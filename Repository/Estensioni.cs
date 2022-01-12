@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using FastMember;
 
 namespace Crud
@@ -106,10 +107,15 @@ namespace Crud
                     {
                         if (row[p.PropertyName] != DBNull.Value)
                         {
-                            if (p.PropertyType.Name== "Nullable`1")
+                            if (p.PropertyType.Name == "Nullable`1")
                                 wrapped[p.PropertyName] = row[p.PropertyName];
                             else
-                                wrapped[p.PropertyName] = Convert.ChangeType(row[p.PropertyName], p.PropertyType);
+                            {
+                                if (p.PropertyType.Name == "Color")
+                                    wrapped[p.PropertyName] = Color.FromArgb((int)Convert.ChangeType(row[p.PropertyName], typeof(Int32)));
+                                else
+                                    wrapped[p.PropertyName] = Convert.ChangeType(row[p.PropertyName], p.PropertyType); 
+                            }
                         }
                     }
                     catch (Exception exc)

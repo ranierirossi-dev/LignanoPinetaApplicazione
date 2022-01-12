@@ -32,6 +32,9 @@ namespace DrBeachAdmin.Anagrafiche
             txtId.DataBindings.Add("text", Operatore, "ID");
             txtNominativo.DataBindings.Add("text", Operatore, "nominativo");
             txtPassword.DataBindings.Add("text", Operatore, "password");
+            chkEsterno.DataBindings.Add("checked", Operatore, "operatoreesterno");
+            lblColore.DataBindings.Add("backcolor", Operatore, "colore");
+
         }
 
         private void BtnSaveClick(object sender, EventArgs e)
@@ -55,6 +58,15 @@ namespace DrBeachAdmin.Anagrafiche
             frm.Operatore = Operatore;
             frm.MdiParent = this.MdiParent;
             frm.Show();
+
+        }
+
+        private void lblColore_Click(object sender, EventArgs e)
+        {
+            ColorDialog cd = new ColorDialog();
+            cd.ShowDialog();
+            Operatore.Colore = cd.Color;
+            lblColore.BackColor = cd.Color;
 
         }
     }

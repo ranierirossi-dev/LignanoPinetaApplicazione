@@ -71,6 +71,18 @@ namespace DrBeachBackOffice.Module.Database
             get { return fCanPrintEveryDayPayments; }
             set { SetPropertyValue<bool>(nameof(CanPrintEveryDayPayments), ref fCanPrintEveryDayPayments, value); }
         }
+        bool fOPERATORE_ESTERNO;
+        public bool OPERATORE_ESTERNO
+        {
+            get { return fOPERATORE_ESTERNO; }
+            set { SetPropertyValue<bool>(nameof(OPERATORE_ESTERNO), ref fOPERATORE_ESTERNO, value); }
+        }
+        int fCOLORE;
+        public int COLORE
+        {
+            get { return fCOLORE; }
+            set { SetPropertyValue<int>(nameof(COLORE), ref fCOLORE, value); }
+        }
         [Association(@"Anagrafiche_OperatoriPuntoVenditaReferencesAnagrafiche_Operatori")]
         public XPCollection<Anagrafiche_OperatoriPuntoVendita> Anagrafiche_OperatoriPuntoVenditas { get { return GetCollection<Anagrafiche_OperatoriPuntoVendita>(nameof(Anagrafiche_OperatoriPuntoVenditas)); } }
         [Association(@"Incassi_VociIncassoReferencesAnagrafiche_Operatori")]

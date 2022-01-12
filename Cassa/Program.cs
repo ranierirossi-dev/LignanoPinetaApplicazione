@@ -16,6 +16,7 @@ namespace Cassa
 {
     static class Program
     {
+
         public static string VoucherImpostato { get; set; }
         public static string DescrizionePackInVendita { get; set; }
 

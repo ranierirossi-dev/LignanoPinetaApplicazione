@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 
 namespace Repository.Anagrafiche
 {
@@ -9,6 +10,10 @@ namespace Repository.Anagrafiche
         public int ID { get; set; }
         public string Nominativo { get; set; }
         public string Password { get; set; }
+
+        public bool OperatoreEsterno { get; set; }
+        public Color Colore { get; set; }
+
 
         public bool CanMakeDiscounts { get; set; }
         public bool CanChangePrice { get; set; }
