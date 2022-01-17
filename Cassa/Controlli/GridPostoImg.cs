@@ -384,114 +384,115 @@ namespace Cassa
             using (Pen pen = new Pen(Color.Gray, 1))
             {
                 if (postoInterno.Posto.Occupato)
+                #region Disegno posto occupato
                 {
-                    if (TipoInformazione.ToLower() == "nomi")
+                    if (postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID == 1)
+                    #region Sezione disegno posto Privati
                     {
+                        Vendita v = postoInterno.Posto.VenditaAssegnata;
 
-                    }
-                    else
-                    {
-                        if (postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID == 1)
+                        if (v.TotaleDaPagare == 0 && v.TotaleIncassi==0 && v.TotaleNetto==0)
                         {
-                            Vendita v = postoInterno.Posto.VenditaAssegnata;
+                            Graph.FillRectangles(new SolidBrush(ColorePagato), new RectangleF[] { postoInterno.Rectangle });
+                        }
+                        if (v.TotaleDaPagare<=0 && v.TotaleIncassi > 0)
+                        {
+                            Graph.FillRectangles(new SolidBrush(ColorePagato), new RectangleF[] { postoInterno.Rectangle });
+                        }
+                        if (v.TotaleDaPagare>0 && v.TotaleIncassi>0)
+                        {
+                            Graph.FillRectangles(new SolidBrush(ColoreParzialmentePagato), new RectangleF[] { postoInterno.Rectangle });
+                        }
+                        if (v.TotaleIncassi == 0 && v.TotaleDaPagare>0)
+                        {
+                            Graph.FillRectangles(new SolidBrush(ColoreNonPagato), new RectangleF[] { postoInterno.Rectangle });
+                        }
 
-                            if (v.ID == 186445)
+                        var dv = postoInterno.Posto.VenditaAssegnata.Dettagli.Where(x => x.Dal <= DataDaVisualizzare && x.Al >= DataDaVisualizzare).ToList();
+                        if (dv != null)
+                        {
+                            if (dv.Count == 0)
                             {
-                                int a = 0;
+                                // IL POSTO E' OCCUPATO MA NON E' DATO SAPERE QUALE SIA LA VENDITA ASSEGNATA
+                                Graph.FillRectangles(new SolidBrush(ColoreOccupato), new RectangleF[] { postoInterno.Rectangle });
                             }
-                            if (v.TotaleDaPagare == 0 && v.TotaleIncassi==0 && v.TotaleNetto==0)
-                            {
-                                Graph.FillRectangles(new SolidBrush(ColorePagato), new RectangleF[] { postoInterno.Rectangle });
-                            }
-                            if (v.TotaleDaPagare<=0 && v.TotaleIncassi > 0)
-                            {
-                                Graph.FillRectangles(new SolidBrush(ColorePagato), new RectangleF[] { postoInterno.Rectangle });
-                            }
-                            if (v.TotaleDaPagare>0 && v.TotaleIncassi>0)
-                            {
-                                Graph.FillRectangles(new SolidBrush(ColoreParzialmentePagato), new RectangleF[] { postoInterno.Rectangle });
-                            }
-                            if (v.TotaleIncassi == 0 && v.TotaleDaPagare>0)
-                            {
-                                Graph.FillRectangles(new SolidBrush(ColoreNonPagato), new RectangleF[] { postoInterno.Rectangle });
-                            }
+                        }
 
-                            var dv = postoInterno.Posto.VenditaAssegnata.Dettagli.Where(x => x.Dal <= DataDaVisualizzare && x.Al >= DataDaVisualizzare).ToList();
-                            if (dv != null)
+                        /// UTILIZZO DEL COLORE DELL'OPERATORE ESTERNO
+                        /// 
+                        if (v.OperatoreCassa.OperatoreEsterno)
+                        {
+                            Graph.FillRectangles(new SolidBrush(v.OperatoreCassa.Colore), new RectangleF[] { postoInterno.Rectangle });
+                        }
+                        /// se sta lavorando un operatore esterno, allora marco tutti in grigio tranne i suoi
+                        /// 
+                        if (Program.OperatoreAttivo.OperatoreEsterno)
+                        {
+                            if (!v.OperatoreCassa.Equals(Program.OperatoreAttivo))
                             {
-                                if (dv.Count == 0)
+                                Graph.FillRectangles(new SolidBrush(Color.Gray), new RectangleF[] { postoInterno.Rectangle });
+                            }
+                        }
+                    }
+                    #endregion
+                    else
+                    #region Sezione disegno delle convenzioni
+                    {
+                        Convenzione conv = Program.ProxyProgramma.Convenzioni.Find(x => x.ID == postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID);
+                        if (conv != null)
+                        {
+                            #region Ricerca/Aggiunta della convenzione Internet
+                            Convenzione convInternet = Program.ProxyProgramma.Convenzioni.Find(x => x.Insegna.ToLower() == "internet");
+                            if (convInternet == null)
+                            {
+                                Convenzione c = new Convenzione()
                                 {
-                                    // IL POSTO E' OCCUPATO MA NON E' DATO SAPERE QUALE SIA LA VENDITA ASSEGNATA
-                                    Graph.FillRectangles(new SolidBrush(ColoreOccupato), new RectangleF[] { postoInterno.Rectangle });
-                                }
+                                    Insegna = "Internet",
+                                    RagSoc1 = "Internet",
+                                    RagSoc2 = "",
+                                    Colore = Color.Fuchsia
+                                };
+                                Program.ProxyProgramma.RepositoryAttivo.RepoAna.Save(c);
+                                Program.ProxyProgramma.Convenzioni.Add(c);
+                                convInternet = c;
                             }
-
-                            /// se sta lavorando un operatore esterno, allora marco tutti in grigio tranne i suoi
-                            /// 
-                            if (Program.OperatoreAttivo.OperatoreEsterno)
+                            #endregion
+                            #region Disegno del posto se venduto Internet
+                            if (postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID == convInternet.ID)
                             {
-                                if (v.OperatoreCassa.Equals(Program.OperatoreAttivo))
+                                // COLORAZIONE PER VENDITA INTERNET INTERNET
+                                Vendita v = postoInterno.Posto.VenditaAssegnata;
+                                if (v.Saldata)
                                 {
-                                    Graph.FillRectangles(new SolidBrush(v.OperatoreCassa.Colore), new RectangleF[] { postoInterno.Rectangle });
+                                    Graph.FillRectangles(new SolidBrush(ColorePagatoInternet), new RectangleF[] { postoInterno.Rectangle });
                                 }
                                 else
                                 {
-                                    Graph.FillRectangles(new SolidBrush(Color.Gray), new RectangleF[] { postoInterno.Rectangle });
+                                    Graph.FillRectangles(new SolidBrush(ColoreParzialmentePagatoInternet), new RectangleF[] { postoInterno.Rectangle });
                                 }
                             }
+                            #endregion
+                            else
+                            #region Disegno posto convenzione normale
+                            {
+                                Graph.FillRectangles(new SolidBrush(conv.Colore), new RectangleF[] { postoInterno.Rectangle });
+                            }
+                            #endregion
                         }
                         else
                         {
-                            Convenzione conv = Program.ProxyProgramma.Convenzioni.Find(x => x.ID == postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID);
-                            if (conv != null)
-                            {
-                                Convenzione convInternet = Program.ProxyProgramma.Convenzioni.Find(x => x.Insegna.ToLower() == "internet");
-                                if (convInternet == null)
-                                {
-                                    Convenzione c = new Convenzione()
-                                    {
-                                        Insegna = "Internet",
-                                        RagSoc1 = "Internet",
-                                        RagSoc2 = "",
-                                        Colore = Color.Fuchsia
-                                    };
-                                    Program.ProxyProgramma.RepositoryAttivo.RepoAna.Save(c);
-                                    Program.ProxyProgramma.Convenzioni.Add(c);
-                                    convInternet = c;
-                                }
-
-                                // internet
-                                if (postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID == convInternet.ID)
-                                {
-                                    // COLORAZIONE PER VENDITA INTERNET INTERNET
-                                    Vendita v = postoInterno.Posto.VenditaAssegnata;
-                                    if (v.Saldata)
-                                    {
-                                        Graph.FillRectangles(new SolidBrush(ColorePagatoInternet), new RectangleF[] { postoInterno.Rectangle });
-                                    }
-                                    else
-                                    {
-                                        Graph.FillRectangles(new SolidBrush(ColoreParzialmentePagatoInternet), new RectangleF[] { postoInterno.Rectangle });
-                                    }
-                                }
-                                else
-                                {
-                                    // colore della convenzione
-
-                                    Graph.FillRectangles(new SolidBrush(conv.Colore), new RectangleF[] { postoInterno.Rectangle });
-                                }
-                            }
-                            else
-                            {
-                                Graph.FillRectangles(new SolidBrush(Color.Pink), new RectangleF[] { postoInterno.Rectangle });
-                            }
+                            Graph.FillRectangles(new SolidBrush(Color.Pink), new RectangleF[] { postoInterno.Rectangle });
                         }
                     }
+                    #endregion
                 }
+                #endregion
                 else
+                #region Disegno posto libero
                 {
                     Graph.FillRectangles(Brushes.White, new RectangleF[] { postoInterno.Rectangle });
                 }
+                #endregion
 
                 StringFormat formato = new StringFormat() { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
 

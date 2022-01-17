@@ -35,6 +35,7 @@ namespace Cassa.Forms
 
         private void SelezionaConvenzione_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
             CaricaConvenzioni();
             lvConvenzione.MouseDoubleClick += ConvenzioneSelected;
         }

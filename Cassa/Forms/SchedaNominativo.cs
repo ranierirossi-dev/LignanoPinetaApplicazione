@@ -95,6 +95,8 @@ namespace Cassa.Forms
 
         private void SchedaNominativo_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
+
         }
 
         private void BtnSaveClick(object sender, EventArgs e)

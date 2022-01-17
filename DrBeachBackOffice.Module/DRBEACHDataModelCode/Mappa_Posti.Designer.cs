@@ -17,7 +17,7 @@ namespace DrBeachBackOffice.Module.Database
 {
 
     [Persistent(@"Mappa.Posti")]
-    public partial class Mappa_Posti : XPLiteObject
+    public partial class Mappa_Posti : XPBaseObject
     {
         int fID;
         [Key(true)]

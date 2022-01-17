@@ -10,7 +10,7 @@
     <RootNamespace>DrBeachBackOffice.Win</RootNamespace>
     <AssemblyName>DrBeachBackOffice.Win</AssemblyName>
     <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <ApplicationIcon>ExpressApp.ico</ApplicationIcon>
+    <ApplicationIcon>DrBeach-Umbrella.ico</ApplicationIcon>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -163,6 +163,7 @@
     <EmbeddedResource Include="Images\Logo.svg" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DrBeach-Umbrella.ico" />
     <Content Include="ExpressApp.ico" />
     <None Include="ReadMe.txt" />
     <None Include="Images\ReadMe.txt" />

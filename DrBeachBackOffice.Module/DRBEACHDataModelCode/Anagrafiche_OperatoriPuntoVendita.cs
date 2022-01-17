@@ -12,6 +12,17 @@ namespace DrBeachBackOffice.Module.Database
     {
         public Anagrafiche_OperatoriPuntoVendita(Session session) : base(session) { }
         public override void AfterConstruction() { base.AfterConstruction(); }
+        public string LookUpDescription
+        {
+            get
+            {
+                string operatore = "";
+                if (IDOPERATORE != null) operatore = IDOPERATORE.LookUpDescription;
+                string punto = "";
+                if (IDPUNTOVENDITA != null) punto = IDPUNTOVENDITA.LookUpDescription;
+                return $"{operatore} ({punto})".Trim();
+            }
+        }
     }
 
 }

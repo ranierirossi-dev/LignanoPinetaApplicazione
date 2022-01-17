@@ -5,7 +5,7 @@ VisualStudioVersion = 16.0.29920.165
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DR-Beach-Admin", "LisaGest\DR-Beach-Admin.csproj", "{7AC8D525-413A-4374-89A9-ED418A306AE5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repository", "Repository\Repository.csproj", "{5E3106CE-6916-4651-9DB5-E762A95676AA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DrBRepo", "Repository\DrBRepo.csproj", "{5E3106CE-6916-4651-9DB5-E762A95676AA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DR-Beach", "Cassa\DR-Beach.csproj", "{A90F20C0-B757-4C0B-909E-0F3E8D09DAD9}"
 EndProject

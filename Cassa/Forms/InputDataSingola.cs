@@ -67,6 +67,7 @@ namespace Cassa.Forms
 
         private void InputDataSingola_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
 
             dtaData.MinDate = new DateTime(1899,12,31);
             dtaData.MaxDate = new DateTime(2900,1,1);

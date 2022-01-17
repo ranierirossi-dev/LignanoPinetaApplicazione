@@ -34,6 +34,7 @@ namespace Cassa.Forms
 
         private void ListaIncassi_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
             ClasseFatturazione f = new ClasseFatturazione(Program.configFile.ConnectionString);
 
             ListaInterna = f.GetDaFatturare();

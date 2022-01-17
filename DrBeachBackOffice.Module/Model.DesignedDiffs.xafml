@@ -4,7 +4,29 @@
     <Items>
       <Item Id="Anagrafiche" IsNewNode="True">
         <Items IsNewNode="True">
-          <Item Id="Operatori" ViewId="Anagrafiche_Operatori_ListView" IsNewNode="True" />
+          <Item Id="@bf0e4777-9dc1-42e2-957c-fed239273a08" ViewId="Anagrafiche_Bagnini_ListView" Caption="Bagnini" IsNewNode="True" />
+          <Item Id="Convenzioni" ViewId="Anagrafiche_Convenzioni_ListView" Caption="Convenzioni" IsNewNode="True" />
+          <Item Id="Nominativi" ViewId="Anagrafiche_Nominativi_ListView" Caption="Nominativi" IsNewNode="True" />
+          <Item Id="Operatori" ViewId="Anagrafiche_Operatori_ListView" Caption="Operatori" IsNewNode="True" />
+          <Item Id="PuntiVendita" ViewId="Anagrafiche_PuntiVendita_ListView" Caption="PuntiVendita" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Listini e tariffe" IsNewNode="True">
+        <Items IsNewNode="True">
+          <Item Id="Listini" Index="0" ViewId="Listini_Listini_ListView" Caption="Listini" IsNewNode="True" />
+          <Item Id="Manager pacchetti" Index="1" IsNewNode="True">
+            <Items IsNewNode="True">
+              <Item Id="Pacchetti" Index="0" ViewId="Pacchetti_Pacchetti_ListView" Caption="Pacchetti" IsNewNode="True" />
+              <Item Id="Materiale" Index="1" ViewId="Pacchetti_Materiale_ListView" Caption="Materiale" IsNewNode="True" />
+              <Item Id="Aliquote Iva" Index="2" ViewId="Pacchetti_Iva_ListView" Caption="Aliquote iva" IsNewNode="True" />
+            </Items>
+          </Item>
+          <Item Id="Posizioni" Index="2" ViewId="Listini_Posizioni_ListView" Caption="Posizioni" IsNewNode="True" />
+          <Item Id="Intervalli" Index="3" ViewId="Listini_LunghezzaPeriodo_ListView" Caption="Intervalli" IsNewNode="True" />
+          <Item Id="Stagionalità" Index="4" ViewId="Listini_Stagionalita_ListView" Caption="Stagionalita" IsNewNode="True" />
+          <Item Id="Tariffe" Index="5" ViewId="Listini_Tariffe_ListView" Caption="Tariffe" IsNewNode="True" />
+          <Item Id="Buoni" Index="6" ViewId="Incassi_Buoni_ListView" Caption="Buoni" IsNewNode="True" />
+          <Item Id="Vouchers" ViewId="Incassi_Vouchers_ListView" Caption="Vouchers" IsNewNode="True" />
         </Items>
       </Item>
     </Items>
@@ -12,4 +34,403 @@
   <SchemaModules>
     <SchemaModule Name="SystemModule" Version="21.1.5.0" IsNewNode="True" />
   </SchemaModules>
+  <Views>
+    <DetailView Id="Anagrafiche_Bagnini_DetailView">
+      <Items>
+        <PropertyEditor Id="NOMINATIVO" Index="0" />
+        <PropertyEditor Id="PASSWORD" Index="1" />
+        <PropertyEditor Id="Mappa_Postis" Index="2" />
+        <PropertyEditor Id="ANNULLATO" Removed="True" />
+        <PropertyEditor Id="ID" Removed="True" />
+        <PropertyEditor Id="LookUpDescription" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="Anagrafiche_Bagnini">
+              <LayoutGroup Id="Anagrafiche_Bagnini_col1">
+                <LayoutItem Id="NOMINATIVO" Index="0" />
+                <LayoutItem Id="PASSWORD" ViewItem="PASSWORD" ShowCaption="" Index="1" IsNewNode="True" />
+                <LayoutItem Id="ID" Removed="True" />
+                <LayoutItem Id="LookUpDescription" Removed="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Anagrafiche_Bagnini_col2" Removed="True">
+                <LayoutItem Id="PASSWORD" Removed="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="Anagrafiche_Bagnini_ListView">
+      <Columns>
+        <ColumnInfo Id="ANNULLATO" Removed="True" />
+        <ColumnInfo Id="ID" Removed="True" />
+        <ColumnInfo Id="LookUpDescription" Removed="True" />
+      </Columns>
+    </ListView>
+    <ListView Id="Anagrafiche_Bagnini_Mappa_Postis_ListView">
+      <Columns>
+        <ColumnInfo Id="IDSETTORE" Index="0" />
+        <ColumnInfo Id="INSEGNA" Index="1" />
+        <ColumnInfo Id="INSEGNA2" Index="2" />
+        <ColumnInfo Id="RIGA" Index="3" />
+        <ColumnInfo Id="COLONNA" Index="4" />
+        <ColumnInfo Id="IDPOSIZIONE" Index="5" />
+        <ColumnInfo Id="IDPACCHETTOPREDEFINITO" Index="6" />
+        <ColumnInfo Id="VISIBILE" Index="7" />
+        <ColumnInfo Id="CX" Index="8" />
+        <ColumnInfo Id="CY" Index="9" />
+        <ColumnInfo Id="DW" Index="10" />
+        <ColumnInfo Id="DH" Index="11" />
+        <ColumnInfo Id="ID" Index="12" />
+        <ColumnInfo Id="IDBAGNINO" Index="12" Removed="True" />
+        <ColumnInfo Id="ANNULLATO" Removed="True" />
+        <ColumnInfo Id="COLONNAINTERNET" Removed="True" />
+        <ColumnInfo Id="RIGAINTERNET" Removed="True" />
+      </Columns>
+    </ListView>
+    <ListView Id="Anagrafiche_Convenzioni_Anagrafiche_PostiAbbinatiConvenziones_ListView">
+      <Columns>
+        <ColumnInfo Id="ID" Index="-1" />
+        <ColumnInfo Id="IDCONVENZIONE" Index="0" Removed="True" />
+        <ColumnInfo Id="IDSETTORE" Width="121" Index="1" />
+        <ColumnInfo Id="DAL" Index="2" Width="78" />
+        <ColumnInfo Id="AL" Index="3" Width="0" />
+        <ColumnInfo Id="RIGA" Width="61" Index="4" />
+        <ColumnInfo Id="COLONNA" Width="77" Index="5" />
+      </Columns>
+    </ListView>
+    <DetailView Id="Anagrafiche_Convenzioni_DetailView">
+      <Items>
+        <PropertyEditor Id="CAP" Index="0" />
+        <PropertyEditor Id="CELLULARE" Index="1" />
+        <PropertyEditor Id="CODICEFISCALE" Index="2" />
+        <PropertyEditor Id="ColorePredefinito" Index="3" />
+        <PropertyEditor Id="ColoreSeNonPagato" Index="4" />
+        <PropertyEditor Id="ColoreSeParzialmentePagato" Index="5" />
+        <PropertyEditor Id="EMAIL1" Index="6" />
+        <PropertyEditor Id="EMAIL2" Index="7" />
+        <PropertyEditor Id="FAX" Index="8" />
+        <PropertyEditor Id="ID" Index="9" />
+        <PropertyEditor Id="INDIRIZZO" Index="10" />
+        <PropertyEditor Id="INSEGNA" Index="11" />
+        <PropertyEditor Id="LOCALITA" Index="12" />
+        <PropertyEditor Id="PARTITAIVA" Index="13" />
+        <PropertyEditor Id="PASSWORD" Index="14" />
+        <PropertyEditor Id="PROVINCIA" Index="15" />
+        <PropertyEditor Id="RAGSOC1" Index="16" />
+        <PropertyEditor Id="RAGSOC2" Index="17" />
+        <PropertyEditor Id="STATO" Index="18" />
+        <PropertyEditor Id="TELEFONO" Index="19" />
+        <PropertyEditor Id="USERNAME" Index="20" />
+        <PropertyEditor Id="Anagrafiche_PostiAbbinatiConvenziones" Index="21" />
+        <PropertyEditor Id="ANNULLATO" Removed="True" />
+        <PropertyEditor Id="COLORE" Removed="True" />
+        <PropertyEditor Id="COLORENONPAGATO" Removed="True" />
+        <PropertyEditor Id="COLOREPARZIALMENTEPAGATO" Removed="True" />
+        <PropertyEditor Id="LookUpDescription" Removed="True" />
+        <PropertyEditor Id="Occupazione_Vendites" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main" RelativeSize="100">
+          <LayoutGroup Id="SimpleEditors" RelativeSize="62.80323450134771">
+            <LayoutGroup Id="Anagrafiche_Convenzioni" Direction="Vertical" RelativeSize="100">
+              <LayoutGroup Id="Anagrafiche_Convenzioni_col1" RelativeSize="41.217798594847778">
+                <LayoutGroup Id="Riga1" Index="0" Direction="Horizontal" ShowCaption="False" RelativeSize="28.977272727272727" IsNewNode="True">
+                  <LayoutItem Id="INSEGNA" Index="0" ViewItem="INSEGNA" ShowCaption="" RelativeSize="33.404029692470836" CaptionLocation="Top" IsNewNode="True" />
+                  <LayoutItem Id="RAGSOC1" Index="1" ViewItem="RAGSOC1" ShowCaption="" RelativeSize="33.191940615058321" CaptionLocation="Top" IsNewNode="True" />
+                  <LayoutItem Id="RAGSOC2" Index="2" ViewItem="RAGSOC2" ShowCaption="" RelativeSize="33.404029692470836" CaptionLocation="Top" IsNewNode="True" />
+                </LayoutGroup>
+                <LayoutItem Id="ID" Index="1" Removed="True" />
+                <LayoutGroup Id="Riga2" Index="1" Direction="Vertical" ShowCaption="False" RelativeSize="17.045454545454547" IsNewNode="True">
+                  <LayoutItem Id="INDIRIZZO" Index="0" ViewItem="INDIRIZZO" ShowCaption="" RelativeSize="100" IsNewNode="True" />
+                </LayoutGroup>
+                <LayoutItem Id="INSEGNA" Index="2" Removed="True" />
+                <LayoutGroup Id="Riga3" Index="2" Direction="Horizontal" ShowCaption="False" RelativeSize="26.136363636363637" IsNewNode="True">
+                  <LayoutItem Id="CAP" Index="0" ViewItem="CAP" ShowCaption="" RelativeSize="25.344644750795332" CaptionLocation="Top" IsNewNode="True" />
+                  <LayoutItem Id="LOCALITA" Index="1" ViewItem="LOCALITA" ShowCaption="" RelativeSize="24.708377518557793" CaptionLocation="Top" IsNewNode="True" />
+                  <LayoutItem Id="PROVINCIA" Index="2" ViewItem="PROVINCIA" ShowCaption="" RelativeSize="24.602332979851539" CaptionLocation="Top" IsNewNode="True" />
+                  <LayoutItem Id="STATO" Index="3" ViewItem="STATO" ShowCaption="" RelativeSize="25.344644750795332" CaptionLocation="Top" IsNewNode="True" />
+                </LayoutGroup>
+                <LayoutItem Id="RAGSOC1" Index="3" Removed="True" />
+                <LayoutGroup Id="Riga4" Direction="Horizontal" ShowCaption="False" Index="3" RelativeSize="27.84090909090909" IsNewNode="True">
+                  <LayoutItem Id="CODICEFISCALE" Index="0" ViewItem="CODICEFISCALE" ShowCaption="" RelativeSize="49.946977730646871" CaptionLocation="Top" IsNewNode="True" />
+                  <LayoutItem Id="PARTITAIVA" Index="1" ViewItem="PARTITAIVA" ShowCaption="" RelativeSize="50.053022269353129" CaptionLocation="Top" IsNewNode="True" />
+                </LayoutGroup>
+                <LayoutItem Id="RAGSOC2" Index="4" Removed="True" />
+                <LayoutItem Id="USERNAME" Index="5" Removed="True" />
+                <LayoutItem Id="PASSWORD" Index="6" Removed="True" />
+                <LayoutItem Id="COLORE" Removed="True" />
+                <LayoutItem Id="COLORENONPAGATO" Removed="True" />
+                <LayoutItem Id="COLOREPARZIALMENTEPAGATO" Removed="True" />
+                <LayoutItem Id="ColorePredefinito" Removed="True" />
+                <LayoutItem Id="ColoreSeNonPagato" Removed="True" />
+                <LayoutItem Id="ColoreSeParzialmentePagato" Removed="True" />
+                <LayoutItem Id="LookUpDescription" Removed="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Anagrafiche_Convenzioni_col2" RelativeSize="58.782201405152222">
+                <LayoutItem Id="ColorePredefinito" ViewItem="ColorePredefinito" ShowCaption="" Index="0" RelativeSize="10.756972111553784" IsNewNode="True" />
+                <LayoutItem Id="ColoreSeParzialmentePagato" ViewItem="ColoreSeParzialmentePagato" ShowCaption="" Index="1" RelativeSize="9.56175298804781" IsNewNode="True" />
+                <LayoutItem Id="ColoreSeNonPagato" ViewItem="ColoreSeNonPagato" ShowCaption="" Index="2" RelativeSize="9.56175298804781" IsNewNode="True" />
+                <LayoutItem Id="CAP" Index="3" Removed="True" />
+                <LayoutItem Id="EMAIL1" Index="3" RelativeSize="9.56175298804781" />
+                <LayoutItem Id="EMAIL2" Index="4" RelativeSize="9.56175298804781" />
+                <LayoutItem Id="LOCALITA" Index="4" Removed="True" />
+                <LayoutItem Id="CELLULARE" Index="5" RelativeSize="9.56175298804781" />
+                <LayoutItem Id="INDIRIZZO" Index="5" Removed="True" />
+                <LayoutItem Id="PROVINCIA" Index="5" Removed="True" />
+                <LayoutItem Id="STATO" Index="6" Removed="True" />
+                <LayoutItem Id="TELEFONO" Index="6" RelativeSize="9.56175298804781" />
+                <LayoutItem Id="FAX" Index="7" RelativeSize="9.56175298804781" />
+                <LayoutItem Id="USERNAME" Index="8" ViewItem="USERNAME" ShowCaption="" RelativeSize="9.56175298804781" IsNewNode="True" />
+                <LayoutItem Id="PASSWORD" Index="9" ViewItem="PASSWORD" ShowCaption="" RelativeSize="12.749003984063744" IsNewNode="True" />
+                <LayoutItem Id="CODICEFISCALE" Index="11" Removed="True" />
+                <LayoutItem Id="ANNULLATO" Index="12" Removed="True" />
+                <LayoutItem Id="PARTITAIVA" Index="12" Removed="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+          <TabbedGroup Id="Tabs" RelativeSize="37.19676549865229">
+            <LayoutGroup Id="Anagrafiche_PostiAbbinatiConvenziones" Index="0" RelativeSize="100">
+              <LayoutItem Id="Anagrafiche_PostiAbbinatiConvenziones" RelativeSize="100" />
+            </LayoutGroup>
+            <LayoutGroup Id="Occupazione_Vendites" Removed="True" />
+          </TabbedGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="Anagrafiche_Convenzioni_ListView">
+      <Columns>
+        <ColumnInfo Id="ColorePredefinito" Index="0" Caption="Prenotato" />
+        <ColumnInfo Id="COLORE" PropertyName="COLORE" Index="1" Removed="True" />
+        <ColumnInfo Id="ColoreSeParzialmentePagato" Index="1" Caption="Pagato" />
+        <ColumnInfo Id="COLOREPARZIALMENTEPAGATO" PropertyName="COLOREPARZIALMENTEPAGATO" Index="2" Removed="True" />
+        <ColumnInfo Id="ColoreSeNonPagato" Index="2" Caption="Non Pagato" />
+        <ColumnInfo Id="COLORENONPAGATO" PropertyName="COLORENONPAGATO" Index="3" Removed="True" />
+        <ColumnInfo Id="INSEGNA" Index="3" />
+        <ColumnInfo Id="RAGSOC1" Index="4" />
+        <ColumnInfo Id="RAGSOC2" Index="5" />
+        <ColumnInfo Id="EMAIL1" Index="6" />
+        <ColumnInfo Id="EMAIL2" Index="7" />
+        <ColumnInfo Id="INDIRIZZO" Index="8" Removed="True" />
+        <ColumnInfo Id="CAP" Index="9" Removed="True" />
+        <ColumnInfo Id="LOCALITA" Index="10" Removed="True" />
+        <ColumnInfo Id="PROVINCIA" Index="11" Removed="True" />
+        <ColumnInfo Id="STATO" Index="12" Removed="True" />
+        <ColumnInfo Id="CODICEFISCALE" Index="13" Removed="True" />
+        <ColumnInfo Id="PARTITAIVA" Index="14" Removed="True" />
+        <ColumnInfo Id="CELLULARE" Index="15" />
+        <ColumnInfo Id="USERNAME" Index="15" Removed="True" />
+        <ColumnInfo Id="PASSWORD" Index="16" Removed="True" />
+        <ColumnInfo Id="TELEFONO" Index="16" />
+        <ColumnInfo Id="FAX" Index="17" Removed="True" />
+        <ColumnInfo Id="ID" Index="18" Removed="True" />
+        <ColumnInfo Id="ANNULLATO" Index="20" Removed="True" />
+        <ColumnInfo Id="LookUpDescription" Removed="True" />
+      </Columns>
+    </ListView>
+    <ListView Id="Anagrafiche_Convenzioni_Occupazione_Vendites_ListView">
+      <Columns>
+        <ColumnInfo Id="DAL" Index="2" />
+        <ColumnInfo Id="AL" Index="3" />
+        <ColumnInfo Id="IDPUNTOVENDITA" Index="4" />
+        <ColumnInfo Id="IDNOMINATIVO" Index="5" />
+        <ColumnInfo Id="IDCONVENZIONE" Index="6" />
+        <ColumnInfo Id="IDTIPOVOCE" Index="7" />
+        <ColumnInfo Id="DATASCADENZAPREVENTIVO" Index="8" Removed="True" />
+        <ColumnInfo Id="IDOPERATORE" Index="8" />
+        <ColumnInfo Id="TARIFFARILEVATA" Index="9" />
+        <ColumnInfo Id="PERCSCONTO" Index="10" />
+        <ColumnInfo Id="SCONTO" Index="11" />
+        <ColumnInfo Id="CHIUSA" Index="12" />
+        <ColumnInfo Id="ID" Index="13" />
+        <ColumnInfo Id="IDIVA" Index="13" Removed="True" />
+        <ColumnInfo Id="ANNOTAZIONI" Removed="True" />
+        <ColumnInfo Id="ANNULLATO" Removed="True" />
+        <ColumnInfo Id="D_FATTURA" Removed="True" />
+        <ColumnInfo Id="DA_FATTURARE" Removed="True" />
+        <ColumnInfo Id="DATACHIUSURA" Removed="True" />
+        <ColumnInfo Id="DATAORAOPERAZIONEANNULLO" Removed="True" />
+        <ColumnInfo Id="DATAORAOPERAZIONECHIUSURA" Removed="True" />
+        <ColumnInfo Id="DATAORAOPERAZIONESTORNO" Removed="True" />
+        <ColumnInfo Id="DATAORASCADENZA" Removed="True" />
+        <ColumnInfo Id="DATAPROVVISORIA" Removed="True" />
+        <ColumnInfo Id="DATAREGISTRAZIONE" Removed="True" />
+        <ColumnInfo Id="GGTOTALIPRODOTTO" Removed="True" />
+        <ColumnInfo Id="IDCANALEDIVENDITA" Removed="True" />
+        <ColumnInfo Id="IDLISTINO" Removed="True" />
+        <ColumnInfo Id="IDOPERATORECHIUSURA" Removed="True" />
+        <ColumnInfo Id="IDOPERATORESTORNO" Removed="True" />
+        <ColumnInfo Id="MEZZAGIORNATA" Removed="True" />
+        <ColumnInfo Id="N_FATTURA" Removed="True" />
+        <ColumnInfo Id="PROVVISORIA" Removed="True" />
+        <ColumnInfo Id="STAGIONALE" Removed="True" />
+        <ColumnInfo Id="STAMPATA_INTERNET" Removed="True" />
+        <ColumnInfo Id="STORNATA" Removed="True" />
+        <ColumnInfo Id="TEMPORANEA_INTERNET" Removed="True" />
+        <ColumnInfo Id="TESTOCERCA" Removed="True" />
+        <ColumnInfo Id="VOUCHER" Removed="True" />
+      </Columns>
+    </ListView>
+    <ListView Id="Anagrafiche_Operatori_Anagrafiche_OperatoriPuntoVenditas_ListView">
+      <Columns>
+        <ColumnInfo Id="IDPUNTOVENDITA" PropertyName="IDPUNTOVENDITA" Index="0" IsNewNode="True" Removed="True" />
+        <ColumnInfo Id="ANNULLATO" Removed="True" />
+        <ColumnInfo Id="AUTORIZZATO" Removed="True" />
+        <ColumnInfo Id="ID" Removed="True" />
+        <ColumnInfo Id="IDOPERATORE" PropertyName="IDOPERATORE" IsNewNode="True" Removed="True" />
+        <ColumnInfo Id="LookUpDescription" Width="224" Removed="True" />
+      </Columns>
+    </ListView>
+    <DetailView Id="Anagrafiche_Operatori_DetailView">
+      <Items>
+        <PropertyEditor Id="ID" Index="0" />
+        <PropertyEditor Id="NOMINATIVO" Index="1" />
+        <PropertyEditor Id="COLORE" Index="2" Removed="True" />
+        <PropertyEditor Id="ColorePredefinito" Index="2" />
+        <PropertyEditor Id="CanChangePrice" Index="3" />
+        <PropertyEditor Id="CanMakeDiscounts" Index="4" />
+        <PropertyEditor Id="CanPrintEveryDayPayments" Index="5" />
+        <PropertyEditor Id="CanReverseAmount" Index="6" />
+        <PropertyEditor Id="OPERATOREESTERNO" Index="7" />
+        <PropertyEditor Id="PASSWORD" Index="8" />
+        <PropertyEditor Id="Incassi_VociIncassos" Index="9" />
+        <PropertyEditor Id="Occupazione_Vendites" Index="10" />
+        <PropertyEditor Id="Anagrafiche_OperatoriPuntoVenditas" Index="11" />
+        <PropertyEditor Id="ANNULLATO" Removed="True" />
+        <PropertyEditor Id="LookUpDescription" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main" RelativeSize="100">
+          <LayoutGroup Id="SimpleEditors" RelativeSize="29.7442799461642">
+            <LayoutGroup Id="Anagrafiche_Operatori" Direction="Vertical" RelativeSize="100">
+              <LayoutGroup Id="Anagrafiche_Operatori_col1" Direction="Horizontal" RelativeSize="28.021978021978022">
+                <LayoutItem Id="NOMINATIVO" Index="0" RelativeSize="33.333333333333336" CaptionLocation="Top" />
+                <LayoutItem Id="PASSWORD" Index="1" RelativeSize="33.333333333333336" CaptionLocation="Top" />
+                <LayoutItem Id="ColorePredefinito" CaptionLocation="Top" RelativeSize="33.333333333333336" Index="2" />
+                <LayoutItem Id="ANNULLATO" Removed="True" />
+                <LayoutItem Id="ID" Removed="True" />
+                <LayoutItem Id="LookUpDescription" Removed="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Anagrafiche_Operatori_col2" Direction="Vertical" RelativeSize="71.978021978021971">
+                <LayoutItem Id="CanChangePrice" Index="0" RelativeSize="20.610687022900763" />
+                <LayoutItem Id="CanReverseAmount" Index="1" RelativeSize="18.3206106870229" />
+                <LayoutItem Id="CanMakeDiscounts" ShowCaption="" Index="2" RelativeSize="18.3206106870229" ViewItem="CanMakeDiscounts" IsNewNode="True" />
+                <LayoutItem Id="CanPrintEveryDayPayments" Index="3" RelativeSize="18.3206106870229" />
+                <LayoutItem Id="OPERATOREESTERNO" Index="4" RelativeSize="24.427480916030536" />
+                <LayoutItem Id="COLORE" Removed="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+          <TabbedGroup Id="Tabs" RelativeSize="70.2557200538358">
+            <LayoutGroup Id="Anagrafiche_OperatoriPuntoVenditas" RelativeSize="100" Index="0">
+              <LayoutItem Id="Anagrafiche_OperatoriPuntoVenditas" RelativeSize="100" />
+            </LayoutGroup>
+            <LayoutGroup Id="Incassi_VociIncassos" RelativeSize="100" Index="1">
+              <LayoutItem Id="Incassi_VociIncassos" RelativeSize="100" />
+            </LayoutGroup>
+            <LayoutGroup Id="Occupazione_Vendites" RelativeSize="100" Index="2">
+              <LayoutItem Id="Occupazione_Vendites" RelativeSize="100" />
+            </LayoutGroup>
+          </TabbedGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <DetailView Id="Anagrafiche_OperatoriPuntoVendita_DetailView">
+      <Items>
+        <PropertyEditor Id="ID" Index="0" Removed="True" />
+        <PropertyEditor Id="IDOPERATORE" PropertyName="IDOPERATORE" Index="0" IsNewNode="True" />
+        <PropertyEditor Id="AUTORIZZATO" Index="1" Removed="True" />
+        <PropertyEditor Id="IDPUNTOVENDITA" Index="1" />
+        <PropertyEditor Id="LookUpDescription" Index="3" Removed="True" />
+        <PropertyEditor Id="ANNULLATO" Index="4" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="Anagrafiche_OperatoriPuntoVendita">
+              <LayoutGroup Id="Anagrafiche_OperatoriPuntoVendita_col1">
+                <LayoutItem Id="LookUpDescription" Removed="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="Anagrafiche_PuntiVendita_Anagrafiche_OperatoriPuntoVenditas_ListView">
+      <Columns>
+        <ColumnInfo Id="IDOPERATORE" Width="133" Index="0" />
+        <ColumnInfo Id="IDPUNTOVENDITA" Index="1" />
+        <ColumnInfo Id="AUTORIZZATO" Index="2" />
+        <ColumnInfo Id="ANNULLATO" Index="3" Removed="True" />
+        <ColumnInfo Id="ID" Index="4" Removed="True" />
+        <ColumnInfo Id="LookUpDescription" Width="238" Removed="True" />
+      </Columns>
+    </ListView>
+    <DetailView Id="Anagrafiche_PuntiVendita_DetailView">
+      <Items>
+        <PropertyEditor Id="Anagrafiche_OperatoriPuntoVenditas" Removed="True" />
+        <PropertyEditor Id="ANNULLATO" Removed="True" />
+        <PropertyEditor Id="LookUpDescription" Removed="True" />
+        <PropertyEditor Id="Occupazione_Vendites" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="Anagrafiche_PuntiVendita" Direction="Horizontal">
+              <LayoutGroup Id="Anagrafiche_PuntiVendita_col2" Index="0">
+                <LayoutItem Id="INSEGNA" ViewItem="INSEGNA" ShowCaption="" Index="0" IsNewNode="True" />
+                <LayoutItem Id="INDIRIZZO" ViewItem="INDIRIZZO" ShowCaption="" Index="1" IsNewNode="True" />
+                <LayoutItem Id="CAP" Index="2" />
+                <LayoutItem Id="LOCALITA" Index="3" />
+                <LayoutItem Id="PROVINCIA" Index="4" />
+                <LayoutItem Id="STATO" Index="5" />
+                <LayoutItem Id="TELEFONO" Index="5" Removed="True" />
+                <LayoutItem Id="ANNULLATO" Index="6" Removed="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Anagrafiche_PuntiVendita_col1" Index="1">
+                <LayoutItem Id="IPKUBE" Index="0" />
+                <LayoutItem Id="PORTAKUBE" Index="1" />
+                <LayoutItem Id="ORARIOMEZZAGIORNATA" Index="2" />
+                <LayoutItem Id="TELEFONO" Index="3" ViewItem="TELEFONO" ShowCaption="" IsNewNode="True" />
+                <LayoutItem Id="ID" Index="4" />
+                <LayoutItem Id="INDIRIZZO" Removed="True" />
+                <LayoutItem Id="INSEGNA" Removed="True" />
+                <LayoutItem Id="LookUpDescription" Removed="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+          <TabbedGroup Id="Tabs">
+            <LayoutGroup Id="Anagrafiche_OperatoriPuntoVenditas" Index="0" Removed="True" />
+            <LayoutGroup Id="Mappa_PuntoVenditaSettores" Index="1" />
+            <LayoutGroup Id="Occupazione_Vendites" Removed="True" />
+          </TabbedGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="Anagrafiche_PuntiVendita_ListView">
+      <Columns>
+        <ColumnInfo Id="INSEGNA" Index="0" />
+        <ColumnInfo Id="IPKUBE" Index="1" />
+        <ColumnInfo Id="PORTAKUBE" Index="2" />
+        <ColumnInfo Id="ORARIOMEZZAGIORNATA" Index="3" />
+        <ColumnInfo Id="INDIRIZZO" Index="4" />
+        <ColumnInfo Id="CAP" Index="5" />
+        <ColumnInfo Id="LOCALITA" Index="6" />
+        <ColumnInfo Id="PROVINCIA" Index="7" />
+        <ColumnInfo Id="STATO" Index="8" />
+        <ColumnInfo Id="TELEFONO" Index="9" />
+        <ColumnInfo Id="ANNULLATO" Index="10" Removed="True" />
+        <ColumnInfo Id="ID" Index="10" />
+        <ColumnInfo Id="LookUpDescription" Removed="True" />
+      </Columns>
+    </ListView>
+    <ListView Id="Anagrafiche_PuntiVendita_Mappa_PuntoVenditaSettores_ListView">
+      <Columns>
+        <ColumnInfo Id="IDSETTORE" Width="137" />
+        <ColumnInfo Id="ANNULLATO" Width="123" />
+      </Columns>
+    </ListView>
+  </Views>
 </Application>

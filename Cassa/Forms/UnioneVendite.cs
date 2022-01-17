@@ -43,5 +43,11 @@ namespace Cassa.Forms
                 MessageBox.Show("Si è verificato un errore eseguendo l'operazione\n" + ex.Message, "DR - Beach", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void UnioneVendite_Load(object sender, EventArgs e)
+        {
+            this.Icon = Properties.Resources.Ombrellone;
+
+        }
     }
 }

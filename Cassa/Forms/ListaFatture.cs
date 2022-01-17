@@ -34,6 +34,7 @@ namespace Cassa.Forms.Temp
 
         private void ListaIncassi_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
             txtAnno.Text = DateTime.Today.ToString("yyyy");
             
             EseguiLettura();

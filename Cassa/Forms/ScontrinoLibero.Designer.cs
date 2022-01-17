@@ -105,6 +105,7 @@
             this.Controls.Add(this.txtDescrizione);
             this.Name = "ScontrinoLibero";
             this.Text = "Scontrino Libero";
+            this.Load += new System.EventHandler(this.ScontrinoLibero_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numReparto)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

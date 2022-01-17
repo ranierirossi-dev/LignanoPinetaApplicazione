@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application>
+  <Views Id="Views">
+    <DetailView Id="Anagrafiche_Operatori_DetailView">
+      <Layout Id="Layout">
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="Anagrafiche_Operatori">
+              <LayoutGroup Id="Anagrafiche_Operatori_col1">
+                <LayoutItem Id="CanMakeDiscounts" Removed="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Anagrafiche_Operatori_col2">
+                <LayoutItem Id="OPERATORE_ESTERNO" Index="4" Removed="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+  </Views>
+</Application>

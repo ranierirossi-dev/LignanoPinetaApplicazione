@@ -150,10 +150,7 @@ namespace Cassa.Forms
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            
-            
-            
-            this.Icon = Properties.Resources.ombrellone;
+            this.Icon = Properties.Resources.Ombrellone;
             
             timer1.Enabled = true;
             

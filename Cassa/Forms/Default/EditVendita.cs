@@ -111,6 +111,7 @@ namespace Cassa.Forms.Default
         }
         private void EditVendita_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
             infoNominativo1.NominativoGenerico = Program.ProxyProgramma.RepositoryAttivo.RepoAna.GetNominativoGenerico()[0];
             infoNominativo1.SelectedNominativo += InfoNominativo1_SelectedNominativo;
 

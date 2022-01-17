@@ -25,5 +25,11 @@ namespace Cassa.Forms
 
 
         }
+
+        private void ScontrinoLibero_Load(object sender, EventArgs e)
+        {
+            this.Icon = Properties.Resources.Ombrellone;
+
+        }
     }
 }

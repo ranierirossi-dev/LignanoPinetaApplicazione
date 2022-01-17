@@ -160,6 +160,7 @@
             this.Name = "UnioneVendite";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "UnioneVendite";
+            this.Load += new System.EventHandler(this.UnioneVendite_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numV1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numV2)).EndInit();
             this.ResumeLayout(false);

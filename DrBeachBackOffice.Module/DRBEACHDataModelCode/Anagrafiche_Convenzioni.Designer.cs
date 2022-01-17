@@ -172,7 +172,7 @@ namespace DrBeachBackOffice.Module.Database
         }
         [Association(@"Occupazione_VenditeReferencesAnagrafiche_Convenzioni")]
         public XPCollection<Occupazione_Vendite> Occupazione_Vendites { get { return GetCollection<Occupazione_Vendite>(nameof(Occupazione_Vendites)); } }
-        [Association(@"Anagrafiche_PostiAbbinatiConvenzioneReferencesAnagrafiche_Convenzioni")]
+        [Association(@"Anagrafiche_PostiAbbinatiConvenzioneReferencesAnagrafiche_Convenzioni"), Aggregated]
         public XPCollection<Anagrafiche_PostiAbbinatiConvenzione> Anagrafiche_PostiAbbinatiConvenziones { get { return GetCollection<Anagrafiche_PostiAbbinatiConvenzione>(nameof(Anagrafiche_PostiAbbinatiConvenziones)); } }
     }
 

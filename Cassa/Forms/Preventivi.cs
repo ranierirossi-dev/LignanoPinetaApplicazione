@@ -29,6 +29,7 @@ namespace Cassa.Forms
 
         private void Preventivi_Load(object sender, EventArgs e)
         {
+            this.Icon = Properties.Resources.Ombrellone;
 
         }
         private void Preventivazione()
