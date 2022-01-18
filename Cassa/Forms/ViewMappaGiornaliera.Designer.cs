@@ -689,13 +689,11 @@ namespace Cassa.Forms
             // gridPostoImg1
             // 
             this.gridPostoImg1.AbbinamentiPostoConvenzione = null;
-            this.gridPostoImg1.ColoreOperatore = System.Drawing.Color.Empty;
             this.gridPostoImg1.DataDaVisualizzare = new System.DateTime(((long)(0)));
             this.gridPostoImg1.ElementiGrafici = null;
             this.gridPostoImg1.ListaPosti = null;
             this.gridPostoImg1.Location = new System.Drawing.Point(0, 0);
             this.gridPostoImg1.Name = "gridPostoImg1";
-            this.gridPostoImg1.OperatoreEsterno = false;
             this.gridPostoImg1.OrigineDisegnoPosti = new System.Drawing.Point(0, 0);
             this.gridPostoImg1.Size = new System.Drawing.Size(150, 150);
             this.gridPostoImg1.TabIndex = 0;
@@ -705,13 +703,11 @@ namespace Cassa.Forms
             // gridPostoImg2
             // 
             this.gridPostoImg2.AbbinamentiPostoConvenzione = null;
-            this.gridPostoImg2.ColoreOperatore = System.Drawing.Color.Empty;
             this.gridPostoImg2.DataDaVisualizzare = new System.DateTime(((long)(0)));
             this.gridPostoImg2.ElementiGrafici = null;
             this.gridPostoImg2.ListaPosti = null;
             this.gridPostoImg2.Location = new System.Drawing.Point(0, 0);
             this.gridPostoImg2.Name = "gridPostoImg2";
-            this.gridPostoImg2.OperatoreEsterno = false;
             this.gridPostoImg2.OrigineDisegnoPosti = new System.Drawing.Point(0, 0);
             this.gridPostoImg2.Size = new System.Drawing.Size(150, 150);
             this.gridPostoImg2.TabIndex = 0;
@@ -743,7 +739,6 @@ namespace Cassa.Forms
             this.Controls.Add(this.btnOggi);
             this.Controls.Add(this.dtaDal);
             this.Controls.Add(this.menuStrip1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStrip1;
             this.MinimumSize = new System.Drawing.Size(700, 400);
             this.Name = "ViewMappaGiornaliera";

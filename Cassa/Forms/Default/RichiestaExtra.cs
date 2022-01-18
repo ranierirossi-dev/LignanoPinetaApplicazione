@@ -36,7 +36,6 @@ namespace Cassa.Forms.Default
 
         private void RichiestaServizioDefault_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
 
             txtDescrizioneSupplementare.Text = Program.DescrizionePackInVendita;
             

@@ -56,9 +56,6 @@
   <PropertyGroup>
     <StartupObject>DrBeachAdmin.Program</StartupObject>
   </PropertyGroup>
-  <PropertyGroup>
-    <ApplicationIcon>DrBeach-Umbrella.ico</ApplicationIcon>
-  </PropertyGroup>
   <ItemGroup>
     <Reference Include="DevExpress.Data.Desktop.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.Data.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
@@ -413,9 +410,9 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Repository\DrBRepo.csproj">
+    <ProjectReference Include="..\Repository\Repository.csproj">
       <Project>{5e3106ce-6916-4651-9db5-e762a95676aa}</Project>
-      <Name>DrBRepo</Name>
+      <Name>Repository</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -441,7 +438,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="DrBeach-Umbrella.ico" />
     <Content Include="Immagini\ANAGRAFICHE.png" />
     <Content Include="Immagini\CALCOLO.png" />
     <Content Include="Immagini\edit.ico" />

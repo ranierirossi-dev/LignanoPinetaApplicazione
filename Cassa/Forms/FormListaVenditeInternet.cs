@@ -28,7 +28,6 @@ namespace Cassa.Forms
 
         private void FormListaVenditeInternet_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
             CaricaDati();
         }
 

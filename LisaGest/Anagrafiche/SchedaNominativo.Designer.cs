@@ -233,7 +233,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtCognome.Location = new System.Drawing.Point(230, 3);
             this.txtCognome.Name = "txtCognome";
-            this.txtCognome.Size = new System.Drawing.Size(157, 20);
+            this.txtCognome.Size = new System.Drawing.Size(158, 20);
             this.txtCognome.TabIndex = 1;
             // 
             // txtTitolo
@@ -342,9 +342,9 @@
             this.txtNome.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtNome.Location = new System.Drawing.Point(393, 3);
+            this.txtNome.Location = new System.Drawing.Point(394, 3);
             this.txtNome.Name = "txtNome";
-            this.txtNome.Size = new System.Drawing.Size(164, 20);
+            this.txtNome.Size = new System.Drawing.Size(163, 20);
             this.txtNome.TabIndex = 2;
             // 
             // txtIndirizzo
@@ -396,7 +396,7 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 31.97674F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68.02325F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 169F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 168F));
             this.tableLayoutPanel2.Controls.Add(this.lblNominativo, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.txtNome, 3, 0);
             this.tableLayoutPanel2.Controls.Add(this.txtCognome, 2, 0);

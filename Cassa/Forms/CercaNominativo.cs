@@ -26,8 +26,7 @@ namespace Cassa.Forms
 
         private void RicercaNominativi_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
-
+            
         }
 
         private void BtnConfermaClick(object sender, EventArgs e)

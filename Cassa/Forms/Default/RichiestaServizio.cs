@@ -53,7 +53,6 @@ namespace Cassa.Forms.Default
 
         private void RichiestaServizioDefault_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
             // inizializzazione dei tag sui bottoni dei servizi
             List<Pacchetto> lPac = Program.ProxyProgramma.RepositoryAttivo.RepoPacchetti.GetPacchetti().Where(x => x.IsProdotto).ToList();
             cboPacchetti.DataSource = lPac;

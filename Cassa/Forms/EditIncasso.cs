@@ -46,7 +46,6 @@ namespace Cassa.Forms
         }
         private void EditIncasso_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
 
         }
         private void BtnOkClick(object sender, EventArgs e)

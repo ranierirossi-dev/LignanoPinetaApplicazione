@@ -125,9 +125,9 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Repository\DrBRepo.csproj">
+    <ProjectReference Include="..\Repository\Repository.csproj">
       <Project>{5e3106ce-6916-4651-9db5-e762a95676aa}</Project>
-      <Name>DrBRepo</Name>
+      <Name>Repository</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

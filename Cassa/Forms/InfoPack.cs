@@ -43,7 +43,6 @@ namespace Cassa.Forms
 
         private void InfoPack_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
 
         }
 

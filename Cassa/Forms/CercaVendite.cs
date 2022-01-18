@@ -42,7 +42,6 @@ namespace Cassa.Forms
 
         private void CercaVendite_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
 
         }
 

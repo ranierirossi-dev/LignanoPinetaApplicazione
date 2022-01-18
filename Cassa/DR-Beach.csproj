@@ -58,7 +58,7 @@
     <StartupObject>Cassa.Program</StartupObject>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>DrBeach-Umbrella.ico</ApplicationIcon>
+    <ApplicationIcon>parasol_256.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <ManifestCertificateThumbprint>9944D6466EA8CA41F6455210CFFAADF73955E88E</ManifestCertificateThumbprint>
@@ -355,7 +355,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Default\EditVendita.resx">
       <DependentUpon>EditVendita.cs</DependentUpon>
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Default\RichiestaServizio.resx">
       <DependentUpon>RichiestaServizio.cs</DependentUpon>
@@ -380,7 +379,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Pers\EditVendita.resx">
       <DependentUpon>EditVendita.cs</DependentUpon>
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Pers\PianoOmbrelloni.resx">
       <DependentUpon>PianoOmbrelloni.cs</DependentUpon>
@@ -485,16 +483,16 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Repository\DrBRepo.csproj">
+    <ProjectReference Include="..\Repository\Repository.csproj">
       <Project>{5e3106ce-6916-4651-9db5-e762a95676aa}</Project>
-      <Name>DrBRepo</Name>
+      <Name>Repository</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Forms\Temp\" />
+    <Folder Include="Resources\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="DrBeach-Umbrella.ico" />
     <Content Include="Media\Cerca.ico" />
     <Content Include="Media\Chiudi.ico" />
     <Content Include="Media\EDIT.ICO" />
@@ -507,8 +505,6 @@
     <Content Include="Media\sdraio gialla.jpg" />
     <Content Include="Media\Voucher.jpg" />
     <Content Include="parasol_256.ico" />
-    <None Include="Resources\DrBeach-Umbrella.ico" />
-    <None Include="Resources\Ombrellone.ico" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">

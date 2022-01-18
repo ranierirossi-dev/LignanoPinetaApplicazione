@@ -29,7 +29,6 @@ namespace Cassa.Forms
 
         private void ListaIncassi_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
             cboPuntovendita.DataSource = Program.ProxyProgramma.PuntiVendita;
             cboPuntovendita.ValueMember = "ID";
             cboPuntovendita.DisplayMember = "Insegna";

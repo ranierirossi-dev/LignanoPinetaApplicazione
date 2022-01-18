@@ -64,8 +64,6 @@ namespace Cassa.Forms
 
         private void ModalitaIncassoDenaro_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
-            
             numTotale.Value = Distinta.TotaleDaIncassare;
             numIncasso.Value = Distinta.TotaleDaIncassare;
         }

@@ -22,8 +22,6 @@ namespace Cassa.Forms
         }
         private void Login_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
-
             try
             {
                 cboPuntoVendita.DisplayMember = "Insegna";

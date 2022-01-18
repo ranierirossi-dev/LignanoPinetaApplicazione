@@ -47,8 +47,7 @@ namespace Cassa.Forms
 
         private void Statistiche_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
-            this.Icon = Properties.Resources.Ombrellone;
+            this.Icon = Properties.Resources.ombrellone;
             timer1.Enabled = true;
             dtaDal.Value = DateTime.Today.Date;
 

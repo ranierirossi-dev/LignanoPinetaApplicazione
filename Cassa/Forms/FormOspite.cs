@@ -35,7 +35,6 @@ namespace Cassa.Forms
 
         private void Ospite_Load(object sender, EventArgs e)
         {
-            this.Icon = Properties.Resources.Ombrellone;
 
         }
 
