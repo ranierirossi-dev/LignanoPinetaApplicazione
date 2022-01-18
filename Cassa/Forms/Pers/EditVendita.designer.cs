@@ -50,7 +50,6 @@ namespace Cassa.Forms.Pers
             this.btnSaldo = new System.Windows.Forms.Button();
             this.numIncasso = new System.Windows.Forms.NumericUpDown();
             this.btnIncassoCnt = new System.Windows.Forms.Button();
-            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.btnIncassoAltri = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.grpExtra = new System.Windows.Forms.GroupBox();
@@ -337,7 +336,6 @@ namespace Cassa.Forms.Pers
             this.btnIncassoCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIncassoCnt.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnIncassoCnt.ImageIndex = 2;
-            this.btnIncassoCnt.ImageList = this.imageList1;
             this.btnIncassoCnt.Location = new System.Drawing.Point(209, 60);
             this.btnIncassoCnt.Name = "btnIncassoCnt";
             this.btnIncassoCnt.Size = new System.Drawing.Size(238, 45);
@@ -345,15 +343,6 @@ namespace Cassa.Forms.Pers
             this.btnIncassoCnt.Text = "CONTANTI";
             this.btnIncassoCnt.UseVisualStyleBackColor = true;
             this.btnIncassoCnt.Click += new System.EventHandler(this.btnIncassoCnt_Click);
-            // 
-            // imageList1
-            // 
-            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
-            this.imageList1.Images.SetKeyName(0, "Assegno.jpg");
-            this.imageList1.Images.SetKeyName(1, "Bonifico.jpg");
-            this.imageList1.Images.SetKeyName(2, "Contante.jpg");
-            this.imageList1.Images.SetKeyName(3, "Pos.jpg");
             // 
             // btnIncassoAltri
             // 
@@ -759,7 +748,6 @@ namespace Cassa.Forms.Pers
         private System.Windows.Forms.ToolStripMenuItem annullaVenditaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem chiusuraVenditaToolStripMenuItem;
         private System.Windows.Forms.Button btnS;
-        private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.Label lblAttenzione;
         private System.Windows.Forms.Button button1;

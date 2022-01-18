@@ -30,7 +30,6 @@ namespace Cassa.Forms.Default
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditVendita));
             this.dataRepeater1 = new Microsoft.VisualBasic.PowerPacks.DataRepeater();
             this.infoDettaglio = new Cassa.InfoDettaglioOccupazioneMin();
@@ -43,7 +42,6 @@ namespace Cassa.Forms.Default
             this.btnSaldo = new System.Windows.Forms.Button();
             this.numIncasso = new System.Windows.Forms.NumericUpDown();
             this.btnIncassoCnt = new System.Windows.Forms.Button();
-            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.btnIncassoAltri = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnProdotti = new System.Windows.Forms.Button();
@@ -162,7 +160,7 @@ namespace Cassa.Forms.Default
             | System.Windows.Forms.AnchorStyles.Right)));
             this.infoNominativo1.Location = new System.Drawing.Point(3, 3);
             this.infoNominativo1.Name = "infoNominativo1";
-            this.infoNominativo1.NominativoCliente = ((Repository.Anagrafiche.Nominativo)(resources.GetObject("infoNominativo1.NominativoCliente")));
+            this.infoNominativo1.NominativoCliente = null;
             this.infoNominativo1.Size = new System.Drawing.Size(225, 98);
             this.infoNominativo1.TabIndex = 2;
             // 
@@ -226,7 +224,6 @@ namespace Cassa.Forms.Default
             this.btnIncassoCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIncassoCnt.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnIncassoCnt.ImageIndex = 2;
-            this.btnIncassoCnt.ImageList = this.imageList1;
             this.btnIncassoCnt.Location = new System.Drawing.Point(113, 110);
             this.btnIncassoCnt.Name = "btnIncassoCnt";
             this.btnIncassoCnt.Size = new System.Drawing.Size(199, 78);
@@ -234,15 +231,6 @@ namespace Cassa.Forms.Default
             this.btnIncassoCnt.Text = "CONTANTI";
             this.btnIncassoCnt.UseVisualStyleBackColor = true;
             this.btnIncassoCnt.Click += new System.EventHandler(this.btnIncassoCnt_Click);
-            // 
-            // imageList1
-            // 
-            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
-            this.imageList1.Images.SetKeyName(0, "Assegno.jpg");
-            this.imageList1.Images.SetKeyName(1, "Bonifico.jpg");
-            this.imageList1.Images.SetKeyName(2, "Contante.jpg");
-            this.imageList1.Images.SetKeyName(3, "Pos.jpg");
             // 
             // btnIncassoAltri
             // 
@@ -588,7 +576,6 @@ namespace Cassa.Forms.Default
         private System.Windows.Forms.ToolStripMenuItem annullamentoPaticaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem annullaVenditaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem chiusuraVenditaToolStripMenuItem;
-        private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.Label lblAttenzione;
         private System.Windows.Forms.Button btnCAS001;

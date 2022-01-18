@@ -123,13 +123,20 @@ namespace Cassa.Forms.Pers
             cboRicaricaDoccia.Items.Clear();
             Pacchetto p = new Pacchetto() { Sigla = "- ricarica -", Descrizione = "- ricarica -" };
             cboRicaricaDoccia.Items.Add(p);
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x=> x.Sigla.ToLower()=="rd02"));
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd1"));
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd2"));
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd5"));
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd10")); 
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd56")); 
-            cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd142"));
+            try
+            {
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd02"));
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd1"));
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd2"));
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd5"));
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd10"));
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd56"));
+                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd142"));
+            }
+            catch (Exception)
+            {
+
+            }
             cboRicaricaDoccia.DisplayMember = "Descrizione";
             cboRicaricaDoccia.ValueMember = "Sigla";
             cboRicaricaDoccia.SelectedIndex = 0;
@@ -137,15 +144,22 @@ namespace Cassa.Forms.Pers
             cboFashion.Items.Clear();
             Pacchetto f = new Pacchetto() { Sigla = "- abbigliamento -", Descrizione = "- abbigliamento -" };
             cboFashion.Items.Add(f);
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "bra"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsh"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "felpa"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tm"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tmk"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsa"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsk"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsm"));
-            cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsmk"));
+            try
+            {
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "bra"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsh"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "felpa"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tm"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tmk"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsa"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsk"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsm"));
+                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsmk"));
+            }
+            catch (Exception)
+            {
+
+            }
             cboFashion.DisplayMember = "Descrizione";
             cboFashion.ValueMember = "Sigla";
             cboFashion.SelectedIndex = 0;
