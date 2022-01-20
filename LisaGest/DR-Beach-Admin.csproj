@@ -56,6 +56,9 @@
   <PropertyGroup>
     <StartupObject>DrBeachAdmin.Program</StartupObject>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>DrBeach-Umbrella.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="DevExpress.Data.Desktop.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.Data.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
@@ -65,6 +68,9 @@
     <Reference Include="DevExpress.XtraGrid.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraLayout.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraPrinting.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="FastMember, Version=1.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastMember.1.5.0\lib\net461\FastMember.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -275,6 +281,75 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\Anagrafiche\AbbinamentoPostoConvenzione.cs" />
+    <Compile Include="Repository\Anagrafiche\Bagnino.cs" />
+    <Compile Include="Repository\Anagrafiche\Convenzione.cs" />
+    <Compile Include="Repository\Anagrafiche\Nominativo.cs" />
+    <Compile Include="Repository\Anagrafiche\Operatore.cs" />
+    <Compile Include="Repository\Anagrafiche\OperatorePuntoVendita.cs" />
+    <Compile Include="Repository\Anagrafiche\Parametro.cs" />
+    <Compile Include="Repository\Anagrafiche\PuntoVendita.cs" />
+    <Compile Include="Repository\ConnessioneSql.cs" />
+    <Compile Include="Repository\EstensioneDataRow.cs" />
+    <Compile Include="Repository\EstensioneListView.cs" />
+    <Compile Include="Repository\Estensioni.cs" />
+    <Compile Include="Repository\EstensioniDataTable.cs" />
+    <Compile Include="Repository\EstensioniString.cs" />
+    <Compile Include="Repository\Fatture\DaFatturare.cs" />
+    <Compile Include="Repository\Fatture\FatturaTesta.cs" />
+    <Compile Include="Repository\Incassi\Buono.cs" />
+    <Compile Include="Repository\Incassi\Incasso.cs" />
+    <Compile Include="Repository\Incassi\IncassoToDettagli.cs" />
+    <Compile Include="Repository\Incassi\ItemChiusura.cs" />
+    <Compile Include="Repository\Incassi\ModalitaIncasso.cs" />
+    <Compile Include="Repository\Incassi\Pack.cs" />
+    <Compile Include="Repository\Incassi\TipoIncasso.cs" />
+    <Compile Include="Repository\Incassi\Voucher.cs" />
+    <Compile Include="Repository\Listini\IntervalloGiorni.cs" />
+    <Compile Include="Repository\Listini\Listino.cs" />
+    <Compile Include="Repository\Listini\Periodi.cs" />
+    <Compile Include="Repository\Listini\Posizione.cs" />
+    <Compile Include="Repository\Listini\Stagionalita.cs" />
+    <Compile Include="Repository\Listini\Tariffa.cs" />
+    <Compile Include="Repository\Listini\ValoriGrigliaTariffe.cs" />
+    <Compile Include="Repository\ManagerArchivi\ClasseFatturazione.cs" />
+    <Compile Include="Repository\ManagerArchivi\ClasseOccupazione.cs" />
+    <Compile Include="Repository\ManagerArchivi\IArchivi.cs" />
+    <Compile Include="Repository\ManagerArchivi\MgrAnagrafiche.cs" />
+    <Compile Include="Repository\ManagerArchivi\MgrIncassi.cs" />
+    <Compile Include="Repository\ManagerArchivi\MgrListini.cs" />
+    <Compile Include="Repository\ManagerArchivi\MgrMappa.cs" />
+    <Compile Include="Repository\ManagerArchivi\MgrOccupazione.cs" />
+    <Compile Include="Repository\ManagerArchivi\MgrPacchetti.cs" />
+    <Compile Include="Repository\ManagerArchivi\Statistiche.cs" />
+    <Compile Include="Repository\ManagerArchivi\VoceChiusura.cs" />
+    <Compile Include="Repository\ManagerArchivi\VoceChiusuraUfficio.cs" />
+    <Compile Include="Repository\Mappa\ElementoGrafico.cs" />
+    <Compile Include="Repository\Mappa\PointD.cs" />
+    <Compile Include="Repository\Mappa\Posto.cs" />
+    <Compile Include="Repository\Mappa\PostoPerStatistica.cs" />
+    <Compile Include="Repository\Mappa\PuntoVenditaSettore.cs" />
+    <Compile Include="Repository\Mappa\Settore.cs" />
+    <Compile Include="Repository\Mappa\Zona.cs" />
+    <Compile Include="Repository\Occupazione\CanaleDiVendita.cs" />
+    <Compile Include="Repository\Occupazione\DensitaOccupazione.cs" />
+    <Compile Include="Repository\Occupazione\DettaglioVendita.cs" />
+    <Compile Include="Repository\Occupazione\DettagliVenditaConBagnino.cs" />
+    <Compile Include="Repository\Occupazione\DettagliVenditaRecord.cs" />
+    <Compile Include="Repository\Occupazione\OdsRecord.cs" />
+    <Compile Include="Repository\Occupazione\Ospite.cs" />
+    <Compile Include="Repository\Occupazione\SettoriBagnini.cs" />
+    <Compile Include="Repository\Occupazione\TipoVoceDettaglioContratto.cs" />
+    <Compile Include="Repository\Occupazione\Tracciabilita.cs" />
+    <Compile Include="Repository\Occupazione\Vendita.cs" />
+    <Compile Include="Repository\Occupazione\VenditaControlloContabile.cs" />
+    <Compile Include="Repository\Occupazione\VenditeInternetDaStampare.cs" />
+    <Compile Include="Repository\Pacchetti\ComposizionePacchetto.cs" />
+    <Compile Include="Repository\Pacchetti\Iva.cs" />
+    <Compile Include="Repository\Pacchetti\Materiale.cs" />
+    <Compile Include="Repository\Pacchetti\Pacchetto.cs" />
+    <Compile Include="Repository\Proxy\ProxyArchivi.cs" />
+    <Compile Include="Repository\Proxy\RepositoryCreator.cs" />
     <Compile Include="Settings.cs" />
     <Compile Include="Stampa\Bolletta.cs" />
     <Compile Include="Stampa\RigaStampa.cs" />
@@ -410,12 +485,6 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Repository\Repository.csproj">
-      <Project>{5e3106ce-6916-4651-9db5-e762a95676aa}</Project>
-      <Name>Repository</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.0">
       <Visible>False</Visible>
       <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
@@ -438,8 +507,11 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DrBeach-Umbrella.ico" />
     <Content Include="Immagini\ANAGRAFICHE.png" />
     <Content Include="Immagini\CALCOLO.png" />
+    <None Include="Immagini\DrBeach-Umbrella.ico" />
+    <Content Include="Immagini\DrBeach-Umbrella.PNG" />
     <Content Include="Immagini\edit.ico" />
     <Content Include="Immagini\editdelete.ico" />
     <Content Include="Immagini\Login Manager.ico" />
