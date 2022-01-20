@@ -30,7 +30,6 @@ namespace Cassa.Forms.Pers
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditVendita));
             this.btnLR = new System.Windows.Forms.Button();
             this.btnCAS142 = new System.Windows.Forms.Button();
@@ -271,7 +270,7 @@ namespace Cassa.Forms.Pers
             | System.Windows.Forms.AnchorStyles.Right)));
             this.infoNominativo1.Location = new System.Drawing.Point(3, 3);
             this.infoNominativo1.Name = "infoNominativo1";
-            this.infoNominativo1.NominativoCliente = ((Repository.Anagrafiche.Nominativo)(resources.GetObject("infoNominativo1.NominativoCliente")));
+            this.infoNominativo1.NominativoCliente = null;
             this.infoNominativo1.Size = new System.Drawing.Size(321, 87);
             this.infoNominativo1.TabIndex = 2;
             this.infoNominativo1.Load += new System.EventHandler(this.infoNominativo1_Load);

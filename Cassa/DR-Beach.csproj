@@ -58,7 +58,7 @@
     <StartupObject>Cassa.Program</StartupObject>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>parasol_256.ico</ApplicationIcon>
+    <ApplicationIcon>DrBeach-Umbrella.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <ManifestCertificateThumbprint>9944D6466EA8CA41F6455210CFFAADF73955E88E</ManifestCertificateThumbprint>
@@ -83,6 +83,8 @@
     <NoWin32Manifest>true</NoWin32Manifest>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="DevExpress.Data.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="FastMember, Version=1.5.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\FastMember.1.5.0\lib\net461\FastMember.dll</HintPath>
     </Reference>
@@ -96,6 +98,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Design" />
@@ -338,6 +341,35 @@
     <Compile Include="Ods\OrdiniDiServizio.Designer.cs">
       <DependentUpon>OrdiniDiServizio.cs</DependentUpon>
     </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Bagnini.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Bagnini.Designer.cs">
+      <DependentUpon>Anagrafiche_Bagnini.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Convenzioni.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Convenzioni.Designer.cs">
+      <DependentUpon>Anagrafiche_Convenzioni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Nominativi.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Nominativi.Designer.cs">
+      <DependentUpon>Anagrafiche_Nominativi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Operatori.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Operatori.Designer.cs">
+      <DependentUpon>Anagrafiche_Operatori.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_OperatoriPuntoVendita.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_OperatoriPuntoVendita.Designer.cs">
+      <DependentUpon>Anagrafiche_OperatoriPuntoVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PostiAbbinatiConvenzione.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PostiAbbinatiConvenzione.Designer.cs">
+      <DependentUpon>Anagrafiche_PostiAbbinatiConvenzione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PuntiVendita.cs" />
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PuntiVendita.Designer.cs">
+      <DependentUpon>Anagrafiche_PuntiVendita.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ORMDRBeach\ORMDRBeachCode\ConnectionHelper.cs" />
     <Compile Include="ParametriGlobali.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -539,6 +571,10 @@
     </EmbeddedResource>
     <None Include="app.config" />
     <None Include="DR-Beach_TemporaryKey.pfx" />
+    <None Include="ORMDRBeach\ORMDRBeach.xpo" />
+    <None Include="ORMDRBeach\ORMDRBeach.xpo.diagram">
+      <DependentUpon>ORMDRBeach.xpo</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
@@ -550,15 +586,17 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <None Include="Repository\DbBackup\LISAGEST.bak" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Forms\Temp\" />
     <Folder Include="Resources\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DrBeach-Umbrella.ico" />
     <Content Include="Media\Cerca.ico" />
     <Content Include="Media\Chiudi.ico" />
+    <None Include="Media\DrBeach-Umbrella.ico" />
+    <Content Include="Media\DrBeach-Umbrella.PNG" />
     <Content Include="Media\EDIT.ICO" />
     <Content Include="Media\lettino in riva.jpg" />
     <Content Include="Media\lettino vip.jpg" />

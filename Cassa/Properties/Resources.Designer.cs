@@ -79,5 +79,15 @@ namespace Cassa.Properties {
                 return ((System.Drawing.Icon)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Icon simile a (Icona).
+        /// </summary>
+        internal static System.Drawing.Icon ombrellone_old {
+            get {
+                object obj = ResourceManager.GetObject("ombrellone_old", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }
