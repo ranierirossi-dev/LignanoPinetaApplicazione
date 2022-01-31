@@ -446,19 +446,6 @@ namespace Cassa
                             if (conv != null)
                             {
                                 Convenzione convInternet = Program.ProxyProgramma.Convenzioni.Find(x => x.Insegna.ToLower() == "internet");
-                                if (convInternet == null)
-                                {
-                                    Convenzione c = new Convenzione()
-                                    {
-                                        Insegna = "Internet",
-                                        RagSoc1 = "Internet",
-                                        RagSoc2 = "",
-                                        Colore = Color.Fuchsia
-                                    };
-                                    Program.ProxyProgramma.RepositoryAttivo.RepoAna.Save(c);
-                                    Program.ProxyProgramma.Convenzioni.Add(c);
-                                    convInternet = c;
-                                }
 
                                 // internet
                                 if (postoInterno.Posto.VenditaAssegnata.ConvenzioneOperatoreTuristico.ID == convInternet.ID)

@@ -24,6 +24,28 @@ namespace Cassa.Forms
         {
             try
             {
+
+                Convenzione convInternet = Program.ProxyProgramma.Convenzioni.Find(x => x.Insegna.ToLower() == "internet");
+                if (convInternet == null)
+                {
+                    Convenzione c = new Convenzione()
+                    {
+                        Insegna = "Internet",
+                        RagSoc1 = "Internet",
+                        RagSoc2 = "",
+                        Colore = System.Drawing.Color.Fuchsia
+                    };
+                    Program.ProxyProgramma.RepositoryAttivo.RepoAna.Save(c);
+                    Program.ProxyProgramma.Convenzioni.Add(c);
+                    convInternet = c;
+                }
+
+
+
+
+
+
+
                 cboPuntoVendita.DisplayMember = "Insegna";
                 cboPuntoVendita.DataSource = Program.ProxyProgramma.PuntiVendita;
 

@@ -551,9 +551,9 @@ namespace Cassa.Forms
 
                     if (!Program.OperatoreAttivo.ModifyAllotment)
                     {
-                        if (v.ConvenzioneOperatoreTuristico.ID != Program.ProxyProgramma.Convenzioni.Single(x => x.Insegna.ToLower() == "internet").ID
+                        if (v.ConvenzioneOperatoreTuristico.ID != Program.ProxyProgramma.Convenzioni.SingleOrDefault(x => x.Insegna.ToLower() == "internet").ID
                             &&
-                            v.ConvenzioneOperatoreTuristico.ID != Program.ProxyProgramma.Convenzioni.Single(x => x.ID==1).ID
+                            v.ConvenzioneOperatoreTuristico.ID != Program.ProxyProgramma.Convenzioni.SingleOrDefault(x => x.ID==1).ID
                         ) return;
                     }
                     

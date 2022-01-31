@@ -1011,7 +1011,8 @@ if (typeof jQuery === 'undefined') {
         .show()
         .scrollTop(0)
 
-      that.adjustDialog()
+      that.adju
+ialog()
 
       if (transition) {
         that.$element[0].offsetWidth // force reflow

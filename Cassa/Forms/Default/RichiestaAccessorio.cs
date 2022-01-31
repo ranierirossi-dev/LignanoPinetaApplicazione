@@ -154,7 +154,7 @@ namespace Cassa.Forms.Default
                 DettaglioInAtto.InsegnaPosto2 = "";
                 if (DettaglioInAtto.Posizione == null)
                 {
-                    DettaglioInAtto.Posizione = Program.ProxyProgramma.Posizioni.Single(x => x.Sigla.ToLower() == "std");
+                    DettaglioInAtto.Posizione = Program.ProxyProgramma.Posizioni.Single(x => x.Sigla.ToLower() == "s");
                 }
                 //else
                 //{

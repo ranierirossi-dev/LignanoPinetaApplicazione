@@ -43,6 +43,8 @@ namespace Cassa
                 MessageBox.Show("Apri il file di configurazione Config.json e verifica i parametri...", "RR Spiaggia", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
+
             Application.Run(new Login());
         }
         public static void ShowConfigFile()
