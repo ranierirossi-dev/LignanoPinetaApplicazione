@@ -313,5 +313,10 @@ namespace Cassa.Forms.Default
         {
 
         }
+
+        private void cboImpianto_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

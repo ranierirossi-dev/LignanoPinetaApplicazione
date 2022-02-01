@@ -685,6 +685,18 @@ namespace Cassa.Forms.Default
                 VenditaInAtto = Program.ClassePerOccupazione.GetSingolaVendita(VenditaInAtto.ID);
             }
 
+            /// IMPOSTO IL PREZZO DA RICALCOLARE
+            /// NON E' UNA COSA DEFINITIVA, SERVE PER SUPERARE PROBLEMI FINCHE' NON SI IMPOSTA UN CONCETTO DI CHAIN TRA I DETTAGLI DELLO STESSO OMBRELLONE
+            /// 
+
+            foreach (DettaglioVendita item in VenditaInAtto.Dettagli)
+            {
+                item.ImportoLocked = false;
+                Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(item);
+            }
+
+
+
             ElaboraTariffa();
 
             if (OverBooking())

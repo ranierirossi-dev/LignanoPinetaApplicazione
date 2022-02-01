@@ -61,6 +61,7 @@
             this.cboImpianto.Size = new System.Drawing.Size(161, 33);
             this.cboImpianto.TabIndex = 8;
             this.cboImpianto.DropDown += new System.EventHandler(this.cboImpianto_DropDown);
+            this.cboImpianto.SelectedIndexChanged += new System.EventHandler(this.cboImpianto_SelectedIndexChanged_1);
             // 
             // cboSettore
             // 
