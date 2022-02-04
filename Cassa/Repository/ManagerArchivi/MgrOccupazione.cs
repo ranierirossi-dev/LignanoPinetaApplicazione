@@ -55,13 +55,12 @@ namespace Repository.ManagerArchivi
         public DataTable GeneraOverBookingElenco(DettaglioVendita dv)
         {
             List<SqlParameter> lp = new List<SqlParameter>();
-            lp.Add(new SqlParameter("IDPACCHETTO", dv.Pacchetto.ID));
             lp.Add(new SqlParameter("DAL", dv.Dal.Date));
             lp.Add(new SqlParameter("AL", dv.Al.Date));
             lp.Add(new SqlParameter("IDSETTORE", dv.Settore.ID));
             lp.Add(new SqlParameter("RIGA", dv.Riga));
             lp.Add(new SqlParameter("COLONNA", dv.Colonna));
-            return  conn.GetDataTable("GeneraOverBookingElenco", lp);
+            return  conn.GetDatasetFromStored("GeneraOverBookingElenco", lp).Tables[0];
         }
 
         public bool GeneraOverBooking(DettaglioVendita dv, Vendita venditaesclusadalcontrollo)

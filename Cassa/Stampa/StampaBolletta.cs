@@ -275,7 +275,8 @@ namespace Cassa.Stampa
                 //return;
             }
 
-
+            string DisclaimerCaparra = "Il [giorno4] la presente prenotazione si annullerà automaticamente. La caparra non viene rimborsata.";
+            string ValiditaDocumento = "VALIDO FINO AL [giorno3]";
 
             if (tipoDoc == "caparra")
             {
@@ -283,14 +284,22 @@ namespace Cassa.Stampa
                 {
                     decimal przGiorno = (vendita.TotaleNetto / Convert.ToDecimal(giorni));
                     decimal gioniValidi = vendita.TotaleCaparre / (przGiorno == 0 ? 1 : przGiorno);
-
                     giorno3 = dataObrellone.AddDays(Convert.ToDouble(gioniValidi)).ToShortDateString();
                     giorno4 = dataObrellone.AddDays(Convert.ToDouble(gioniValidi + 1)).ToShortDateString();
 
+                    if (dataObrellone > DateTime.Today.AddDays(270))
+                    {
+                        document.Content.Replace("[ValiditaDocumento]", "");
+                        document.Content.Replace("[DisclaimerCaparra]", "");
+                    }
+                    else
+                    {
+                        document.Content.Replace("[ValiditaDocumento]", ValiditaDocumento);
+                        document.Content.Replace("[DisclaimerCaparra]", DisclaimerCaparra);
+                    }
                 }
                 catch (Exception)
                 {
-
 
                 }
 
