@@ -28,6 +28,7 @@ namespace Repository.Mappa
         public bool Visibile { get; set; }
         public PointF Origine { get; set; }
         public SizeF Dimensioni { get; set; }
+        public DateTime DataInVisualizzazione { get; set; }
 
         public string InsegnaConImpianto 
         {

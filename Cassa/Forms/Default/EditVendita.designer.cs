@@ -254,9 +254,9 @@ namespace Cassa.Forms.Default
             // 
             // btnProdotti
             // 
-            this.btnProdotti.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnProdotti.BackgroundImage")));
             this.btnProdotti.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnProdotti.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnProdotti.Image = ((System.Drawing.Image)(resources.GetObject("btnProdotti.Image")));
             this.btnProdotti.Location = new System.Drawing.Point(599, 144);
             this.btnProdotti.Name = "btnProdotti";
             this.btnProdotti.Size = new System.Drawing.Size(200, 100);

@@ -503,7 +503,7 @@ namespace Cassa
 
                 if (TipoInformazione.ToLower() == "occupazione")
                 {
-                    Graph.DrawString(postoInterno.Posto.Insegna, Program.configFile.FontGriglia, Brushes.Black, postoInterno.Rectangle, formato);
+                    Graph.DrawString(postoInterno.Posto.Insegna + "\n" + postoInterno.Posto.VenditaAssegnata.GetTestoSupplementi(postoInterno.Posto.Insegna2,postoInterno.Posto.DataInVisualizzazione), Program.configFile.FontGriglia, Brushes.Black, postoInterno.Rectangle, formato);
                 }
 
                 Graph.DrawRectangles(pen, new RectangleF[] { postoInterno.Rectangle });

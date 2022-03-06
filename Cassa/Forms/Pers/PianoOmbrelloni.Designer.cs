@@ -65,10 +65,11 @@
             // cboSettori
             // 
             this.cboSettori.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboSettori.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboSettori.FormattingEnabled = true;
-            this.cboSettori.Location = new System.Drawing.Point(12, 12);
+            this.cboSettori.Location = new System.Drawing.Point(19, 12);
             this.cboSettori.Name = "cboSettori";
-            this.cboSettori.Size = new System.Drawing.Size(121, 21);
+            this.cboSettori.Size = new System.Drawing.Size(422, 28);
             this.cboSettori.TabIndex = 0;
             this.cboSettori.SelectedIndexChanged += new System.EventHandler(this.CboSettoriSelectedIndexChanged);
             // 
@@ -79,7 +80,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.picPiano.Location = new System.Drawing.Point(3, 3);
             this.picPiano.Name = "picPiano";
-            this.picPiano.Size = new System.Drawing.Size(811, 375);
+            this.picPiano.Size = new System.Drawing.Size(732, 346);
             this.picPiano.TabIndex = 2;
             this.picPiano.TabStop = false;
             // 
@@ -90,14 +91,14 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.picPosti.Location = new System.Drawing.Point(3, 3);
             this.picPosti.Name = "picPosti";
-            this.picPosti.Size = new System.Drawing.Size(95, 375);
+            this.picPosti.Size = new System.Drawing.Size(174, 346);
             this.picPosti.TabIndex = 3;
             this.picPosti.TabStop = false;
             // 
             // dtaDal
             // 
             this.dtaDal.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtaDal.Location = new System.Drawing.Point(139, 13);
+            this.dtaDal.Location = new System.Drawing.Point(203, 46);
             this.dtaDal.Name = "dtaDal";
             this.dtaDal.Size = new System.Drawing.Size(105, 20);
             this.dtaDal.TabIndex = 4;
@@ -106,29 +107,32 @@
             // 
             // btnGiu
             // 
-            this.btnGiu.Location = new System.Drawing.Point(513, 13);
+            this.btnGiu.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGiu.Location = new System.Drawing.Point(577, 12);
             this.btnGiu.Name = "btnGiu";
-            this.btnGiu.Size = new System.Drawing.Size(48, 23);
+            this.btnGiu.Size = new System.Drawing.Size(48, 57);
             this.btnGiu.TabIndex = 5;
-            this.btnGiu.Text = "giù";
+            this.btnGiu.Text = "Giù";
             this.btnGiu.UseVisualStyleBackColor = true;
             this.btnGiu.Click += new System.EventHandler(this.button1_Click);
             // 
             // btnSu
             // 
-            this.btnSu.Location = new System.Drawing.Point(567, 13);
+            this.btnSu.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSu.Location = new System.Drawing.Point(631, 12);
             this.btnSu.Name = "btnSu";
-            this.btnSu.Size = new System.Drawing.Size(48, 23);
+            this.btnSu.Size = new System.Drawing.Size(48, 57);
             this.btnSu.TabIndex = 6;
-            this.btnSu.Text = "su";
+            this.btnSu.Text = "Su";
             this.btnSu.UseVisualStyleBackColor = true;
             this.btnSu.Click += new System.EventHandler(this.button2_Click);
             // 
             // btnLeft
             // 
-            this.btnLeft.Location = new System.Drawing.Point(621, 13);
+            this.btnLeft.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLeft.Location = new System.Drawing.Point(685, 12);
             this.btnLeft.Name = "btnLeft";
-            this.btnLeft.Size = new System.Drawing.Size(48, 23);
+            this.btnLeft.Size = new System.Drawing.Size(48, 57);
             this.btnLeft.TabIndex = 7;
             this.btnLeft.Text = "<";
             this.btnLeft.UseVisualStyleBackColor = true;
@@ -136,9 +140,10 @@
             // 
             // btnRight
             // 
-            this.btnRight.Location = new System.Drawing.Point(675, 13);
+            this.btnRight.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRight.Location = new System.Drawing.Point(739, 12);
             this.btnRight.Name = "btnRight";
-            this.btnRight.Size = new System.Drawing.Size(48, 23);
+            this.btnRight.Size = new System.Drawing.Size(48, 57);
             this.btnRight.TabIndex = 8;
             this.btnRight.Text = ">";
             this.btnRight.UseVisualStyleBackColor = true;
@@ -151,7 +156,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.picGiorni.Location = new System.Drawing.Point(3, 3);
             this.picGiorni.Name = "picGiorni";
-            this.picGiorni.Size = new System.Drawing.Size(811, 34);
+            this.picGiorni.Size = new System.Drawing.Size(732, 34);
             this.picGiorni.TabIndex = 10;
             this.picGiorni.TabStop = false;
             this.picGiorni.Click += new System.EventHandler(this.PicGiorniClick);
@@ -162,7 +167,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.splitContainer1.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
-            this.splitContainer1.Location = new System.Drawing.Point(19, 42);
+            this.splitContainer1.Location = new System.Drawing.Point(19, 71);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -172,8 +177,8 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.splitContainerPiano);
-            this.splitContainer1.Size = new System.Drawing.Size(922, 425);
-            this.splitContainer1.SplitterDistance = 101;
+            this.splitContainer1.Size = new System.Drawing.Size(922, 396);
+            this.splitContainer1.SplitterDistance = 180;
             this.splitContainer1.TabIndex = 10;
             // 
             // splitContainer3
@@ -192,7 +197,7 @@
             // splitContainer3.Panel2
             // 
             this.splitContainer3.Panel2.Controls.Add(this.picPosti);
-            this.splitContainer3.Size = new System.Drawing.Size(101, 425);
+            this.splitContainer3.Size = new System.Drawing.Size(180, 396);
             this.splitContainer3.SplitterDistance = 40;
             this.splitContainer3.TabIndex = 0;
             // 
@@ -201,7 +206,7 @@
             this.btnAggiorna.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnAggiorna.Location = new System.Drawing.Point(0, 0);
             this.btnAggiorna.Name = "btnAggiorna";
-            this.btnAggiorna.Size = new System.Drawing.Size(101, 40);
+            this.btnAggiorna.Size = new System.Drawing.Size(180, 40);
             this.btnAggiorna.TabIndex = 0;
             this.btnAggiorna.Text = "Aggiorna";
             this.btnAggiorna.UseVisualStyleBackColor = true;
@@ -223,15 +228,16 @@
             // splitContainerPiano.Panel2
             // 
             this.splitContainerPiano.Panel2.Controls.Add(this.picPiano);
-            this.splitContainerPiano.Size = new System.Drawing.Size(817, 425);
+            this.splitContainerPiano.Size = new System.Drawing.Size(738, 396);
             this.splitContainerPiano.SplitterDistance = 40;
             this.splitContainerPiano.TabIndex = 0;
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(729, 14);
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(793, 12);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(93, 23);
+            this.button1.Size = new System.Drawing.Size(109, 57);
             this.button1.TabIndex = 11;
             this.button1.Text = "pulisci piano";
             this.button1.UseVisualStyleBackColor = true;
@@ -240,7 +246,7 @@
             // dtaAl
             // 
             this.dtaAl.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtaAl.Location = new System.Drawing.Point(272, 13);
+            this.dtaAl.Location = new System.Drawing.Point(336, 46);
             this.dtaAl.Name = "dtaAl";
             this.dtaAl.Size = new System.Drawing.Size(105, 20);
             this.dtaAl.TabIndex = 12;
@@ -250,7 +256,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(250, 15);
+            this.label1.Location = new System.Drawing.Point(314, 48);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(16, 13);
             this.label1.TabIndex = 11;
@@ -261,7 +267,7 @@
             this.chkNascondiOccupati.AutoSize = true;
             this.chkNascondiOccupati.Checked = true;
             this.chkNascondiOccupati.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkNascondiOccupati.Location = new System.Drawing.Point(384, 15);
+            this.chkNascondiOccupati.Location = new System.Drawing.Point(447, 19);
             this.chkNascondiOccupati.Name = "chkNascondiOccupati";
             this.chkNascondiOccupati.Size = new System.Drawing.Size(113, 17);
             this.chkNascondiOccupati.TabIndex = 13;

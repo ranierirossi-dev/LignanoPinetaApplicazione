@@ -254,9 +254,6 @@ namespace Cassa.Forms
             List<ElementoGrafico> lgrafica = Program.ProxyProgramma.RepositoryAttivo.RepoMappa.GetElementiGrafici(settore);
             List<AbbinamentoPostoConvenzione> labbinamenti = Program.ProxyProgramma.RepositoryAttivo.RepoAna.GetAbbinamentiSettore(settore);
 
-
-
-
             GridPostoImg g = new GridPostoImg();
 
             g.Name = "picture" + settore.ID.ToString();
@@ -267,6 +264,10 @@ namespace Cassa.Forms
                 g.ListaPosti = lposti;
                 g.ListaPosti.ForEach(x =>
                 {
+
+                    x.DataInVisualizzazione = dtaDal.Value.Date;
+
+
                     SizeF sizeF = new SizeF();
                     sizeF.Width = x.Dimensioni.Width * ZoomFactor;
                     sizeF.Height = x.Dimensioni.Height * ZoomFactor;
@@ -291,10 +292,6 @@ namespace Cassa.Forms
                     x.Dimensioni = sizeF;
                     x.Origine = new PointF(x.Origine.X * ZoomFactor, x.Origine.Y * ZoomFactor);
                 });
-
-
-
-
 
                 g.AbbinamentiPostoConvenzione = labbinamenti;
             }
@@ -813,7 +810,14 @@ namespace Cassa.Forms
         #region gestione della data
         private void BtnGiornoClick(object sender, EventArgs e)
         {
-            
+
+            if (chkLockData.Checked) 
+            {
+                EventoRefreshSettore(null, null);
+                return; 
+            }
+
+
             if (DateTime.Today.Date < Program.configFile.InizioStagione)
             {
                 dtaDal.Value = Program.configFile.InizioStagione;
@@ -842,6 +846,8 @@ namespace Cassa.Forms
             {
                 this.BackColor = System.Drawing.Color.Coral;
             }
+
+            lblGiornoDal.Text = System.Threading.Thread.CurrentThread.CurrentUICulture.DateTimeFormat.GetDayName(dtaDal.Value.Date.DayOfWeek);
 
         }
 
@@ -1505,6 +1511,24 @@ namespace Cassa.Forms
 
         private void lblVenditaX_Click_1(object sender, EventArgs e)
         {
+
+        }
+
+        private void lblDataFinePeriodo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDataFinePeriodo_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                lblGiornoAl.Text = System.Threading.Thread.CurrentThread.CurrentUICulture.DateTimeFormat.GetDayName(DataFinePeriodo.Date.DayOfWeek); 
+            }
+            catch (Exception)
+            {
+                lblGiornoAl.Text = "";
+            }
 
         }
     }

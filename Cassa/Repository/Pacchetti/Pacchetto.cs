@@ -17,6 +17,7 @@ namespace Repository.Pacchetti
         public bool IsAccessorio { get; set; }
         public bool IsExtra { get; set; }
         public bool IsPack { get; set; }
+        public bool VisualizzaSuPianta { get; set; }
 
         public bool RichiediPeriodo { get; set; }
         public int RepartoFiscale { get; set; }

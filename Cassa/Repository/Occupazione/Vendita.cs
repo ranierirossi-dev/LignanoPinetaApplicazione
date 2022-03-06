@@ -94,6 +94,36 @@ namespace Repository.Occupazione
 
         public string Voucher { get; set; }
 
+
+        public string GetTestoSupplementi(string posto2, DateTime data)
+        {
+            string testo = "";
+
+            foreach (DettaglioVendita dettaglio in this.DettagliIsProdotto)
+            {
+                if (dettaglio.InsegnaPosto2.ToLower() == posto2.ToLower())
+                {
+                    foreach (DettaglioVendita supplemento in this.DettagliIsAccessorio)
+                    {
+                        if (supplemento.Pacchetto.VisualizzaSuPianta)
+                        {
+                            if (supplemento.IDPadre == dettaglio.ID)
+                            {
+                                if (supplemento.Dal <= data && supplemento.Al >= data)
+                                {
+                                    testo += supplemento.Pacchetto.Sigla + " ";
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return testo;
+        
+        }
+
+
         public Vendita()
         {
 
