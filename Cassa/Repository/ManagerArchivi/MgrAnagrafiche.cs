@@ -129,7 +129,7 @@ namespace Repository.ManagerArchivi
         }
         public List<AbbinamentoPostoConvenzione> GetAbbinamentiSettore(Settore settore)
         {
-            string st = "SELECT * FROM ANAGRAFICHE.PostiAbbinatiConvenzione WHERE IDSETTORE = @IDSETTORE;";
+            string st = "SELECT PAC.*, P.INSEGNA, P.INSEGNA2 FROM ANAGRAFICHE.PostiAbbinatiConvenzione PAC JOIN MAPPA.POSTI P ON PAC.IDSETTORE = P.IDSETTORE AND PAC.RIGA=P.RIGA AND PAC.COLONNA=P.COLONNA WHERE PAC.IDSETTORE = @IDSETTORE;";
             st += "SELECT * FROM ANAGRAFICHE.CONVENZIONI;";
 
             List<SqlParameter> lp = new List<SqlParameter>();

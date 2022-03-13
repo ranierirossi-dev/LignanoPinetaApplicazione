@@ -100,6 +100,7 @@ namespace Cassa.Forms
             this.lblGiornoAl = new System.Windows.Forms.Label();
             this.gridPostoImg1 = new Cassa.GridPostoImg();
             this.gridPostoImg2 = new Cassa.GridPostoImg();
+            this.graficaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tabSettori.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -124,7 +125,7 @@ namespace Cassa.Forms
             this.tabSettori.Location = new System.Drawing.Point(12, 124);
             this.tabSettori.Name = "tabSettori";
             this.tabSettori.SelectedIndex = 0;
-            this.tabSettori.Size = new System.Drawing.Size(1062, 383);
+            this.tabSettori.Size = new System.Drawing.Size(1108, 383);
             this.tabSettori.TabIndex = 12;
             // 
             // tabPage1
@@ -133,7 +134,7 @@ namespace Cassa.Forms
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1054, 357);
+            this.tabPage1.Size = new System.Drawing.Size(1100, 357);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "tabPage1";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -186,7 +187,7 @@ namespace Cassa.Forms
             // 
             this.btnBasso.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBasso.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBasso.Location = new System.Drawing.Point(918, 513);
+            this.btnBasso.Location = new System.Drawing.Point(964, 513);
             this.btnBasso.Name = "btnBasso";
             this.btnBasso.Size = new System.Drawing.Size(75, 26);
             this.btnBasso.TabIndex = 34;
@@ -210,7 +211,7 @@ namespace Cassa.Forms
             // 
             this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(999, 513);
+            this.button3.Location = new System.Drawing.Point(1045, 513);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(75, 26);
             this.button3.TabIndex = 31;
@@ -305,7 +306,7 @@ namespace Cassa.Forms
             this.lblVenditaX.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVenditaX.Location = new System.Drawing.Point(12, 103);
             this.lblVenditaX.Name = "lblVenditaX";
-            this.lblVenditaX.Size = new System.Drawing.Size(1058, 18);
+            this.lblVenditaX.Size = new System.Drawing.Size(1104, 18);
             this.lblVenditaX.TabIndex = 54;
             this.lblVenditaX.Text = "...";
             this.lblVenditaX.Click += new System.EventHandler(this.lblVenditaX_Click_1);
@@ -331,10 +332,11 @@ namespace Cassa.Forms
             this.operazioniToolStripMenuItem,
             this.convenzioniToolStripMenuItem,
             this.zoomToolStripMenuItem,
-            this.rTToolStripMenuItem});
+            this.rTToolStripMenuItem,
+            this.graficaToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1086, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1132, 24);
             this.menuStrip1.TabIndex = 55;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -754,9 +756,17 @@ namespace Cassa.Forms
             this.gridPostoImg2.TipoInformazione = null;
             this.gridPostoImg2.VenditaDaEvidenziare = null;
             // 
+            // graficaToolStripMenuItem
+            // 
+            this.graficaToolStripMenuItem.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.graficaToolStripMenuItem.Name = "graficaToolStripMenuItem";
+            this.graficaToolStripMenuItem.Size = new System.Drawing.Size(56, 20);
+            this.graficaToolStripMenuItem.Text = "Grafica";
+            this.graficaToolStripMenuItem.Click += new System.EventHandler(this.graficaToolStripMenuItem_Click);
+            // 
             // ViewMappaGiornaliera
             // 
-            this.ClientSize = new System.Drawing.Size(1086, 539);
+            this.ClientSize = new System.Drawing.Size(1132, 539);
             this.Controls.Add(this.lblGiornoAl);
             this.Controls.Add(this.lblGiornoDal);
             this.Controls.Add(this.chkLockData);
@@ -867,6 +877,7 @@ namespace Cassa.Forms
         private System.Windows.Forms.CheckBox chkLockData;
         private System.Windows.Forms.Label lblGiornoDal;
         private System.Windows.Forms.Label lblGiornoAl;
+        private System.Windows.Forms.ToolStripMenuItem graficaToolStripMenuItem;
     }
 }
 

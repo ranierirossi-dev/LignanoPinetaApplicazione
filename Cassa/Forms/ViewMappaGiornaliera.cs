@@ -1531,5 +1531,10 @@ namespace Cassa.Forms
             }
 
         }
+
+        private void graficaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

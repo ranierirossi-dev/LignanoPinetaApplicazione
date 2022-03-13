@@ -228,6 +228,8 @@ namespace Repository
                 p.Posto.Settore.ID = r["idsettore"].ValoreCampo<int>();
                 p.Posto.Riga = r["riga"].ValoreCampo<int>();
                 p.Posto.Colonna = r["colonna"].ValoreCampo<int>();
+                p.Posto.Insegna = r["INSEGNA"].ValoreCampo<string>();
+                p.Posto.Insegna2 = r["INSEGNA2"].ValoreCampo<string>();
                 p.Dal = r["dal"].ValoreCampo<DateTime>();
                 p.Al = r["al"].ValoreCampo<DateTime>();
                 return p;
