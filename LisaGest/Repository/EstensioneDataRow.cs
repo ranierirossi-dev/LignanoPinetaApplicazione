@@ -681,6 +681,8 @@ namespace Repository
                 p.Settore.ID = r["idsettore"].ValoreCampo<int>();
                 p.PacchettoPredefinito.ID = r["idpacchettopredefinito"].ValoreCampo<int>();
                 p.BagninoPredefinito.ID = r["idbagnino"].ValoreCampo<int>();
+                p.ConvenzionePredefinita.ID = r["idconvenzionepredefinita"].ValoreCampo<int>();
+
                 p.Riga = r["riga"].ValoreCampo<int>();
                 p.Colonna = r["colonna"].ValoreCampo<int>();
                 p.RigaInternet = r["rigainternet"].ValoreCampo<int>();

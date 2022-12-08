@@ -80,6 +80,7 @@ namespace Repository.ManagerArchivi
 
             lp.ForEach(p =>
                 {
+                    
                     Settore settore = ls.Find(isettore => isettore.ID == p.Settore.ID);
                     if (settore != null) p.Settore = settore;
 
@@ -91,6 +92,7 @@ namespace Repository.ManagerArchivi
 
                     Bagnino bag = lbag.Find(ibag => ibag.ID == p.BagninoPredefinito.ID);
                     if (bag != null) p.BagninoPredefinito = bag;
+
                 });
             return lp;
         }

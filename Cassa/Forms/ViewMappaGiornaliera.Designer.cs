@@ -90,6 +90,7 @@ namespace Cassa.Forms
             this.rTToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.stampaVenditeDaInternetToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.scontrinoLiberoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.graficaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.button2 = new System.Windows.Forms.Button();
             this.lblDensita = new System.Windows.Forms.Label();
             this.btnGetVoucher = new System.Windows.Forms.Button();
@@ -100,7 +101,6 @@ namespace Cassa.Forms
             this.lblGiornoAl = new System.Windows.Forms.Label();
             this.gridPostoImg1 = new Cassa.GridPostoImg();
             this.gridPostoImg2 = new Cassa.GridPostoImg();
-            this.graficaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tabSettori.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -145,7 +145,7 @@ namespace Cassa.Forms
             this.tabPage2.Location = new System.Drawing.Point(4, 22);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1054, 357);
+            this.tabPage2.Size = new System.Drawing.Size(1100, 357);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "tabPage2";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -634,6 +634,14 @@ namespace Cassa.Forms
             this.scontrinoLiberoToolStripMenuItem.Text = "Scontrino Libero";
             this.scontrinoLiberoToolStripMenuItem.Click += new System.EventHandler(this.scontrinoLiberoToolStripMenuItem_Click);
             // 
+            // graficaToolStripMenuItem
+            // 
+            this.graficaToolStripMenuItem.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.graficaToolStripMenuItem.Name = "graficaToolStripMenuItem";
+            this.graficaToolStripMenuItem.Size = new System.Drawing.Size(56, 20);
+            this.graficaToolStripMenuItem.Text = "Grafica";
+            this.graficaToolStripMenuItem.Click += new System.EventHandler(this.graficaToolStripMenuItem_Click);
+            // 
             // button2
             // 
             this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
@@ -755,14 +763,6 @@ namespace Cassa.Forms
             this.gridPostoImg2.TabIndex = 0;
             this.gridPostoImg2.TipoInformazione = null;
             this.gridPostoImg2.VenditaDaEvidenziare = null;
-            // 
-            // graficaToolStripMenuItem
-            // 
-            this.graficaToolStripMenuItem.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
-            this.graficaToolStripMenuItem.Name = "graficaToolStripMenuItem";
-            this.graficaToolStripMenuItem.Size = new System.Drawing.Size(56, 20);
-            this.graficaToolStripMenuItem.Text = "Grafica";
-            this.graficaToolStripMenuItem.Click += new System.EventHandler(this.graficaToolStripMenuItem_Click);
             // 
             // ViewMappaGiornaliera
             // 

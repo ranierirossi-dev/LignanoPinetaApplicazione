@@ -442,14 +442,14 @@ namespace Cassa.Forms.Default
             // annullaVenditaToolStripMenuItem
             // 
             this.annullaVenditaToolStripMenuItem.Name = "annullaVenditaToolStripMenuItem";
-            this.annullaVenditaToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.annullaVenditaToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.annullaVenditaToolStripMenuItem.Text = "Annulla vendita";
             this.annullaVenditaToolStripMenuItem.Click += new System.EventHandler(this.annullaVenditaToolStripMenuItem_Click);
             // 
             // chiusuraVenditaToolStripMenuItem
             // 
             this.chiusuraVenditaToolStripMenuItem.Name = "chiusuraVenditaToolStripMenuItem";
-            this.chiusuraVenditaToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.chiusuraVenditaToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.chiusuraVenditaToolStripMenuItem.Text = "Chiudi vendita";
             this.chiusuraVenditaToolStripMenuItem.Click += new System.EventHandler(this.chiusuraVenditaToolStripMenuItem_Click);
             // 

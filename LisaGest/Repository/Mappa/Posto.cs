@@ -19,6 +19,9 @@ namespace Repository.Mappa
         public Settore Settore { get; set; }
         public Pacchetto PacchettoPredefinito { get; set; }
         public Bagnino BagninoPredefinito { get; set; }
+        public Convenzione ConvenzionePredefinita { get; set; }
+
+
         public int Riga { get; set; }
         public int Colonna { get; set; }
         public int RigaInternet { get; set; }
@@ -55,6 +58,7 @@ namespace Repository.Mappa
             Origine = new PointF();
             Dimensioni = new SizeF();
             BagninoPredefinito = new Bagnino();
+            ConvenzionePredefinita = new Convenzione();
             
         }
 

@@ -1325,7 +1325,10 @@ namespace Cassa.Forms.Default
 
             VenditaEffettuata?.Invoke(this, new VenditaEventArgs() { Vendita = VenditaInAtto });
 
-            Stampa.StampaBolletta.Stampa(VenditaInAtto, "annullamento", 0, VenditaInAtto.Dettagli);
+            if (VenditaInAtto.TotaleIncassi != 0)
+            { 
+                Stampa.StampaBolletta.Stampa(VenditaInAtto, "annullamento", 0, VenditaInAtto.Dettagli); 
+            }
 
             chiudiPure = true;
             Close();

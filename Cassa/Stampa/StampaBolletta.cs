@@ -69,16 +69,13 @@ namespace Cassa.Stampa
 
         public static void Stampa(Vendita vendita, string TipoIncasso, decimal importoincassato, List<DettaglioVendita> dettaglidastampare)
         {
-
             if (TipoIncasso == "ristampa")
             {
                 StampaRiepilogo(vendita);
                 return;
             }
-
             Vendita tempV = new Vendita();
             tempV.Dettagli = dettaglidastampare;
-
             List<DettaglioVendita> listaOrdinata = new List<DettaglioVendita>();
             listaOrdinata.AddRange(tempV.DettagliIsProdotto);
             listaOrdinata.AddRange(tempV.DettagliIsAccessorio);
@@ -241,9 +238,7 @@ namespace Cassa.Stampa
                     //detailTable.Rows.Add(row);
 
                     string pacchetto = dettaglio.Pacchetto.Sigla.ToUpper();
-                    string ombrellone;
-                    ombrellone = dettaglio.Pacchetto.Sigla + "\n" + dettaglio.InsegnaPosto2.ToUpper();
-
+                    string ombrellone = dettaglio.InsegnaPosto2.ToUpper();
                     string strDal = dettaglio.Dal.ToShortDateString();
                     string strAl = dettaglio.Al.ToShortDateString();
                     string strDal1 = dettaglio.Dal.AddDays(1).ToShortDateString();
@@ -253,19 +248,30 @@ namespace Cassa.Stampa
                     if (ombrellone != "")
                     {
                         detailTable.Rows[riga].Cells[0].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
-                        detailTable.Rows[riga].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
                         detailTable.Rows[riga].Cells[1].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{4}\nDal {0} al {1} (n° gg {2})  € {3}", strDal, strAl, (dettaglio.Al.Subtract(dettaglio.Dal).TotalDays + 1).ToString(), prezzoDettaglio, dscrPacchetto));
-                        detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{4}\nDal {0} al {1} (n° gg {2})  € {3}", strDal, strAl, (dettaglio.Al.Subtract(dettaglio.Dal).TotalDays + 1).ToString(), prezzoDettaglio, dscrPacchetto));
+                        try
+                        {
+                            detailTable.Rows[riga].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
+                            detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{4}\nDal {0} al {1} (n° gg {2})  € {3}", strDal, strAl, (dettaglio.Al.Subtract(dettaglio.Dal).TotalDays + 1).ToString(), prezzoDettaglio, dscrPacchetto));
+                        }
+                        catch (Exception)
+                        { }
                         giorni += (dettaglio.Al.Subtract(dettaglio.Dal).TotalDays + 1);
                         if (dettaglio.Dal >= dataObrellone) { dataObrellone = dettaglio.Dal; };
                     }
                     else
                     {
                         detailTable.Rows[riga].Cells[0].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
-                        detailTable.Rows[riga].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
                         detailTable.Rows[riga].Cells[1].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
-                        detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
+                        try
+                        {
 
+                        }
+                        catch (Exception)
+                        {
+                            detailTable.Rows[riga].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
+                            detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
+                        }
                     }
                     riga++;
                 }
@@ -578,19 +584,23 @@ namespace Cassa.Stampa
                 string i2 = incasso.Importo.ToString("N2") + " (" + incasso.ModalitaIncasso.Descrizione + ")";
                 P.Add(new Tuple<string, string>(i1, i2));
             }
+            if (P.Count == 0)
+            {
+                string i1 = "";
+                string i2 = "";
+                P.Add(new Tuple<string, string>(i1, i2));
+            }
+
 
             DataTable dataTable1 = M.ListToDataTable();
             dataTable1.TableName = "M";
-
             DataTable dataTable2 = P.ListToDataTable();
             dataTable2.TableName = "P";
-
             // Execute mail merge process for "Items" merge range.
             try
             {
                 document.MailMerge.Execute(dataTable1);
                 document.MailMerge.Execute(dataTable2);
-
                 document.MailMerge.Execute(
                 new
                 {
@@ -743,6 +753,9 @@ namespace Cassa.Stampa
             sb.Append(ecr.PagamentoContanti());
             ecr.InviaAdECR(sb.ToString());
         }
+
+
+
     }
 
 }

@@ -71,6 +71,7 @@ namespace Repository.ManagerArchivi
             List<Pacchetto> lpac = ds.Tables[3].TransformToList<Pacchetto>();
             List<Zona> lzon = ds.Tables[4].TransformToList<Zona>();
             List<Bagnino> lbag = ds.Tables[5].TransformToList<Bagnino>();
+            List<Convenzione> lcon = ds.Tables[6].TransformToList<Convenzione>();
 
             ls.ForEach(settore =>
                 {
@@ -91,6 +92,12 @@ namespace Repository.ManagerArchivi
 
                     Bagnino bag = lbag.Find(ibag => ibag.ID == p.BagninoPredefinito.ID);
                     if (bag != null) p.BagninoPredefinito = bag;
+
+                    Convenzione con = lcon.Find(icon => icon.ID == p.ConvenzionePredefinita.ID);
+                    if (con != null) p.ConvenzionePredefinita= con;
+
+
+
                 });
             return lp;
         }
@@ -473,8 +480,10 @@ namespace Repository.ManagerArchivi
         {
             try
             {
-                string st = "UPDATE Mappa.Posti SET IDPOSIZIONE=@IDPOSIZIONE, IDPACCHETTOPREDEFINITO=@IDPACCHETTO, IDBAGNINO=@IDBAGNINO, INSEGNA=@INSEGNA, INSEGNA2=@INSEGNA2, VISIBILE=@VISIBILE, CX=@CX, CY=@CY,DW=@DW, DH=@DH WHERE IDSETTORE = @IDSETTORE AND RIGA=@RIGA AND COLONNA=@COLONNA";
+                string st = "UPDATE Mappa.Posti SET IDCONVENZIONEPREDEFINITA=@IDCONVENZIONE, IDPOSIZIONE=@IDPOSIZIONE, IDPACCHETTOPREDEFINITO=@IDPACCHETTO, IDBAGNINO=@IDBAGNINO, INSEGNA=@INSEGNA, INSEGNA2=@INSEGNA2, VISIBILE=@VISIBILE, CX=@CX, CY=@CY,DW=@DW, DH=@DH WHERE IDSETTORE = @IDSETTORE AND RIGA=@RIGA AND COLONNA=@COLONNA";
                 List<SqlParameter> lp = new List<SqlParameter>();
+                lp.Add(new SqlParameter("IDCONVENZIONE", record.ConvenzionePredefinita.ID));
+
                 lp.Add(new SqlParameter("IDPOSIZIONE", record.Posizione.ID));
                 lp.Add(new SqlParameter("IDPACCHETTO", record.PacchettoPredefinito.ID));
                 lp.Add(new SqlParameter("IDBAGNINO", record.BagninoPredefinito.ID));
@@ -601,10 +610,11 @@ namespace Repository.ManagerArchivi
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Mappa.Posti (IDPOSIZIONE, IDPACCHETTOPREDEFINITO, IDSETTORE, IDBAGNINO, RIGA, COLONNA, INSEGNA, INSEGNA2, VISIBILE, CX, CY,DW,DH) VALUES (@IDPOSIZIONE, @IDPACCHETTO, @IDSETTORE, @IDBAGNINO, @RIGA, @COLONNA, @INSEGNA, @INSEGNA2, @VISIBILE, @CX, @CY,@DW,@DH);");
+                sb.Append("INSERT INTO Mappa.Posti (IDCONVENZIONEPREDEFINITA, IDPOSIZIONE, IDPACCHETTOPREDEFINITO, IDSETTORE, IDBAGNINO, RIGA, COLONNA, INSEGNA, INSEGNA2, VISIBILE, CX, CY,DW,DH) VALUES (@IDPOSIZIONE, @IDPACCHETTO, @IDSETTORE, @IDBAGNINO, @RIGA, @COLONNA, @INSEGNA, @INSEGNA2, @VISIBILE, @CX, @CY,@DW,@DH);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
 
                 List<SqlParameter> lp = new List<SqlParameter>();
+                lp.Add(new SqlParameter("IDCONVENZIONE", record.ConvenzionePredefinita.ID));
                 lp.Add(new SqlParameter("IDPOSIZIONE", record.Posizione.ID));
                 lp.Add(new SqlParameter("IDPACCHETTO", record.PacchettoPredefinito.ID));
                 lp.Add(new SqlParameter("IDSETTORE", record.Settore.ID));

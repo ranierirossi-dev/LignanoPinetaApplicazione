@@ -76,10 +76,16 @@ namespace DrBeachAdmin.Mappa
 
         private void MappaSettoreGriglia(Settore s)
         {
-            PostiSettore frm = new PostiSettore();
+            DispoInternet frm = new DispoInternet();
             frm.MdiParent = this.MdiParent;
             frm.Settore = s;
             frm.Show();
+
+
+            //PostiSettore frm = new PostiSettore();
+            //frm.MdiParent = this.MdiParent;
+            //frm.Settore = s;
+            //frm.Show();
         }
 
         private void MappaSettoreExcelLike(Settore s)

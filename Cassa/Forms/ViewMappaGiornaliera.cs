@@ -148,6 +148,29 @@ namespace Cassa.Forms
             dtaDal.Value = Program.configFile.InizioStagione;
         }
 
+        public Settore SettoreSelezionato 
+        {
+            get { 
+                return (tabSettori.SelectedTab.Tag as Settore); 
+            }
+        }
+        public Panel PannelloSelezionato
+        {
+            get
+            {
+                return tabSettori.TabPages["settore:" + SettoreSelezionato.ID.ToString()].Controls["pannello:" + SettoreSelezionato.ID.ToString()] as Panel;
+            }
+        }
+        
+        public GridPostoImg GrigliaPosti
+        {
+            get
+            {
+                return PannelloSelezionato.Controls["picture" + SettoreSelezionato.ID.ToString()] as GridPostoImg;
+            }
+        }
+
+
         private void Form1_Load(object sender, EventArgs e)
         {
             this.Icon = Properties.Resources.ombrellone;
@@ -195,7 +218,7 @@ namespace Cassa.Forms
 
         private void EventoRefreshSettore(object sender, EventArgs e)
         {
-            DisegnaSingoloSettore(tabSettori.SelectedTab.Tag as Settore);
+            DisegnaSingoloSettore();
         }
 
 
@@ -226,37 +249,33 @@ namespace Cassa.Forms
                 }
                 
                 pannello.Dock = DockStyle.Fill;
-                DisegnaSingoloSettore(settore);
-
             }
             tabSettori.ResumeLayout();
             tabSettori.Selected += TabSettoriSelected;
             Program.SettoreAttivo = tabSettori.TabPages[0].Tag as Settore;
-
+            DisegnaSingoloSettore();
         }
 
         void TabSettoriSelected(object sender, TabControlEventArgs e)
         {
-            Program.SettoreAttivo = tabSettori.SelectedTab.Tag as Settore;
-
-            DisegnaSingoloSettore(tabSettori.SelectedTab.Tag as Settore);
+            Program.SettoreAttivo = SettoreSelezionato;
+            DisegnaSingoloSettore();
         }
 
         private string tipoMappa = "occupazione";
-        private void DisegnaSingoloSettore(Settore settore)
+        private void DisegnaSingoloSettore()
         {
 
-            Panel pannello = tabSettori.TabPages["settore:" + settore.ID.ToString()].Controls["pannello:" + settore.ID.ToString()] as Panel;
-            pannello.Controls.Clear();
+            PannelloSelezionato.Controls.Clear();
 
-            List<Posto> lposti = Program.ClassePerOccupazione.GetDisponibilita(dtaDal.Value.Date, DataFinePeriodo.Date, settore);
-            List<Ospite> lospiti = Program.ClassePerOccupazione.GetListaOspitiSettore(dtaDal.Value.Date, settore.ID);
-            List<ElementoGrafico> lgrafica = Program.ProxyProgramma.RepositoryAttivo.RepoMappa.GetElementiGrafici(settore);
-            List<AbbinamentoPostoConvenzione> labbinamenti = Program.ProxyProgramma.RepositoryAttivo.RepoAna.GetAbbinamentiSettore(settore);
+            List<Posto> lposti = Program.ClassePerOccupazione.GetDisponibilita(dtaDal.Value.Date, DataFinePeriodo.Date, SettoreSelezionato);
+            List<Ospite> lospiti = Program.ClassePerOccupazione.GetListaOspitiSettore(dtaDal.Value.Date, SettoreSelezionato.ID);
+            List<ElementoGrafico> lgrafica = Program.ProxyProgramma.RepositoryAttivo.RepoMappa.GetElementiGrafici(SettoreSelezionato);
+            List<AbbinamentoPostoConvenzione> labbinamenti = Program.ProxyProgramma.RepositoryAttivo.RepoAna.GetAbbinamentiSettore(SettoreSelezionato);
 
             GridPostoImg g = new GridPostoImg();
 
-            g.Name = "picture" + settore.ID.ToString();
+            g.Name = "picture" + SettoreSelezionato.ID.ToString();
             g.BackColor = System.Drawing.Color.Transparent;
 
             if (tipoMappa == "occupazione")
@@ -338,7 +357,7 @@ namespace Cassa.Forms
 
             g.Size = new System.Drawing.Size(Math.Max(wmax, wmax1), Math.Max(hmax, hmax1));
 
-            pannello.Controls.Add(g);
+            PannelloSelezionato.Controls.Add(g);
 
             g.MouseClick += GMouseClick;
             g.MouseMove += GMouseMove;
@@ -396,57 +415,21 @@ namespace Cassa.Forms
 
         private void BtnRight_Click(object sender, EventArgs e)
         {
-            Settore s = (tabSettori.SelectedTab.Tag as Settore);
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            GridPostoImg griglia = pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg;
 
-            if (saveImpianto+15 < s.Colonne)
+            if (saveImpianto+15 < SettoreSelezionato.Colonne)
                 saveImpianto += 15;
 
-
-
-            DisegnaSingoloSettore(s);
-
-            return;
-
-
-            //int proxX = griglia.Left - (pannello.ClientSize.Width / 3);
-
-            //if (proxX < (pannello.ClientSize.Width - griglia.Width))
-            //    griglia.Left = pannello.ClientSize.Width - griglia.Width;
-            //else
-            //    griglia.Left = proxX;
-
-            //saveOrigine = griglia.Location;
+            DisegnaSingoloSettore();
 
         }
 
         private void BtnLeft_Click(object sender, EventArgs e)
         {
             
-            Settore s = (tabSettori.SelectedTab.Tag as Settore);
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            GridPostoImg griglia = pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg;
-
             if (saveImpianto-15>=0)
                 saveImpianto -= 15;
 
-            DisegnaSingoloSettore(s);
-            
-            return;
-
-            //int proxX = griglia.Left + (pannello.Width / 3);
-            
-            
-            //griglia.Left = griglia.Left + (pannello.Width / 3);
-
-            //if (proxX > 0)
-            //    griglia.Left = 0;
-            //else
-            //    griglia.Left = proxX;
-
-
-            //saveOrigine = griglia.Location;
+            DisegnaSingoloSettore();
 
         }
 
@@ -481,7 +464,7 @@ namespace Cassa.Forms
                 FormOspite frm = new FormOspite();
                 frm.ospite = ospite;
                 frm.ShowDialog();
-                DisegnaSingoloSettore(Program.SettoreAttivo);
+                DisegnaSingoloSettore();
                 return;
             }
 
@@ -503,7 +486,7 @@ namespace Cassa.Forms
                 if (e.Posto.Riga > 0 && e.Posto.Riga <= 3)
                 {
                     MessageBox.Show("Attenzione, posto non vendibile con un voucher...", "Dr-Beach", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    DisegnaSingoloSettore(Program.SettoreAttivo);
+                    DisegnaSingoloSettore();
                     return;
                 }
             }
@@ -513,7 +496,7 @@ namespace Cassa.Forms
             if (!original.Occupato && attualizzato.Occupato)
             {
                 MessageBox.Show("Attenzione, posto appena venduto da altri..", "Dr-Beach", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                DisegnaSingoloSettore(Program.SettoreAttivo);
+                DisegnaSingoloSettore();
                 return;
             }
 
@@ -931,37 +914,27 @@ namespace Cassa.Forms
 
         private void btnAlto_Click(object sender, EventArgs e)
         {
-            Settore s = (tabSettori.SelectedTab.Tag as Settore);
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            GridPostoImg griglia = pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg;
-
-            int proxY = griglia.Top + (pannello.Height / 6);
-
-            griglia.Top = griglia.Top + (pannello.Height / 6);
-
+            int proxY = GrigliaPosti.Top + (PannelloSelezionato.Height / 6);
+            GrigliaPosti.Top = GrigliaPosti.Top + (PannelloSelezionato.Height / 6);
             if (proxY > 0)
-                griglia.Top = 0;
+                GrigliaPosti.Top = 0;
             else
-                griglia.Top = proxY;
+                GrigliaPosti.Top = proxY;
 
-            saveOrigine = griglia.Location;
+            saveOrigine = GrigliaPosti.Location;
 
         }
 
         private void btnBasso_Click(object sender, EventArgs e)
         {
-            Settore s = (tabSettori.SelectedTab.Tag as Settore);
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            GridPostoImg griglia = pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg;
+            int proxY = GrigliaPosti.Top - (PannelloSelezionato.ClientSize.Height / 6);
 
-            int proxY = griglia.Top - (pannello.ClientSize.Height / 6);
-
-            if (proxY < (pannello.ClientSize.Height - griglia.Height))
-                griglia.Top = pannello.ClientSize.Height - griglia.Height;
+            if (proxY < (PannelloSelezionato.ClientSize.Height - GrigliaPosti.Height))
+                GrigliaPosti.Top = PannelloSelezionato.ClientSize.Height - GrigliaPosti.Height;
             else
-                griglia.Top = proxY;
+                GrigliaPosti.Top = proxY;
 
-            saveOrigine = griglia.Location;
+            saveOrigine = GrigliaPosti.Location;
 
         }
 
@@ -1036,20 +1009,19 @@ namespace Cassa.Forms
             dtaDal.Value = dataStampa.Date;
 
             tipoMappa = "nomi";
-            Settore s = tabSettori.SelectedTab.Tag as Settore;
-
-            s = Program.ProxyProgramma.Settori.Find(x => x.ID == s.ID);
-
+            
             saveImpianto = Convert.ToInt32(impiantoIniziale) - 1;
             saveImpiantoFinale = Convert.ToInt32(impiantoFinale);
-            DisegnaSingoloSettore(s);
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            (pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg).StampaMappaNonRidimensionata(s.DescrizioneCompleta, dtaDal.Value);
+
+            // DisegnaSingoloSettore();
+
+            GrigliaPosti.StampaMappaNonRidimensionata(SettoreSelezionato.DescrizioneCompleta, dtaDal.Value);
+            
             tipoMappa = "occupazione";
             saveImpianto = 0;
             saveImpiantoFinale = 1000;
             dtaDal.Value = saveData;
-            DisegnaSingoloSettore(s);
+            DisegnaSingoloSettore();
         }
         private void pianoToolStripMenuItem1_Click(object sender, EventArgs e)
         {
@@ -1078,27 +1050,19 @@ namespace Cassa.Forms
             dtaDal.Value = dataStampa.Date;
 
             tipoMappa = "occupazione";
-            Settore s = tabSettori.SelectedTab.Tag as Settore;
-
-            s = Program.ProxyProgramma.Settori.Find(x => x.ID == s.ID);
 
             saveImpianto = Convert.ToInt32(impiantoIniziale) - 1;
             saveImpiantoFinale = Convert.ToInt32(impiantoFinale);
 
-
-            DisegnaSingoloSettore(s);
-
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            (pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg).StampaMappa(s.DescrizioneCompleta, dtaDal.Value);
+            GrigliaPosti.StampaMappa(SettoreSelezionato.DescrizioneCompleta, dtaDal.Value);
 
             tipoMappa = "occupazione";
-
             saveImpianto = 0;
             saveImpiantoFinale = 1000;
 
             dtaDal.Value = saveData;
 
-            DisegnaSingoloSettore(s);
+            DisegnaSingoloSettore();
 
         }
 
@@ -1129,18 +1093,11 @@ namespace Cassa.Forms
             dtaDal.Value = dataStampa.Date;
 
             tipoMappa = "presenze";
-            Settore s = tabSettori.SelectedTab.Tag as Settore;
-
-            s = Program.ProxyProgramma.Settori.Find(x => x.ID == s.ID);
-
+            
             saveImpianto = Convert.ToInt32(impiantoIniziale) - 1;
             saveImpiantoFinale = Convert.ToInt32(impiantoFinale);
 
-
-            DisegnaSingoloSettore(s);
-
-            Panel pannello = tabSettori.TabPages["settore:" + s.ID.ToString()].Controls["pannello:" + s.ID.ToString()] as Panel;
-            (pannello.Controls["picture" + s.ID.ToString()] as GridPostoImg).StampaMappa(s.DescrizioneCompleta, dtaDal.Value);
+            GrigliaPosti.StampaMappa(SettoreSelezionato.DescrizioneCompleta, dtaDal.Value);
 
             tipoMappa = "occupazione";
 
@@ -1148,7 +1105,7 @@ namespace Cassa.Forms
             saveImpiantoFinale = 1000;
             dtaDal.Value = saveData;
 
-            DisegnaSingoloSettore(s);
+            DisegnaSingoloSettore();
 
         }
 
@@ -1310,62 +1267,62 @@ namespace Cassa.Forms
         private void xToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ZoomFactor = 1;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
         }
 
         private void toolStripMenuItem3_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 0.5f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem4_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 0.7f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem5_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 0.9f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem6_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 1.1f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem7_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 1.3f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem8_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 1.5f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem9_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 1.7f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
         private void toolStripMenuItem10_Click(object sender, EventArgs e)
         {
             ZoomFactor *= 2f;
-            DisegnaSingoloSettore(Program.SettoreAttivo);
+            DisegnaSingoloSettore();
 
         }
 
