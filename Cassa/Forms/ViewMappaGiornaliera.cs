@@ -1493,5 +1493,21 @@ namespace Cassa.Forms
         {
 
         }
+
+        private void letturaRepartiToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Confermi la stampa lettura reparti?", "Dr-Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            { return; }
+            Stampa.StampaBolletta.ChiusuraX();
+
+        }
+
+        private void chiusuraFiscaleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Confermi la chiusura fiscale?", "Dr-Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            { return; }
+            Stampa.StampaBolletta.ChiusuraZ();
+
+        }
     }
 }

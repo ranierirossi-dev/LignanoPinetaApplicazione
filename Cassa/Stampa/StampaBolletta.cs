@@ -262,15 +262,17 @@ namespace Cassa.Stampa
                     else
                     {
                         detailTable.Rows[riga].Cells[0].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
-                        detailTable.Rows[riga].Cells[1].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
+                        //detailTable.Rows[riga].Cells[1].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
+                        detailTable.Rows[riga].Cells[1].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{4}\nDal {0} al {1} (n° gg {2})  € {3}", strDal, strAl, (dettaglio.Al.Subtract(dettaglio.Dal).TotalDays + 1).ToString(), prezzoDettaglio, dscrPacchetto));
                         try
                         {
-
+                            detailTable.Rows[riga].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
+                            //detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
+                            detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{4}\nDal {0} al {1} (n° gg {2})  € {3}", strDal, strAl, (dettaglio.Al.Subtract(dettaglio.Dal).TotalDays + 1).ToString(), prezzoDettaglio, dscrPacchetto));
                         }
                         catch (Exception)
                         {
-                            detailTable.Rows[riga].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText(ombrellone);
-                            detailTable.Rows[riga].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(string.Format("{0} ", dscrPacchetto));
+
                         }
                     }
                     riga++;
@@ -337,7 +339,7 @@ namespace Cassa.Stampa
             string nomefile = Program.PrefissoFilePdf() + "_" + vendita.ID.ToString() + "_" + tipoDoc + ".pdf";
             string pathPdfs = ParametriGlobali.PathPdfs;
             string pathFile = Path.Combine(pathPdfs, nomefile);
-            document.Save(pathFile, SaveOptions.PdfDefault);
+            // document.Save(pathFile, SaveOptions.PdfDefault);
             try
             {
                 if (Program.configFile.StampaBolletta == 1)
@@ -459,9 +461,8 @@ namespace Cassa.Stampa
                         {
                             sb.Append(ecr.Messaggio($"Pack {packUtilizzato.Codice}"));
                             sb.Append(ecr.Messaggio($"Ingresso {packUtilizzato.Usati} di {packUtilizzato.Ingressi}"));
-
                         }
-
+                        sb.Append(ecr.PagamentoContanti());
                     }
 
                     if (incasso.ModalitaIncasso.Descrizione.ToLower() == "contanti")
@@ -483,6 +484,10 @@ namespace Cassa.Stampa
                         }
                         sb.Append(ecr.PagamentoCartaElettronica());
                     }
+                    if (incasso.ModalitaIncasso.Descrizione.ToLower() == "bonifico")
+                    {
+                        sb.Append(ecr.PagamentoCartaElettronica());
+                    }
 
 
 
@@ -493,7 +498,9 @@ namespace Cassa.Stampa
                             ecr.InviaAdECR(sb.ToString());
                             Thread.Sleep(2000);
                             sb.Clear();
+
                             sb.Append(ecr.PagamentoContanti());
+
                             ecr.InviaAdECR(sb.ToString());
                         }
                     }
@@ -604,7 +611,8 @@ namespace Cassa.Stampa
                 document.MailMerge.Execute(
                 new
                 {
-                    oggi = v.DettagliIsProdotto[0].DataCreazione.ToShortDateString(),
+                    creazione = v.DettagliIsProdotto[0].DataCreazione.ToShortDateString(),
+                    oggi = DateTime.Today.ToShortDateString(),
                     nominativo = v.NominativoCliente.NominativoCompleto,
                     ind = v.NominativoCliente.Indirizzo,
                     email = v.NominativoCliente.Email1,
@@ -625,7 +633,7 @@ namespace Cassa.Stampa
             string nomefile = Program.PrefissoFilePdf() + "_" + v.ID.ToString() + "_riepilogo.pdf";
             string pathPdfs = ParametriGlobali.PathPdfs;
             string pathFile = Path.Combine(pathPdfs, nomefile);
-            document.Save(pathFile, SaveOptions.PdfDefault);
+            // document.Save(pathFile, SaveOptions.PdfDefault);
 
             try
             {
@@ -729,8 +737,11 @@ namespace Cassa.Stampa
 
         }
 
-        public static void StampaScontrinoLibero(string messaggio, int reparto, float importo)
+        public static void StampaScontrinoLibero(string messaggio, int reparto, float importo, int tipoincasso)
         {
+            // tipoincasso = 1 = contanti
+            // tipoincasso = 2 = elettronico
+
             XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
             ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
             ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
@@ -750,11 +761,30 @@ namespace Cassa.Stampa
                 }
             }
             sb.Append(ecr.VenditaReparto(reparto, "Sc.libero", 1, importo));
-            sb.Append(ecr.PagamentoContanti());
+
+            if (tipoincasso==1) sb.Append(ecr.PagamentoContanti());
+            if (tipoincasso == 2) sb.Append(ecr.PagamentoCartaElettronica());
+
             ecr.InviaAdECR(sb.ToString());
         }
 
+        public static void ChiusuraX()
+        {
+            XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
+            ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
+            ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
+            StringBuilder sb = new StringBuilder();
+            ecr.InviaAdECR("2f");
 
+        }
+        public static void ChiusuraZ()
+        {
+            XonXoffLibrary.XonXoff.IstesECR ecr = new XonXoffLibrary.XonXoff.IstesECR();
+            ecr.Server = Program.PuntoVenditaSelezionato.IpKube;
+            ecr.Port = Program.PuntoVenditaSelezionato.PortaKube;
+            StringBuilder sb = new StringBuilder();
+            ecr.InviaAdECR("1F");
+        }
 
     }
 

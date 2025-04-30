@@ -55,7 +55,9 @@ namespace DrBeachBackOffice.Module.Database
             typeof(Pacchetti_Iva),
             typeof(Pacchetti_Materiale),
             typeof(Pacchetti_Pacchetti),
-            typeof(Pacchetti_PacchettiComposizione)
+            typeof(Pacchetti_PacchettiComposizione),
+            typeof(Internet_LOG),
+            typeof(Occupazione_Resell)
         };
         public static Type[] GetPersistentTypes()
         {

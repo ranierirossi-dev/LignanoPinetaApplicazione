@@ -20,25 +20,10 @@ namespace DrBeachBackOffice.Module.Database
     public partial class Pacchetti_PacchettiComposizione : XPLiteObject
     {
         int fID;
-        [Key(true)]
         public int ID
         {
             get { return fID; }
             set { SetPropertyValue<int>(nameof(ID), ref fID, value); }
-        }
-        Pacchetti_Pacchetti fIDPACCHETTO;
-        [Association(@"Pacchetti_PacchettiComposizioneReferencesPacchetti_Pacchetti")]
-        public Pacchetti_Pacchetti IDPACCHETTO
-        {
-            get { return fIDPACCHETTO; }
-            set { SetPropertyValue<Pacchetti_Pacchetti>(nameof(IDPACCHETTO), ref fIDPACCHETTO, value); }
-        }
-        Pacchetti_Materiale fIDMATERIALE;
-        [Association(@"Pacchetti_PacchettiComposizioneReferencesPacchetti_Materiale")]
-        public Pacchetti_Materiale IDMATERIALE
-        {
-            get { return fIDMATERIALE; }
-            set { SetPropertyValue<Pacchetti_Materiale>(nameof(IDMATERIALE), ref fIDMATERIALE, value); }
         }
         int fQTA;
         public int QTA
@@ -53,6 +38,17 @@ namespace DrBeachBackOffice.Module.Database
             get { return fANNULLATO; }
             set { SetPropertyValue<bool>(nameof(ANNULLATO), ref fANNULLATO, value); }
         }
+        public struct CompoundKey1Struct
+        {
+            [Association(@"Pacchetti_PacchettiComposizioneReferencesPacchetti_Pacchetti")]
+            [Persistent("IDPACCHETTO")]
+            public Pacchetti_Pacchetti IDPACCHETTO { get; set; }
+            [Association(@"Pacchetti_PacchettiComposizioneReferencesPacchetti_Materiale")]
+            [Persistent("IDMATERIALE")]
+            public Pacchetti_Materiale IDMATERIALE { get; set; }
+        }
+        [Key, Persistent]
+        public CompoundKey1Struct CompoundKey1;
     }
 
 }

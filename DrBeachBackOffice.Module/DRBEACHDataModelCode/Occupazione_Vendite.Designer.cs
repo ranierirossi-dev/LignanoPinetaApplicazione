@@ -304,6 +304,8 @@ namespace DrBeachBackOffice.Module.Database
         public XPCollection<Incassi_VociIncasso> Incassi_VociIncassos { get { return GetCollection<Incassi_VociIncasso>(nameof(Incassi_VociIncassos)); } }
         [Association(@"Occupazione_DettagliVenditaReferencesOccupazione_Vendite")]
         public XPCollection<Occupazione_DettagliVendita> Occupazione_DettagliVenditas { get { return GetCollection<Occupazione_DettagliVendita>(nameof(Occupazione_DettagliVenditas)); } }
+        [Association(@"Occupazione_ResellReferencesOccupazione_Vendite")]
+        public XPCollection<Occupazione_Resell> Occupazione_Resells { get { return GetCollection<Occupazione_Resell>(nameof(Occupazione_Resells)); } }
     }
 
 }

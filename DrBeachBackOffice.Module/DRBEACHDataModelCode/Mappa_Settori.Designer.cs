@@ -143,6 +143,8 @@ namespace DrBeachBackOffice.Module.Database
         public XPCollection<Mappa_Posti> Mappa_Postis { get { return GetCollection<Mappa_Posti>(nameof(Mappa_Postis)); } }
         [Association(@"Anagrafiche_PostiAbbinatiConvenzioneReferencesMappa_Settori")]
         public XPCollection<Anagrafiche_PostiAbbinatiConvenzione> Anagrafiche_PostiAbbinatiConvenziones { get { return GetCollection<Anagrafiche_PostiAbbinatiConvenzione>(nameof(Anagrafiche_PostiAbbinatiConvenziones)); } }
+        [Association(@"Occupazione_ResellReferencesMappa_Settori")]
+        public XPCollection<Occupazione_Resell> Occupazione_Resells { get { return GetCollection<Occupazione_Resell>(nameof(Occupazione_Resells)); } }
     }
 
 }

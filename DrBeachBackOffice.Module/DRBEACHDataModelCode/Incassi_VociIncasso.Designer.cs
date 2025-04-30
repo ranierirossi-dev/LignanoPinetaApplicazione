@@ -27,6 +27,7 @@ namespace DrBeachBackOffice.Module.Database
             set { SetPropertyValue<int>(nameof(ID), ref fID, value); }
         }
         DateTime fDATA;
+        [Indexed(Name = @"IX_VociIncasso_Data")]
         public DateTime DATA
         {
             get { return fDATA; }

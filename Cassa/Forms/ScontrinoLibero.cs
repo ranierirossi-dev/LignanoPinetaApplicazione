@@ -21,9 +21,14 @@ namespace Cassa.Forms
         {
             if (MessageBox.Show("Confermi la stampa dello scontrino?", "Dr-Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             { return; }
-            Stampa.StampaBolletta.StampaScontrinoLibero(txtDescrizione.Text, Convert.ToInt32(numReparto.Value), Convert.ToSingle(txtImporto.Text));
+            Stampa.StampaBolletta.StampaScontrinoLibero(txtDescrizione.Text, Convert.ToInt32(numReparto.Value), Convert.ToSingle(txtImporto.Text),2);
+        }
 
-
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Confermi la stampa dello scontrino?", "Dr-Beach", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            { return; }
+            Stampa.StampaBolletta.StampaScontrinoLibero(txtDescrizione.Text, Convert.ToInt32(numReparto.Value), Convert.ToSingle(txtImporto.Text), 1);
         }
     }
 }

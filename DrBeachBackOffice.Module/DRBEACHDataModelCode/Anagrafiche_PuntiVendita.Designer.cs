@@ -101,6 +101,12 @@ namespace DrBeachBackOffice.Module.Database
             get { return fANNULLATO; }
             set { SetPropertyValue<bool>(nameof(ANNULLATO), ref fANNULLATO, value); }
         }
+        int fPortaKube;
+        public int PortaKube
+        {
+            get { return fPortaKube; }
+            set { SetPropertyValue<int>(nameof(PortaKube), ref fPortaKube, value); }
+        }
         [Association(@"Anagrafiche_OperatoriPuntoVenditaReferencesAnagrafiche_PuntiVendita")]
         public XPCollection<Anagrafiche_OperatoriPuntoVendita> Anagrafiche_OperatoriPuntoVenditas { get { return GetCollection<Anagrafiche_OperatoriPuntoVendita>(nameof(Anagrafiche_OperatoriPuntoVenditas)); } }
         [Association(@"Mappa_PuntoVenditaSettoreReferencesAnagrafiche_PuntiVendita")]

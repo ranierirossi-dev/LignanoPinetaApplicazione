@@ -16,6 +16,7 @@ using System.Runtime.InteropServices;
 using System.ComponentModel.Design.Serialization;
 using System.Web.UI;
 using Cassa.Eventi;
+using System.Configuration;
 
 namespace Cassa.Forms.Pers
 {
@@ -123,42 +124,45 @@ namespace Cassa.Forms.Pers
             cboRicaricaDoccia.Items.Clear();
             Pacchetto p = new Pacchetto() { Sigla = "- ricarica -", Descrizione = "- ricarica -" };
             cboRicaricaDoccia.Items.Add(p);
-            try
+            string stringaList = ConfigurationManager.AppSettings["DocciaList"];
+            string[] docciaArray = stringaList.Split(',');
+            // Salvare in una lista
+            List<string> docciaList = docciaArray.ToList();
+            foreach (string valore in docciaList)
             {
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd02"));
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd1"));
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd2"));
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd5"));
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd10"));
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd56"));
-                cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "rd142"));
-            }
-            catch (Exception)
-            {
+                try
+                {
+                    cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == valore.ToLower()));
 
+                }
+                catch (Exception)
+                {
+
+                }
             }
+
             cboRicaricaDoccia.DisplayMember = "Descrizione";
             cboRicaricaDoccia.ValueMember = "Sigla";
             cboRicaricaDoccia.SelectedIndex = 0;
 
+
             cboFashion.Items.Clear();
             Pacchetto f = new Pacchetto() { Sigla = "- abbigliamento -", Descrizione = "- abbigliamento -" };
             cboFashion.Items.Add(f);
-            try
+            string stringaListF = ConfigurationManager.AppSettings["FashionList"];
+            string[] fashionArray = stringaListF.Split(',');
+            // Salvare in una lista
+            List<string> fashionList = fashionArray.ToList();
+            foreach (string valore in fashionList)
             {
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "bra"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsh"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "felpa"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tm"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tmk"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsa"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsk"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsm"));
-                cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == "tsmk"));
-            }
-            catch (Exception)
-            {
+                try
+                {
+                    cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == valore.ToLower()));
+                }
+                catch (Exception)
+                {
 
+                }
             }
             cboFashion.DisplayMember = "Descrizione";
             cboFashion.ValueMember = "Sigla";

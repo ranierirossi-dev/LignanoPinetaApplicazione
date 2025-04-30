@@ -141,6 +141,10 @@
     <Compile Include="DRBEACHDataModelCode\Incassi_Vouchers.Designer.cs">
       <DependentUpon>Incassi_Vouchers.cs</DependentUpon>
     </Compile>
+    <Compile Include="DRBEACHDataModelCode\Internet_LOG.cs" />
+    <Compile Include="DRBEACHDataModelCode\Internet_LOG.Designer.cs">
+      <DependentUpon>Internet_LOG.cs</DependentUpon>
+    </Compile>
     <Compile Include="DRBEACHDataModelCode\Listini_Listini.cs" />
     <Compile Include="DRBEACHDataModelCode\Listini_Listini.Designer.cs">
       <DependentUpon>Listini_Listini.cs</DependentUpon>
@@ -197,6 +201,10 @@
     <Compile Include="DRBEACHDataModelCode\Occupazione_Ospiti.Designer.cs">
       <DependentUpon>Occupazione_Ospiti.cs</DependentUpon>
     </Compile>
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Resell.cs" />
+    <Compile Include="DRBEACHDataModelCode\Occupazione_Resell.Designer.cs">
+      <DependentUpon>Occupazione_Resell.cs</DependentUpon>
+    </Compile>
     <Compile Include="DRBEACHDataModelCode\Occupazione_StatusContratto.cs" />
     <Compile Include="DRBEACHDataModelCode\Occupazione_StatusContratto.Designer.cs">
       <DependentUpon>Occupazione_StatusContratto.cs</DependentUpon>
@@ -250,6 +258,7 @@
     <None Include="DRBEACHDataModel.xpo.diagram">
       <DependentUpon>DRBEACHDataModel.xpo</DependentUpon>
     </None>
+    <None Include="FunctionalTests\WinSample.ets" />
     <None Include="Images\ReadMe.txt" />
     <None Include="ReadMe.txt" />
   </ItemGroup>

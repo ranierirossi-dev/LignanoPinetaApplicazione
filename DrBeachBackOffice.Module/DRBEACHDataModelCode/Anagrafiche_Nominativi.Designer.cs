@@ -235,6 +235,13 @@ namespace DrBeachBackOffice.Module.Database
             get { return fTIPO_ANAGRAFICA; }
             set { SetPropertyValue<int>(nameof(TIPO_ANAGRAFICA), ref fTIPO_ANAGRAFICA, value); }
         }
+        string fCODICESDI;
+        [Size(255)]
+        public string CODICESDI
+        {
+            get { return fCODICESDI; }
+            set { SetPropertyValue<string>(nameof(CODICESDI), ref fCODICESDI, value); }
+        }
         [Association(@"Occupazione_VenditeReferencesAnagrafiche_Nominativi")]
         public XPCollection<Occupazione_Vendite> Occupazione_Vendites { get { return GetCollection<Occupazione_Vendite>(nameof(Occupazione_Vendites)); } }
     }

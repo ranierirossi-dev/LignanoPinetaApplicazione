@@ -47,12 +47,12 @@ namespace ImportaFattureDaSergio
                     Name = fattura.Nome,
                     LastName = fattura.Cognome,
                     NaturalPerson = "1",
-                    DateOfBirth = fattura.DataNascita=="0000-00-00"?new DateTime(1900,01,01) :DateTime.Parse(fattura.DataNascita),
+                    DateOfBirth = fattura.DataNascita == "0000-00-00" ? new DateTime(1900, 01, 01) : DateTime.Parse(fattura.DataNascita),
 
                     Anno = DateTime.Today.Year,
                     Data = DateTime.Parse(fattura.DataFattura),
-                    Numero = fattura.IDFattura,
-                    SaleDocId = Convert.ToInt32(fattura.IDFattura),
+                    Numero = fattura.NumeroFattura,
+                    SaleDocId = Convert.ToInt32(fattura.NumeroFattura),
 
                     Qta = 1,
                     DescrizioneRiga = "RICAVI SPIAGGIA FATTURA ONLINE",

@@ -81,7 +81,10 @@ namespace Repository.Anagrafiche
 
         public override string ToString()
         {
-            return (this.RagSoc1 + " " + this.RagSoc2).Trim();
+
+            if ((this.RagSoc1 + " " + this.RagSoc2).Trim()!="") return (this.RagSoc1 + " " + this.RagSoc2).Trim();
+            if ((this.Insegna).Trim() != "") return (this.Insegna).Trim();
+            return this.ID.ToString();
         }
 
     }

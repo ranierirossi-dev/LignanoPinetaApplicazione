@@ -101,6 +101,8 @@ namespace Cassa.Forms
             this.lblGiornoAl = new System.Windows.Forms.Label();
             this.gridPostoImg1 = new Cassa.GridPostoImg();
             this.gridPostoImg2 = new Cassa.GridPostoImg();
+            this.letturaRepartiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.chiusuraFiscaleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tabSettori.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -615,7 +617,9 @@ namespace Cassa.Forms
             // 
             this.rTToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.stampaVenditeDaInternetToolStripMenuItem,
-            this.scontrinoLiberoToolStripMenuItem});
+            this.scontrinoLiberoToolStripMenuItem,
+            this.letturaRepartiToolStripMenuItem,
+            this.chiusuraFiscaleToolStripMenuItem});
             this.rTToolStripMenuItem.Name = "rTToolStripMenuItem";
             this.rTToolStripMenuItem.Size = new System.Drawing.Size(38, 20);
             this.rTToolStripMenuItem.Text = "R.T.";
@@ -764,6 +768,20 @@ namespace Cassa.Forms
             this.gridPostoImg2.TipoInformazione = null;
             this.gridPostoImg2.VenditaDaEvidenziare = null;
             // 
+            // letturaRepartiToolStripMenuItem
+            // 
+            this.letturaRepartiToolStripMenuItem.Name = "letturaRepartiToolStripMenuItem";
+            this.letturaRepartiToolStripMenuItem.Size = new System.Drawing.Size(216, 22);
+            this.letturaRepartiToolStripMenuItem.Text = "Lettura Reparti";
+            this.letturaRepartiToolStripMenuItem.Click += new System.EventHandler(this.letturaRepartiToolStripMenuItem_Click);
+            // 
+            // chiusuraFiscaleToolStripMenuItem
+            // 
+            this.chiusuraFiscaleToolStripMenuItem.Name = "chiusuraFiscaleToolStripMenuItem";
+            this.chiusuraFiscaleToolStripMenuItem.Size = new System.Drawing.Size(216, 22);
+            this.chiusuraFiscaleToolStripMenuItem.Text = "Chiusura fiscale";
+            this.chiusuraFiscaleToolStripMenuItem.Click += new System.EventHandler(this.chiusuraFiscaleToolStripMenuItem_Click);
+            // 
             // ViewMappaGiornaliera
             // 
             this.ClientSize = new System.Drawing.Size(1132, 539);
@@ -878,6 +896,8 @@ namespace Cassa.Forms
         private System.Windows.Forms.Label lblGiornoDal;
         private System.Windows.Forms.Label lblGiornoAl;
         private System.Windows.Forms.ToolStripMenuItem graficaToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem letturaRepartiToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem chiusuraFiscaleToolStripMenuItem;
     }
 }
 

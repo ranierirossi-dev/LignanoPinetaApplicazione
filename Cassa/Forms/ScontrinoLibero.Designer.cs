@@ -34,6 +34,7 @@
             this.Label1 = new System.Windows.Forms.Label();
             this.txtImporto = new System.Windows.Forms.TextBox();
             this.txtDescrizione = new System.Windows.Forms.TextBox();
+            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numReparto)).BeginInit();
             this.SuspendLayout();
             // 
@@ -60,11 +61,11 @@
             // 
             // btnStampa
             // 
-            this.btnStampa.Location = new System.Drawing.Point(285, 210);
+            this.btnStampa.Location = new System.Drawing.Point(179, 210);
             this.btnStampa.Name = "btnStampa";
-            this.btnStampa.Size = new System.Drawing.Size(100, 23);
+            this.btnStampa.Size = new System.Drawing.Size(100, 51);
             this.btnStampa.TabIndex = 7;
-            this.btnStampa.Text = "Stampa";
+            this.btnStampa.Text = "Incasso Elettronico";
             this.btnStampa.UseVisualStyleBackColor = true;
             this.btnStampa.Click += new System.EventHandler(this.btnStampa_Click);
             // 
@@ -92,11 +93,22 @@
             this.txtDescrizione.Size = new System.Drawing.Size(374, 83);
             this.txtDescrizione.TabIndex = 5;
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(285, 210);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(100, 51);
+            this.button1.TabIndex = 11;
+            this.button1.Text = "Incasso per Contanti";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // ScontrinoLibero
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(407, 254);
+            this.ClientSize = new System.Drawing.Size(407, 282);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.Label2);
             this.Controls.Add(this.numReparto);
             this.Controls.Add(this.btnStampa);
@@ -119,5 +131,6 @@
         internal System.Windows.Forms.Label Label1;
         internal System.Windows.Forms.TextBox txtImporto;
         internal System.Windows.Forms.TextBox txtDescrizione;
+        internal System.Windows.Forms.Button button1;
     }
 }

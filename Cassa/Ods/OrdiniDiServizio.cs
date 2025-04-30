@@ -52,14 +52,36 @@ namespace Cassa.Ods
             }
             CompletaAccessori(ods);
             ods = ods.Where(x => x.IDSettore == (cboSettori.SelectedItem as Settore).ID).ToList();
-            ods = ods.Where(x => x.Bagnino == cboBagnini.Text).ToList();
+            if (cboBagnini.Text != "")
+            { 
+                ods = ods.Where(x => x.Bagnino == cboBagnini.Text).ToList(); 
+            }
+            
             ods = ods.OrderBy(x => x.Colonna).OrderBy(x => x.Riga).OrderBy(x => x.Pacchetto).ToList();
 
-            if (cboConvenzioni.SelectedIndex != 0)
+            var valoriValidi = new HashSet<string> { "cliente privato", "internet" };
+
+            //convenzione specifica
+            if (((Convenzione)cboConvenzioni.SelectedValue).ID > 0)
             {
                 ods = ods.Where(x => x.Convenzione == cboConvenzioni.Text).ToList();
             }
-            
+            // privati ed internet
+            if (((Convenzione)cboConvenzioni.SelectedValue).ID == 0)
+            {
+                ods = ods.Where(x => valoriValidi.Contains(x.Convenzione.ToLower())).ToList();
+            }
+            // tutti quanti indistintamente
+            if (((Convenzione)cboConvenzioni.SelectedValue).ID == -1)
+            {
+                //ods = ods.Where(x => x.Accessori.ToLower() != "").ToList();
+            }
+
+            // solo accessori
+            if (((Convenzione)cboConvenzioni.SelectedValue).ID == -2)
+            {
+                ods = ods.Where(x => x.Accessori != null).ToList();
+            }
 
             dgOds.DataSource = ods;
             NascondiColonne();
@@ -87,7 +109,7 @@ namespace Cassa.Ods
             dgOds.Columns["IDOperatore"].Visible = false;
             dgOds.Columns["Marker"].Visible = false;
 
-            dgOds.Columns["convenzione"].Visible = false;
+            //dgOds.Columns["convenzione"].Visible = false;
             dgOds.Columns["riga"].Visible = false;
             dgOds.Columns["colonna"].Visible = false;
 
@@ -144,8 +166,11 @@ namespace Cassa.Ods
             InCaricamento = true;
             TipoStampa = "arrivi";
             cboSettori.DataSource = Program.PuntoVenditaSelezionato.Settori;
-            List<Convenzione> convenzioni = Program.ProxyProgramma.Convenzioni;
+            List<Convenzione> convenzioni = Program.ProxyProgramma.Convenzioni.OrderBy(x=> x.Insegna).ToList();
+            convenzioni.Insert(0, new Convenzione() { ID = -2, RagSoc1 = "Tutti i supplementi", RagSoc2 = "" });
+            convenzioni.Insert(0, new Convenzione() { ID = -1, RagSoc1 = "Tutti gli ombrelloni", RagSoc2 = "" });
             convenzioni.Insert(0, new Convenzione() { ID = 0, RagSoc1 = "*", RagSoc2 = "" });
+
             cboConvenzioni.DataSource = convenzioni;
             InCaricamento = false;
             Elabora();
@@ -213,22 +238,7 @@ namespace Cassa.Ods
 
 
             List<OdsRecord> source = (dgOds.DataSource as List<OdsRecord>);
-            // List<OdsRecord> Lista0 = new List<OdsRecord>();
-            //List<OdsRecord> Lista1 = new List<OdsRecord>();
 
-            //int righe = source.Count;
-            //int separatore = righe / 2;
-            //for (int i = 0; i < source.Count - 1; i++)
-            //{
-            //    if (i < separatore)
-            //    {
-            //        Lista0.Add(source[i]);
-            //    }
-            //    else
-            //    {
-            //        Lista1.Add(source[i]);
-            //    }
-            //}
 
             DataTable ListaT0 = source.ListToDataTable();
             //DataTable ListaT1 = Lista1.ListToDataTable();

@@ -27,7 +27,7 @@ namespace DrBeachBackOffice.Module.Database
             set { SetPropertyValue<int>(nameof(ID), ref fID, value); }
         }
         Mappa_Settori fIDSETTORE;
-        [Indexed(@"RIGA;COLONNA;INSEGNA2", Name = @"IX_Posti", Unique = true)]
+        [Indexed(@"RIGA;COLONNA", Name = @"IX_UnicitaPosto")]
         [Association(@"Mappa_PostiReferencesMappa_Settori")]
         public Mappa_Settori IDSETTORE
         {

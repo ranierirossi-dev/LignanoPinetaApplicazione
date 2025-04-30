@@ -222,6 +222,7 @@
             this.rResell.TabStop = true;
             this.rResell.Text = "RESELL";
             this.rResell.UseVisualStyleBackColor = true;
+            this.rResell.Visible = false;
             this.rResell.CheckedChanged += new System.EventHandler(this.rResell_CheckedChanged);
             // 
             // rPicchetto

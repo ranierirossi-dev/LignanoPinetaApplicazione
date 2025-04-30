@@ -1,0 +1,571 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="34d6b175-9b02-4778-9e82-a45798c04826" namespace="LigPinResell.Module.Win.Database" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="false" fieldNameCase="Unchanged" generateDefaultConstructors="false" useNameOf="true" connectionStringName="ConnectionString" createdInVersion="21.2.6.0" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="21.2.6.0" name="Database" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
+  <classes>
+    <dataBaseObjectModelHasClasses Id="b38c3406-43f8-4b18-b1ce-0baf237e29bd">
+      <xpObject Id="f2a3d56a-d310-4ef2-ad19-4fecd98ea852" name="Anagrafiche_Nominativi" baseClass="XPLiteObject" userFileName="Anagrafiche_Nominativi" designerFileName="Anagrafiche_Nominativi.Designer" className="Anagrafiche_Nominativi" initialName="Anagrafiche_Nominativi" virtualBaseClass="XPLiteObject" persistent="Anagrafiche.Nominativi" virtualName="Anagrafiche_Nominativi">
+        <fields>
+          <generalXpObjectHasFields Id="7436424b-dd4d-4e40-8acf-416d2ea9ef57">
+            <field Id="fd4c8e89-8202-469e-8a08-d73900c14456" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="08919400-664f-4a55-9c03-61b093929e40">
+            <field Id="43b0d4b3-54b0-4b8f-8554-32e4cd703f77" name="TITOLO" initialName="TITOLO" persistent="TITOLO" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="368120b7-b825-44cc-a274-05631e92f3db">
+            <field Id="f3a6d484-43e9-4267-be7d-135b27c97f76" name="RAGIONESOCIALE" initialName="RAGIONESOCIALE" persistent="RAGIONESOCIALE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fe13f586-ce55-415f-94d7-db3338fdc266">
+            <field Id="08be082c-6204-4956-bd08-d70ec7e43277" name="COGNOME" initialName="COGNOME" persistent="COGNOME" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="07018342-d5f6-4f72-a443-2469bed4b042">
+            <field Id="7364bc68-a272-4346-9519-e727e718be2a" name="NOME" initialName="NOME" persistent="NOME" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8211481f-fea2-442a-b7b3-8f24e3c34297">
+            <field Id="fe63d740-1ad0-4a21-930f-a29737e0b845" name="INDIRIZZO" initialName="INDIRIZZO" persistent="INDIRIZZO" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f7ce809d-4113-4089-9b3d-d0f724318bb1">
+            <field Id="5efdb796-b374-4272-8e55-3073b2df2773" name="CAP" initialName="CAP" persistent="CAP" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1427c6dd-db4c-4176-8fbb-1b458eb32b59">
+            <field Id="7025919d-d67b-4d26-ba28-79cd1a410001" name="LOCALITA" initialName="LOCALITA" persistent="LOCALITA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="43ef69b3-02be-4c99-893a-ee317b5ce3db">
+            <field Id="4b5b1238-5bf4-488d-a228-73a9e7f283d7" name="PROVINCIA" initialName="PROVINCIA" persistent="PROVINCIA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5f2181cf-30b1-4bf1-8ece-39d5d6b3d99c">
+            <field Id="72b13fe8-006f-4dbc-bab0-26200a7db0f6" name="STATO" initialName="STATO" persistent="STATO" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="31bcad94-e812-453a-a3a2-939b06b65ed4">
+            <field Id="4debd427-e665-4c82-9eab-55b557cdc098" name="CODICEFISCALE" initialName="CODICEFISCALE" persistent="CODICEFISCALE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="42846d86-93fe-4db2-ad91-eedddc01cb47">
+            <field Id="545a0f1d-99a4-4cd2-a3cd-7a493204152f" name="PARTITAIVA" initialName="PARTITAIVA" persistent="PARTITAIVA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5611ce86-9195-4f30-a570-6dc53baee716">
+            <field Id="808a19b8-bf58-4fbd-994f-ae3a5e06c541" name="SDI" initialName="SDI" persistent="SDI" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="afcfe506-318f-4f19-914f-169fb37db8c4">
+            <field Id="df9eb4e6-dd0b-493e-bd08-f42348c743cf" name="EMAIL1" initialName="EMAIL1" persistent="EMAIL1" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="66bac6df-cf93-405f-8c94-afebcdf30907">
+            <field Id="19a5441c-7311-4a72-a945-7fb1861fd654" name="EMAIL2" initialName="EMAIL2" persistent="EMAIL2" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="936e56d4-3510-4479-af3a-6f2451d06f87">
+            <field Id="b5438442-5e85-431d-849b-af4d190fc10f" name="TELEFONO" initialName="TELEFONO" persistent="TELEFONO" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="94492e16-75ba-4ed7-8a9d-570de4e42663">
+            <field Id="bb162393-ed1d-47cb-bc76-cec0eaa5ea6f" name="CELLULARE" initialName="CELLULARE" persistent="CELLULARE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a6eaa8ed-dd7b-44c4-b2b7-d5c81685443e">
+            <field Id="9eaa5077-c26f-48f8-b10c-adb18357159f" name="FAX" initialName="FAX" persistent="FAX" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="07895ccc-dab7-43e9-a3fd-f80af72eaed2">
+            <field Id="d7697243-1d48-4d0a-bda7-e4feea5d4c37" name="DATANASCITA" columnType="DateTime" initialName="DATANASCITA" persistent="DATANASCITA" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0dc79acb-8e14-40e4-8867-93b1466888b5">
+            <field Id="fd48904b-9606-482f-8cba-8ea19f96f756" name="LOCALITANASCITA" initialName="LOCALITANASCITA" persistent="LOCALITANASCITA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="774e7a17-65dd-42d4-b466-42f59da17d4d">
+            <field Id="8d197eb6-509a-409a-b65b-b6c26ea52686" name="DISABILE" columnType="Boolean" initialName="DISABILE" persistent="DISABILE" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="008d1a16-f03d-4908-88d6-e55290d3ae5d">
+            <field Id="c2af4d72-a0b8-4e7b-9d46-888468ae8667" name="FORZEORDINE" columnType="Boolean" initialName="FORZEORDINE" persistent="FORZEORDINE" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c6e4fdd9-1423-4ebd-9363-7888706cf25e">
+            <field Id="a8acdda4-2f5e-4dc5-9063-41f91d33bc57" name="DIPENDENTE" columnType="Boolean" initialName="DIPENDENTE" persistent="DIPENDENTE" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e96449e6-0a8b-43e9-84c5-39aed5439a1a">
+            <field Id="f7376eeb-b9e5-4f1a-9ee6-d5e6fc6f03ba" name="RIFDISABILE" initialName="RIFDISABILE" persistent="RIFDISABILE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0d238562-1403-4ce8-a0b4-c9b1b77c53f9">
+            <field Id="8a6cfc82-a239-4b50-8913-0e568b9f6277" name="RIFFORZEORDINE" initialName="RIFFORZEORDINE" persistent="RIFFORZEORDINE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fbb53387-47b4-49e3-9eae-b3415e6b9811">
+            <field Id="70e042ac-ec21-4b5e-b66d-005bb4571d0a" name="DATAREGISTRAZIONE" columnType="DateTime" initialName="DATAREGISTRAZIONE" persistent="DATAREGISTRAZIONE" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fb237335-6da8-4509-8171-8c88f3f2b37a">
+            <field Id="eaf1eaf2-98bf-4e3a-9d21-728773884235" name="PRIVACY" columnType="Boolean" initialName="PRIVACY" persistent="PRIVACY" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="792ee9ac-3079-464c-bd9f-29cccd53c76b">
+            <field Id="0b19b010-5ead-41dd-b228-6c31e01a14fa" name="DATAACCETTAZIONE" columnType="DateTime" initialName="DATAACCETTAZIONE" persistent="DATAACCETTAZIONE" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9e8cc951-d90f-4739-a336-5e9fa6fadf6e">
+            <field Id="546cb2d1-bc3d-48d0-9368-b01382c6b2fd" name="ANNULLATO" columnType="Boolean" initialName="ANNULLATO" persistent="ANNULLATO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8e45666e-a183-4054-bb20-a61a50ff7537">
+            <field Id="45c644cb-b236-4072-a43f-a10af8ae204b" name="CODICESDI" initialName="CODICESDI" persistent="CODICESDI" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="98d71970-c65e-435a-b971-c901ef9a1240">
+            <field Id="73d393cd-e891-4592-a051-6635e342d784" name="CODICE_ESOLVER" initialName="CODICE_ESOLVER" persistent="CODICE_ESOLVER" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="20b604b6-5818-4814-8bac-48d0c4c6a3a4">
+            <field Id="9ada2434-a526-4db1-9e0a-954679adc97a" name="CCR" initialName="CCR" persistent="CCR" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e9b76e43-f42c-409b-b34d-e8ce96c35998">
+            <field Id="d1bfae09-d200-4131-9086-d6cc3fa364bc" name="TIPO_ANAGRAFICA" columnType="Int32" initialName="TIPO_ANAGRAFICA" persistent="TIPO_ANAGRAFICA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="027c6d4b-b9dd-4de6-8351-dcc5c728c2a1" sourceCollectionName="Occupazione_Vendites" name="Occupazione_VenditeReferencesAnagrafiche_Nominativi" targetFieldName="IDNOMINATIVO">
+            <xpObjectMoniker Id="4fa98392-e3a1-4686-b050-1ea5fb4bc66a" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="18e0e4ad-0335-49be-9a5e-77e5de796dd8">
+            <collectionField Id="adb0d3cd-14df-44b3-a62f-e7aed7b5a1a3" name="Occupazione_Vendites" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="00498f71-ec37-49d8-a201-836795e8ac4a">
+      <xpObject Id="676c43d6-a7ae-46d2-9ea3-778da020a7f4" name="Mappa_Posti" baseClass="XPLiteObject" userFileName="Mappa_Posti" designerFileName="Mappa_Posti.Designer" className="Mappa_Posti" initialName="Mappa_Posti" virtualBaseClass="XPLiteObject" persistent="Mappa.Posti" virtualName="Mappa_Posti">
+        <fields>
+          <generalXpObjectHasFields Id="8c504afa-beb7-4f06-97a4-3bae920de5c8">
+            <field Id="3ade81a9-e557-4a64-b612-e43c2a4b02e7" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7e83df50-1ac2-4212-b055-c467994a49da">
+            <field Id="ccd3e079-64f0-4949-b579-2693306b160d" name="IDSETTORE" columnType="Int32" initialName="IDSETTORE" persistent="IDSETTORE" virtualColumnType="Mappa_Settori" logicalType="Mappa_Settori" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4ec0fa64-f739-4ca3-bb9b-fcdf60583168">
+            <field Id="914e47fc-1abf-477e-aa10-4eb814361126" name="RIGA" columnType="Int32" initialName="RIGA" persistent="RIGA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="edfd45db-11c7-48cf-8008-04fb4c9edb82">
+            <field Id="fa49842b-f41e-41d5-a85d-ee7d3a9bffa6" name="COLONNA" columnType="Int32" initialName="COLONNA" persistent="COLONNA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="acee1a85-3bb6-4482-9f21-a64fad9b773e">
+            <field Id="44d6371d-a6b7-4d1b-9a33-e873171fd031" name="INSEGNA" initialName="INSEGNA" persistent="INSEGNA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7e3f6b19-a2a0-40fa-8fae-66d69dca2b73">
+            <field Id="f453f9bb-0294-4306-99e0-5f3d714828e7" name="IDPOSIZIONE" columnType="Int32" initialName="IDPOSIZIONE" persistent="IDPOSIZIONE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="92fead6e-528c-4d82-b1d9-9b114d5c7f81">
+            <field Id="a76e205f-e70b-4df4-a9e3-cfd5fa59b649" name="IDPACCHETTOPREDEFINITO" columnType="Int32" initialName="IDPACCHETTOPREDEFINITO" persistent="IDPACCHETTOPREDEFINITO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f1060080-0340-451c-91d0-a60edef2aaa9">
+            <field Id="868883bc-753a-4d27-9d4a-80014578d26d" name="IDBAGNINO" columnType="Int32" initialName="IDBAGNINO" persistent="IDBAGNINO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="bf43b639-e5ea-47cd-a00b-3dc50ecd19bb">
+            <field Id="91895016-7ef7-4446-9112-027f7c805150" name="VISIBILE" columnType="Boolean" initialName="VISIBILE" persistent="VISIBILE" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6c30b73d-68a4-4f59-94aa-6c7157f3deb2">
+            <field Id="f17bd33e-273c-4c57-8d9b-ee3cee30f83a" name="CX" columnType="Double" initialName="CX" persistent="CX" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c539d735-7f08-4424-833d-965d339fa429">
+            <field Id="44b70226-b552-47ca-9673-9b54d5c04099" name="CY" columnType="Double" initialName="CY" persistent="CY" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="11683996-9ce3-4b30-a32b-d8a4f32e90f9">
+            <field Id="e7913cb3-ac52-4d79-ae61-da363f40c699" name="DW" columnType="Double" initialName="DW" persistent="DW" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="66aed163-fb04-4bfe-b87f-4cdc68c38384">
+            <field Id="72ed6d85-9656-41c4-92f9-a13d2ad1f673" name="DH" columnType="Double" initialName="DH" persistent="DH" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="28c54504-a30f-41b3-86dd-fb41b56a6423">
+            <field Id="511db6e5-bef3-44ae-817d-4d6118c21c33" name="ANNULLATO" columnType="Boolean" initialName="ANNULLATO" persistent="ANNULLATO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="aca1f811-7cb0-43c0-b62c-3816c7990930">
+            <field Id="fe5b0029-17bd-4a28-ac6f-b58437696e58" name="RIGAINTERNET" columnType="Int32" initialName="RIGAINTERNET" persistent="RIGAINTERNET" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1d8fd020-3fe7-49a7-917b-ddd85336e722">
+            <field Id="5a815a95-462d-44b8-b1d5-28af2e9fd138" name="COLONNAINTERNET" columnType="Int32" initialName="COLONNAINTERNET" persistent="COLONNAINTERNET" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4aa8b0c4-0040-4686-8ea9-1f87e3fd5b30">
+            <field Id="ac9f6b21-c387-4cd2-aa66-d86caf776067" name="INSEGNA2" initialName="INSEGNA2" persistent="INSEGNA2" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+        </fields>
+        <indexes>
+          <xpObjectHasIndexes Id="6cb73f8d-b564-4b11-810f-cb8202305c42">
+            <index Id="26493039-481a-4023-8def-a8a274357f14" name="IX_UnicitaPosto">
+              <fieldsInIndex>
+                <indexReferencesFields Id="54d89b41-1aac-4735-b579-ece351cfdf40">
+                  <fieldMoniker Id="ccd3e079-64f0-4949-b579-2693306b160d" />
+                </indexReferencesFields>
+                <indexReferencesFields Id="76bb49e1-05a0-46c1-95e2-0a96b2fc0686">
+                  <fieldMoniker Id="914e47fc-1abf-477e-aa10-4eb814361126" />
+                </indexReferencesFields>
+                <indexReferencesFields Id="85ccd51c-42ca-48d1-8322-009e833e7fce">
+                  <fieldMoniker Id="fa49842b-f41e-41d5-a85d-ee7d3a9bffa6" />
+                </indexReferencesFields>
+              </fieldsInIndex>
+            </index>
+          </xpObjectHasIndexes>
+        </indexes>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="94472980-a1ac-46b0-8133-fb486f345754">
+      <xpObject Id="a73f5455-c64c-408f-8f13-eb6f1c4dee18" name="Mappa_Settori" baseClass="XPLiteObject" userFileName="Mappa_Settori" designerFileName="Mappa_Settori.Designer" className="Mappa_Settori" initialName="Mappa_Settori" virtualBaseClass="XPLiteObject" persistent="Mappa.Settori" virtualName="Mappa_Settori">
+        <fields>
+          <generalXpObjectHasFields Id="2a0ccede-3a19-41f8-8866-e46873bc4e5b">
+            <field Id="a22c2b54-1943-44a9-8bb0-0994828e8e68" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="aac20b91-442b-48be-b36b-f2362fbf09d1">
+            <field Id="2515cc33-33e2-4adb-84a5-14b7d65449e0" name="IDZONA" columnType="Int32" initialName="IDZONA" persistent="IDZONA" virtualColumnType="Mappa_Zone" logicalType="Mappa_Zone" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="652a3bba-1b53-4dc2-8872-abd7fd0ad694">
+            <field Id="1e4b7ff9-f479-4c3c-a36c-57c41b63b776" name="DESCRIZIONE" initialName="DESCRIZIONE" persistent="DESCRIZIONE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e16aa835-1ed4-4a91-8c03-34a8db631122">
+            <field Id="3cd63f99-d7dc-4a15-ac7b-2b366faffcd6" name="RIGHE" columnType="Int32" initialName="RIGHE" persistent="RIGHE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="dc2be8bf-f39b-4072-a133-af0f8caa690d">
+            <field Id="3e1ad822-25e0-4207-b3b0-b1299ea6be4d" name="COLONNE" columnType="Int32" initialName="COLONNE" persistent="COLONNE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5ae73da1-9f22-401f-b9f6-1a61f9d47771">
+            <field Id="e2aae698-d727-4f52-aa19-734aeb15680d" name="P1X" columnType="Decimal" initialName="P1X" persistent="P1X" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f077b1ad-310c-4996-9776-a10f5da66902">
+            <field Id="442b8480-c52d-4324-80b4-73b49246cb2f" name="P1Y" columnType="Decimal" initialName="P1Y" persistent="P1Y" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="73d77287-6786-45cf-9d43-edd62fd692d5">
+            <field Id="5a4eb02d-b2d0-4c39-b310-21c5eb332746" name="P2X" columnType="Decimal" initialName="P2X" persistent="P2X" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1e60f31c-b04d-4879-9e3a-5c24fa26d05c">
+            <field Id="566674c8-b673-4131-b080-bbc5da5aeb98" name="P2Y" columnType="Decimal" initialName="P2Y" persistent="P2Y" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3eb2fd40-1a56-477c-b00b-254311bbb0ca">
+            <field Id="46be3e1d-5af1-4536-8352-1a21d687af24" name="P3X" columnType="Decimal" initialName="P3X" persistent="P3X" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="94824d58-e2eb-4f24-9453-fb745997cb57">
+            <field Id="36e709e0-edf8-42bc-b8cd-d76aefbf9417" name="P3Y" columnType="Decimal" initialName="P3Y" persistent="P3Y" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="aaf16608-d0ec-4a1e-9083-8c38636a8497">
+            <field Id="77f977c1-4e52-489f-8011-c09ff7f53a25" name="P4X" columnType="Decimal" initialName="P4X" persistent="P4X" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="95c2991b-7154-4491-be64-0b7a4108ef22">
+            <field Id="8c54c763-cb7e-4aa6-b5c8-c35e20573561" name="P4Y" columnType="Decimal" initialName="P4Y" persistent="P4Y" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c767c2f4-158f-460c-90f1-ef84f4cc640c">
+            <field Id="648dfda4-75f8-4592-a9e4-f6e5ee6613c8" name="ANNULLATO" columnType="Boolean" initialName="ANNULLATO" persistent="ANNULLATO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="bbe979cf-d3b9-4b1a-b979-ed384129d36e">
+            <field Id="83d737bd-3175-4419-92a0-dee9eadcbec3" name="RIGHEINTERNET" columnType="Int32" initialName="RIGHEINTERNET" persistent="RIGHEINTERNET" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="75b29188-064a-4a11-8891-abf2c6ec5b69">
+            <field Id="f931d53b-9b5e-4a89-8ef7-68d2dd40ae50" name="COLONNEINTERNET" columnType="Int32" initialName="COLONNEINTERNET" persistent="COLONNEINTERNET" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8f5fbb7f-8f25-4ded-920f-6d92eb2b690e">
+            <field Id="de60d1f1-568b-44fa-b4be-d912dc8f69ff" name="MQCALPESTABILI" columnType="Int32" initialName="MQCALPESTABILI" persistent="MQCALPESTABILI" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c1f5004e-6b13-41b1-9035-d146da246934">
+            <field Id="29c31d68-cecb-49b6-96c8-c79c6fef1a31" name="MQCOVID19" columnType="Decimal" initialName="MQCOVID19" persistent="MQCOVID19" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="9ae6d05b-3cc2-4b19-95cf-76b01ef91a26" sourceCollectionName="Mappa_Postis" name="Mappa_PostiReferencesMappa_Settori" targetFieldName="IDSETTORE">
+            <xpObjectMoniker Id="676c43d6-a7ae-46d2-9ea3-778da020a7f4" />
+          </simpleAssociation>
+          <simpleAssociation Id="315a8b29-9ef1-4ffd-b280-c1662d46cdd3" sourceCollectionName="Occupazione_DettagliVenditas" name="Occupazione_DettagliVenditaReferencesMappa_Settori" targetFieldName="IDSETTORE">
+            <xpObjectMoniker Id="b26d885a-f3f9-4e07-9599-d20a420f9a7e" />
+          </simpleAssociation>
+          <simpleAssociation Id="17a3c2aa-d5f1-47a5-aaf0-b967ac774c88" sourceCollectionName="Occupazione_Resells" name="Occupazione_ResellReferencesMappa_Settori" targetFieldName="IDSettore">
+            <xpObjectMoniker Id="3bdf7d84-966c-4f57-a454-c7330ec00fa1" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="0eec3b13-dc8a-4015-b5d0-29f56325478b">
+            <collectionField Id="89086a91-a4da-4085-894f-5cd90bafaa22" name="Mappa_Postis" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="2ac33e7b-6f90-4e3c-8e3a-2a0bd7d99fc5">
+            <collectionField Id="ca657970-d741-48bf-8df5-3d6d90a0db64" name="Occupazione_DettagliVenditas" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="82e59239-dd5e-43b6-9712-c5ec72fdbd7d">
+            <collectionField Id="b0948f13-0a74-45b9-8022-b239fa05bbb8" name="Occupazione_Resells" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="b80400d5-ea80-48ac-8eb8-8b01ab6b094f">
+      <xpObject Id="24e29d01-0717-4e4f-9905-f8f1f8a79d61" name="Mappa_Zone" baseClass="XPLiteObject" userFileName="Mappa_Zone" designerFileName="Mappa_Zone.Designer" className="Mappa_Zone" initialName="Mappa_Zone" virtualBaseClass="XPLiteObject" persistent="Mappa.Zone" virtualName="Mappa_Zone">
+        <fields>
+          <generalXpObjectHasFields Id="91b19c88-4660-4459-b4cb-7800ce850039">
+            <field Id="354a712b-3283-44df-9e05-b7a7eafdf439" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="82f63cfd-8ab2-47f3-bb43-0c94e9275537">
+            <field Id="de44f889-5df1-472e-8189-1a53fd83ec19" name="DESCRIZIONE" initialName="DESCRIZIONE" persistent="DESCRIZIONE" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="505697ab-6f79-4a3d-b12d-5184fa159715">
+            <field Id="4f456853-76c4-4bf6-b69c-2742699b616c" name="ANNULLATO" columnType="Boolean" initialName="ANNULLATO" persistent="ANNULLATO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="139b5de7-1c2d-4260-8f2c-2b92f45a3f0a" sourceCollectionName="Mappa_Settoris" name="Mappa_SettoriReferencesMappa_Zone" targetFieldName="IDZONA">
+            <xpObjectMoniker Id="a73f5455-c64c-408f-8f13-eb6f1c4dee18" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="d8014e89-2e66-4918-951d-fd49988696be">
+            <collectionField Id="3de61d68-83ea-4871-af73-c228ee50115d" name="Mappa_Settoris" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="e1b962f7-4214-4521-a69f-d41369e8229c">
+      <xpObject Id="b26d885a-f3f9-4e07-9599-d20a420f9a7e" name="Occupazione_DettagliVendita" baseClass="XPLiteObject" userFileName="Occupazione_DettagliVendita" designerFileName="Occupazione_DettagliVendita.Designer" className="Occupazione_DettagliVendita" initialName="Occupazione_DettagliVendita" virtualBaseClass="XPLiteObject" persistent="Occupazione.DettagliVendita" virtualName="Occupazione_DettagliVendita">
+        <fields>
+          <generalXpObjectHasFields Id="242e8856-e75c-4277-9ab8-be45b9852d26">
+            <field Id="160a18d2-5082-4142-bd85-cf589c960e9a" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fd98f378-8e4b-4a04-bd1b-bf59655707c4">
+            <field Id="9357c374-6008-44e9-a968-14c002b8871f" name="IDVENDITA" columnType="Int32" initialName="IDVENDITA" persistent="IDVENDITA" virtualColumnType="Occupazione_Vendite" logicalType="Occupazione_Vendite" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ab08c9fd-c21d-4621-a2d5-034b679805ae">
+            <field Id="d5d9c0c1-e869-4bc1-9afa-1650a7b41c7d" name="DAL" columnType="DateTime" initialName="DAL" persistent="DAL" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b154e5be-d0c7-4ad6-bc9d-e59ea5167923">
+            <field Id="9f710725-f281-4a98-aef5-0165ff0ec941" name="AL" columnType="DateTime" initialName="AL" persistent="AL" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8749b4f2-251e-4481-949c-94fda5f23d55">
+            <field Id="a2fffede-0875-48bf-9b9d-7a18c46af5e9" name="IDPACCHETTO" columnType="Int32" initialName="IDPACCHETTO" persistent="IDPACCHETTO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="21714c0c-4271-4a1c-a500-f09762a83ded">
+            <field Id="68589f47-7bb3-4800-8cc2-824f632cc2e3" name="IDSETTORE" columnType="Int32" initialName="IDSETTORE" persistent="IDSETTORE" virtualColumnType="Mappa_Settori" logicalType="Mappa_Settori" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="515ad8f8-75fe-4e72-a13d-b77373e9a1fb">
+            <field Id="b5bd308b-c3c8-4fb9-8e14-a3862984b6cb" name="IDPOSIZIONE" columnType="Int32" initialName="IDPOSIZIONE" persistent="IDPOSIZIONE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#12" dbDefaultValue="((12))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7b05920f-7219-4d8e-bd5f-5149006dfaa5">
+            <field Id="d2f561da-9843-48a8-b7a5-71656d8da60f" name="POSTO" initialName="POSTO" persistent="POSTO" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="cc2149a7-be5a-43c4-804f-1b342421ea4c">
+            <field Id="abd757a2-6b5d-4d94-b0a3-bd5393861c1a" name="POSTO2" initialName="POSTO2" persistent="POSTO2" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="72c3164e-2e77-4dee-8b77-6502a383de1b">
+            <field Id="ceef49df-fe76-41ab-b1c0-5117765b291c" name="RIGA" columnType="Int32" initialName="RIGA" persistent="RIGA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="984c3cd8-e9b9-4a71-8961-933a6d505869">
+            <field Id="87ad2e58-0f33-4a61-908d-f30bc92ee1b6" name="COLONNA" columnType="Int32" initialName="COLONNA" persistent="COLONNA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8065b539-8177-4633-9191-f391a4ab78a6">
+            <field Id="c8fcaa03-9e1c-455c-8c3b-c864751fbda2" name="IMPORTO" columnType="Decimal" initialName="IMPORTO" persistent="IMPORTO" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="92ebd3a0-6a44-4a0c-99d1-89b7fe61ecd1">
+            <field Id="9976ea48-f287-48be-b1e8-2e536e1d9575" name="LOCK_IMPORTO" columnType="Boolean" initialName="LOCK_IMPORTO" persistent="LOCK_IMPORTO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="88a76391-000c-427d-97f7-20618b53d163">
+            <field Id="e2b948a5-3641-431a-a63e-055b285da2a0" name="PERCSCONTO" columnType="Int32" initialName="PERCSCONTO" persistent="PERCSCONTO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f6723710-9988-4645-bd70-19c9be4dbae1">
+            <field Id="9989a0e1-1db6-414a-9ed0-d81eca4c6590" name="IMPORTOSCONTO" columnType="Decimal" initialName="IMPORTOSCONTO" persistent="IMPORTOSCONTO" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="346e672d-5ebd-47b7-83e4-2a901b2339bd">
+            <field Id="86e15514-cb51-4701-ac39-7bf3d24bfb8e" name="LOCK_SCONTO" columnType="Boolean" initialName="LOCK_SCONTO" persistent="LOCK_SCONTO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="84113eb4-dd17-4d32-8dd5-2959c70c615d">
+            <field Id="543f8338-cdd1-4f45-9d0f-d7b75841b936" name="IMPORTODALISTINO" columnType="Decimal" initialName="IMPORTODALISTINO" persistent="IMPORTODALISTINO" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6c849703-3ce0-4862-9f39-60e578387f3b">
+            <field Id="35e79c3c-b96d-4848-b95d-608049e17517" name="IMPORTOSTAGIONALE" columnType="Decimal" initialName="IMPORTOSTAGIONALE" persistent="IMPORTOSTAGIONALE" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="467166f3-0eec-480a-89a1-9618728138b5">
+            <field Id="c17fc76e-5821-4ed0-aabc-1f087a64cd36" name="IDPADRE" columnType="Int32" initialName="IDPADRE" persistent="IDPADRE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="912f0e24-9f22-438e-b6c7-f0b87e1726dc">
+            <field Id="84d9a253-bc21-4695-b61e-ed8531c19f0d" name="IDOPERATORE" columnType="Int32" initialName="IDOPERATORE" persistent="IDOPERATORE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3e3597e7-d634-49b5-b8e6-c06afa1bb016">
+            <field Id="a4488dbc-77bc-4a4b-815d-a3de2f117bf1" name="ANNULLATO" columnType="Boolean" initialName="ANNULLATO" persistent="ANNULLATO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b990269a-257c-4374-bed3-b9aacb21949d">
+            <field Id="3c9a3f5c-e04b-4ce5-a495-32481908f26b" name="DATAREGISTRAZIONE" columnType="DateTime" initialName="DATAREGISTRAZIONE" persistent="DATAREGISTRAZIONE" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" defaultValue="DateTime#05/09/2024 04:00:17" dbDefaultValue="(getdate())" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b0ad4c65-b07f-48e7-965a-a7bb103c43d3">
+            <field Id="69837b06-c020-4a0c-b7c0-76cdeb082228" name="DATAANNULLAMENTO" columnType="DateTime" initialName="DATAANNULLAMENTO" persistent="DATAANNULLAMENTO" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d0468c62-0faf-41c4-a289-e8d19847a7f4">
+            <field Id="7f09b643-1128-48ee-8466-f020a0c7d727" name="RIFINTERNET" columnType="Int32" initialName="RIFINTERNET" persistent="RIFINTERNET" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ae2e529a-cff4-45a2-af75-ae8478597b67">
+            <field Id="0bf16966-3aed-4267-87f6-e4a505d7bbfa" name="RIF_RIGA_CARRELLO" initialName="RIF_RIGA_CARRELLO" persistent="RIF_RIGA_CARRELLO" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="bf73b8e3-dfe2-4ed6-95b2-b3012ed1ad79">
+      <xpObject Id="3bdf7d84-966c-4f57-a454-c7330ec00fa1" name="Occupazione_Resell" baseClass="XPLiteObject" userFileName="Occupazione_Resell" designerFileName="Occupazione_Resell.Designer" className="Occupazione_Resell" initialName="Occupazione_Resell" virtualBaseClass="XPLiteObject" persistent="Occupazione.Resell" virtualName="Occupazione_Resell">
+        <fields>
+          <generalXpObjectHasFields Id="b5c94a26-9b1c-4f9f-a3dc-d0a0b1e61545">
+            <field Id="0d0bf803-10ca-444e-8a50-5bef8f102dc3" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4e43d359-7b3f-4925-8d52-c20152cf3d63">
+            <field Id="9a0e7940-422a-4c67-8e4f-5cf1e7bf37ea" name="IDVendita" columnType="Int32" initialName="IDVendita" persistent="IDVendita" virtualColumnType="Occupazione_Vendite" logicalType="Occupazione_Vendite" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c9d98d0b-76a5-4de1-b4d2-289aacfb5f2d">
+            <field Id="4c218a61-2b82-41c3-990e-3050ed0355e2" name="IDSettore" columnType="Int32" initialName="IDSettore" persistent="IDSettore" virtualColumnType="Mappa_Settori" logicalType="Mappa_Settori" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5088524b-2d3a-40b8-bc77-a02f6287d3f9">
+            <field Id="9f0f4f5e-1d45-478a-b4c4-4913f4f10c0d" name="Posto2" initialName="Posto2" persistent="Posto2" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="59e3871e-9b34-43e6-bd8a-97e954eb1eb6">
+            <field Id="437208e7-0afb-4bab-ba33-c257aba1ff0e" name="Data" columnType="DateTime" initialName="Data" persistent="Data" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="acc111a0-a58a-4997-887a-0140d6849bdd">
+            <field Id="455d180a-bd21-410d-88ae-7ea076c71060" name="ImportoCredito" columnType="Decimal" initialName="ImportoCredito" persistent="ImportoCredito" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d5dc7ffd-f61f-4e32-b0d5-598c547c48a5">
+            <field Id="4854c406-3301-4993-b7a6-d66cc5af48be" name="ImportoResiduo" columnType="Decimal" initialName="ImportoResiduo" persistent="ImportoResiduo" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="569f06e6-8ef2-4e41-a467-860f11e94e1c">
+            <field Id="502ff99a-f36e-4803-97c5-ec8dcf247e8b" name="Rivenduto" columnType="Boolean" initialName="Rivenduto" persistent="Rivenduto" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6d61b702-328b-4160-a8cf-e447fef4c044">
+            <field Id="a0524565-84bb-4a53-8479-37692c70fa3d" name="IDRivendita" columnType="Int32" initialName="IDRivendita" persistent="IDRivendita" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="548265a0-1181-420b-a344-b651db719428">
+      <xpObject Id="4fa98392-e3a1-4686-b050-1ea5fb4bc66a" name="Occupazione_Vendite" baseClass="XPLiteObject" userFileName="Occupazione_Vendite" designerFileName="Occupazione_Vendite.Designer" className="Occupazione_Vendite" initialName="Occupazione_Vendite" virtualBaseClass="XPLiteObject" persistent="Occupazione.Vendite" virtualName="Occupazione_Vendite">
+        <fields>
+          <generalXpObjectHasFields Id="06225120-6b0b-49c4-967b-adbee9055208">
+            <field Id="dc49b9d4-70e6-4394-8755-37ff8586d1b6" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="da79e658-fb30-4903-b2fa-e3b3649ba31e">
+            <field Id="ccfc1aa2-e07e-48d1-9aad-1fe2b9e0580d" name="ANNO" columnType="Int32" initialName="ANNO" persistent="ANNO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="63290c2b-fb96-4d3a-8540-c330a7e27526">
+            <field Id="4194db37-aae9-44b8-8db2-164c839baaa2" name="PROGRESSIVO" columnType="Int32" initialName="PROGRESSIVO" persistent="PROGRESSIVO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7007cc8c-7207-4858-80c1-15c8e3df2ddb">
+            <field Id="817b7270-ef5d-412b-83e7-8dddedf41c51" name="IDTIPOVOCE" columnType="Int32" initialName="IDTIPOVOCE" persistent="IDTIPOVOCE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c94815d8-815a-4a6b-a4c2-e4ae26201478">
+            <field Id="06868e85-abaf-4972-b7cc-a9492c68216d" name="DAL" columnType="DateTime" initialName="DAL" persistent="DAL" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="17313a0a-6c1a-4fd3-81b9-79894bddbddb">
+            <field Id="aa6cc649-f781-48d2-a9c0-96dca8a8da63" name="AL" columnType="DateTime" initialName="AL" persistent="AL" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0eae26ac-f9b9-47cc-8123-c4c433637c33">
+            <field Id="95d68313-c51a-4abf-a4c4-42b7926b19fe" name="DATASCADENZAPREVENTIVO" columnType="DateTime" initialName="DATASCADENZAPREVENTIVO" persistent="DATASCADENZAPREVENTIVO" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f5b032b9-db98-4a63-8daa-71820287fd40">
+            <field Id="02d85d79-94cc-47c9-b941-caffa00a99eb" name="IDPUNTOVENDITA" columnType="Int32" initialName="IDPUNTOVENDITA" persistent="IDPUNTOVENDITA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2eda1cdc-65d0-425a-b558-a02670aa7b7a">
+            <field Id="609df994-6279-4419-aaf8-df84b2233e6c" name="IDOPERATORE" columnType="Int32" initialName="IDOPERATORE" persistent="IDOPERATORE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e7f2dcaa-c31d-4469-b710-37d138f302b6">
+            <field Id="49c9ce9e-ab18-4b49-8a60-09ec1e3d7828" name="IDNOMINATIVO" columnType="Int32" initialName="IDNOMINATIVO" persistent="IDNOMINATIVO" virtualColumnType="Anagrafiche_Nominativi" logicalType="Anagrafiche_Nominativi" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="075e2f43-540d-48a5-a9f0-b05949a34f45">
+            <field Id="a95916cb-730f-4b3a-9b0e-de74cb3fbd9c" name="IDCONVENZIONE" columnType="Int32" initialName="IDCONVENZIONE" persistent="IDCONVENZIONE" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3de74460-28b6-4fec-92d7-3bca9ba745d2">
+            <field Id="8aa80ed3-281e-4bbd-9a49-5405f5686c7b" name="IDCANALEDIVENDITA" columnType="Int32" initialName="IDCANALEDIVENDITA" persistent="IDCANALEDIVENDITA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3abfc2e8-bf52-44e3-9021-08359c2fdd5e">
+            <field Id="a26685ae-b7b4-47cd-8542-bfb7cf6c12e7" name="IDLISTINO" columnType="Int32" initialName="IDLISTINO" persistent="IDLISTINO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#4" dbDefaultValue="((4))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d173fedc-8a90-41d6-9185-61b18be9d141">
+            <field Id="0256ef95-627d-4f28-8c3b-77293a552434" name="GGTOTALIPRODOTTO" columnType="Int32" initialName="GGTOTALIPRODOTTO" persistent="GGTOTALIPRODOTTO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="62e5a538-aa8b-4552-9854-48a35588dc13">
+            <field Id="6fa0d4c4-d4c5-47b6-9be5-c7e89725013c" name="MEZZAGIORNATA" columnType="Boolean" initialName="MEZZAGIORNATA" persistent="MEZZAGIORNATA" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="40b56b52-555b-4f41-a8b9-b996be7edc38">
+            <field Id="0cdb75d5-2da6-4fff-b852-77e8f7fab5e3" name="STAGIONALE" columnType="Boolean" initialName="STAGIONALE" persistent="STAGIONALE" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ccd61baa-ae8f-419e-a2c2-19b8d77679bc">
+            <field Id="c4ed45a6-c2b9-4baa-8280-58434f9e7bf1" name="TARIFFARILEVATA" columnType="Decimal" initialName="TARIFFARILEVATA" persistent="TARIFFARILEVATA" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" defaultValue="Decimal#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a3685630-d32e-4131-91f0-cd6d6eec974f">
+            <field Id="dd070fd5-e0d6-4217-b1a6-d92e0a39f9e7" name="PERCSCONTO" columnType="Int32" initialName="PERCSCONTO" persistent="PERCSCONTO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="35e1a73a-fac8-42d9-9399-e1f46d6971a5">
+            <field Id="89d6fb28-36ce-4a61-8990-6c1dac53a49b" name="SCONTO" columnType="Decimal" initialName="SCONTO" persistent="SCONTO" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" defaultValue="Decimal#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="352938fe-3c40-40bc-87a2-027390bd3dd3">
+            <field Id="bf907e07-33c5-414e-be7a-30ca219786da" name="IDIVA" columnType="Int32" initialName="IDIVA" persistent="IDIVA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="44d4e2d8-59bd-488e-8228-1cea1519075f">
+            <field Id="508c30fd-af21-4a74-817d-8a2b7b58d69e" name="ANNOTAZIONI" initialName="ANNOTAZIONI" persistent="ANNOTAZIONI" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c0b04dea-9031-44e9-a0bc-aa5d5d470c39">
+            <field Id="ac93a54b-ca33-49f8-8812-f4b211800c82" name="TESTOCERCA" initialName="TESTOCERCA" persistent="TESTOCERCA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="420" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="247cbb1d-6817-424d-8499-2f88d16a9551">
+            <field Id="bd80576c-4424-45ac-8173-44bdde959109" name="DATAREGISTRAZIONE" columnType="DateTime" initialName="DATAREGISTRAZIONE" persistent="DATAREGISTRAZIONE" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" defaultValue="DateTime#05/09/2024 04:00:17" dbDefaultValue="(getdate())" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5eb1e3d9-58c5-485d-b354-098617270a37">
+            <field Id="0ab50dcf-0aab-4423-86de-9d93b7745acb" name="PROVVISORIA" columnType="Boolean" initialName="PROVVISORIA" persistent="PROVVISORIA" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b825a29c-10de-40aa-9d88-f6916f9a93a6">
+            <field Id="4f315b9c-3f1e-4827-979f-2478b2b2cabf" name="DATAPROVVISORIA" columnType="DateTime" initialName="DATAPROVVISORIA" persistent="DATAPROVVISORIA" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c98fe4eb-bb99-44c7-87d4-c7ccc3c6cb65">
+            <field Id="7871a508-b728-4fab-8389-92d3615be217" name="ANNULLATO" columnType="Boolean" initialName="ANNULLATO" persistent="ANNULLATO" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e264a271-2a9b-4dfa-9301-9c3ddb978275">
+            <field Id="7a5c30fa-dc7d-4037-9792-05a43f6a6cbf" name="DATAORAOPERAZIONEANNULLO" columnType="DateTime" initialName="DATAORAOPERAZIONEANNULLO" persistent="DATAORAOPERAZIONEANNULLO" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f1b8407a-61f9-4cbb-bde7-7d5beb996bc9">
+            <field Id="19932477-c20b-4208-9fa4-d24fdaa90975" name="CHIUSA" columnType="Boolean" initialName="CHIUSA" persistent="CHIUSA" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0b69c309-8dcb-4c7c-82c2-e63661dca88e">
+            <field Id="1c6077bd-7a47-4379-b179-5f55363f9a50" name="DATACHIUSURA" columnType="DateTime" initialName="DATACHIUSURA" persistent="DATACHIUSURA" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5eb1fad0-9fbe-4f9e-a9b2-db4153cf7f36">
+            <field Id="1b32b48f-2d38-4129-af97-2820864c6831" name="IDOPERATORECHIUSURA" columnType="Int32" initialName="IDOPERATORECHIUSURA" persistent="IDOPERATORECHIUSURA" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e4aef025-4495-4e15-98ce-540bf037c99d">
+            <field Id="588358f2-bac3-4daf-bc3e-f2a2ecd3419b" name="DATAORAOPERAZIONECHIUSURA" columnType="DateTime" initialName="DATAORAOPERAZIONECHIUSURA" persistent="DATAORAOPERAZIONECHIUSURA" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1d2475d0-6c47-4eef-99a6-3a9e2e689075">
+            <field Id="1373575c-6a1e-45ae-9620-79904c4a81ea" name="STORNATA" columnType="Boolean" initialName="STORNATA" persistent="STORNATA" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="056ecac8-2e6a-4d14-805c-9cbea901c4e0">
+            <field Id="169ff6bd-cfcf-4def-b904-6a25f21dd6b7" name="DATAORAOPERAZIONESTORNO" columnType="DateTime" initialName="DATAORAOPERAZIONESTORNO" persistent="DATAORAOPERAZIONESTORNO" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5b8705d8-d9b3-495f-9329-dbec7d014364">
+            <field Id="25160a62-75c6-4448-8d55-814fd188fe9a" name="IDOPERATORESTORNO" columnType="Int32" initialName="IDOPERATORESTORNO" persistent="IDOPERATORESTORNO" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2fc0835d-bf8e-498c-ad6f-8f9d703a0d7b">
+            <field Id="945c303e-7985-44ae-8698-342e5294a2bd" name="DATAORASCADENZA" columnType="DateTime" initialName="DATAORASCADENZA" persistent="DATAORASCADENZA" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c7bf97f3-a421-47d4-b87f-4679c75dd1f3">
+            <field Id="7593896b-51c6-4446-8bef-715b270f876e" name="STAMPATA_INTERNET" columnType="Int32" initialName="STAMPATA_INTERNET" persistent="STAMPATA_INTERNET" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="37b65339-b145-4ef2-bf8a-43b54e4f92ee">
+            <field Id="579bba29-e62d-41e4-9ddd-5d8a64643cfc" name="TEMPORANEA_INTERNET" columnType="Boolean" initialName="TEMPORANEA_INTERNET" persistent="TEMPORANEA_INTERNET" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="afdc1a8c-eff5-4d63-a523-5f3d99552264">
+            <field Id="72b6ea96-ddb4-4114-b715-c97b6a9ba86e" name="DA_FATTURARE" columnType="Boolean" initialName="DA_FATTURARE" persistent="DA_FATTURARE" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4067874d-5d1f-41b5-8a5f-8e0df1c062b6">
+            <field Id="4491c67a-e9a3-4771-af28-77b707295f3d" name="N_FATTURA" initialName="N_FATTURA" persistent="N_FATTURA" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="25" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="67343a98-7fea-4881-858c-85897f85c838">
+            <field Id="dbe982dd-cb71-4547-8f6f-80607b275d88" name="D_FATTURA" columnType="DateTime" initialName="D_FATTURA" persistent="D_FATTURA" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="227f6abc-1231-4b47-8094-a20dd24b0dec">
+            <field Id="f1294a7b-f887-4193-8a97-c8014cc9f655" name="VOUCHER" initialName="VOUCHER" persistent="VOUCHER" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="255" />
+          </generalXpObjectHasFields>
+        </fields>
+        <indexes>
+          <xpObjectHasIndexes Id="86a48215-ebaa-4016-ab36-742a357f1ed4">
+            <index Id="4423c4ac-09ba-46c7-a2f0-88fd88caef39" name="IX_TestoCerca">
+              <fieldsInIndex>
+                <indexReferencesFields Id="c53d839b-2a01-492e-932f-22bf15bba889">
+                  <fieldMoniker Id="ac93a54b-ca33-49f8-8812-f4b211800c82" />
+                </indexReferencesFields>
+              </fieldsInIndex>
+            </index>
+          </xpObjectHasIndexes>
+        </indexes>
+        <saTargets>
+          <simpleAssociation Id="73f4504a-c209-4ee1-9e20-78d8557b550e" sourceCollectionName="Occupazione_DettagliVenditas" name="Occupazione_DettagliVenditaReferencesOccupazione_Vendite" targetFieldName="IDVENDITA">
+            <xpObjectMoniker Id="b26d885a-f3f9-4e07-9599-d20a420f9a7e" />
+          </simpleAssociation>
+          <simpleAssociation Id="caa420a4-7111-4958-aefa-9c8702cf8203" sourceCollectionName="Occupazione_Resells" name="Occupazione_ResellReferencesOccupazione_Vendite" targetFieldName="IDVendita">
+            <xpObjectMoniker Id="3bdf7d84-966c-4f57-a454-c7330ec00fa1" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="ee02aa10-ee12-406d-97b1-5d411b22ae59">
+            <collectionField Id="e40ed86c-aa50-4a2d-9045-d7a5b8655212" name="Occupazione_DettagliVenditas" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="3b9e821c-849d-4f29-9af7-6c351f2f2537">
+            <collectionField Id="c7a1ae45-04fb-4cf7-a176-cc2a885fe812" name="Occupazione_Resells" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+  </classes>
+</dataBaseObjectModel>

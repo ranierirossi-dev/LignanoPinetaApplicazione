@@ -293,22 +293,25 @@ namespace Cassa.Forms.Lsg
             int index = e.Index >= 0 ? e.Index : 0;
             var brush = Brushes.Black;
 
-            if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower().EndsWith("dx"))
+            if (cboImpianto.Items.Count != 0)
             {
-                brush = Brushes.Blue;
-            }
-            if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower().EndsWith("sx"))
-            {
-                brush = Brushes.Red;
-            }
-            if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower() == lblPostoOriginale.Text.ToLower())
-            {
-                brush = Brushes.White;
-            }
+                if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower().EndsWith("dx"))
+                {
+                    brush = Brushes.Blue;
+                }
+                if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower().EndsWith("sx"))
+                {
+                    brush = Brushes.Red;
+                }
+                if ((cboImpianto.Items[index] as Posto).Insegna2.ToLower() == lblPostoOriginale.Text.ToLower())
+                {
+                    brush = Brushes.White;
+                }
+                e.DrawBackground();
+                e.Graphics.DrawString((cboImpianto.Items[index] as Posto).Insegna2, e.Font, brush, e.Bounds, StringFormat.GenericDefault);
+                e.DrawFocusRectangle();
 
-            e.DrawBackground();
-            e.Graphics.DrawString((cboImpianto.Items[index] as Posto).Insegna2, e.Font, brush, e.Bounds, StringFormat.GenericDefault);
-            e.DrawFocusRectangle();
+            }
         }
 
         private void rCP_CheckedChanged(object sender, EventArgs e)

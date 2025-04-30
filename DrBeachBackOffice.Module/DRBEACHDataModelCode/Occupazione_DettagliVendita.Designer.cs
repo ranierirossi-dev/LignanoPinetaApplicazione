@@ -182,6 +182,19 @@ namespace DrBeachBackOffice.Module.Database
             get { return fRif_Riga_Carrello; }
             set { SetPropertyValue<string>(nameof(Rif_Riga_Carrello), ref fRif_Riga_Carrello, value); }
         }
+        int fRIFINTERNET;
+        public int RIFINTERNET
+        {
+            get { return fRIFINTERNET; }
+            set { SetPropertyValue<int>(nameof(RIFINTERNET), ref fRIFINTERNET, value); }
+        }
+        string fRIF_RIGA_CARRELLO;
+        [Size(255)]
+        public string RIF_RIGA_CARRELLO
+        {
+            get { return fRIF_RIGA_CARRELLO; }
+            set { SetPropertyValue<string>(nameof(RIF_RIGA_CARRELLO), ref fRIF_RIGA_CARRELLO, value); }
+        }
         [Association(@"Occupazione_TracciabilitaReferencesOccupazione_DettagliVendita")]
         public XPCollection<Occupazione_Tracciabilita> Occupazione_Tracciabilitas { get { return GetCollection<Occupazione_Tracciabilita>(nameof(Occupazione_Tracciabilitas)); } }
         [Association(@"Incassi_VoceIncasso_DettagliVenditaReferencesOccupazione_DettagliVendita")]

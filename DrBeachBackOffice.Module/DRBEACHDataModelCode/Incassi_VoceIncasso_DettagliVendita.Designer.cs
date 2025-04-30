@@ -20,7 +20,6 @@ namespace DrBeachBackOffice.Module.Database
     public partial class Incassi_VoceIncasso_DettagliVendita : XPLiteObject
     {
         Occupazione_DettagliVendita fIDDETTAGLIOVENDITA;
-        [Indexed(@"IDVOCEINCASSO", Name = @"IX_VoceIncasso_DettagliVendita", Unique = true)]
         [Association(@"Incassi_VoceIncasso_DettagliVenditaReferencesOccupazione_DettagliVendita")]
         public Occupazione_DettagliVendita IDDETTAGLIOVENDITA
         {

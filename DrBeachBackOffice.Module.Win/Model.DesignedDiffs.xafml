@@ -1,2 +1,17 @@
-﻿<?xml version="1.0" ?>
-<Application />
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application>
+  <NavigationItems>
+    <Items>
+      <Item Id="@e3d62ea8-2377-468f-b88d-9ce952f4cb0e" Caption="Occupazione" IsNewNode="True">
+        <Items IsNewNode="True">
+          <Item Id="@fa83f9d9-1590-4735-ae5d-d1c4b28234dc" Caption="Vendite" Index="0" ViewId="Occupazione_Vendite_ListView" IsNewNode="True" />
+          <Item Id="@6c4a54e7-853e-4d01-904d-eae6b203e0a1" Caption="Resell" Index="1" ViewId="Occupazione_Resell_ListView" IsNewNode="True" />
+        </Items>
+      </Item>
+    </Items>
+  </NavigationItems>
+  <SchemaModules>
+    <SchemaModule Name="SystemModule" Version="21.1.5.0" IsNewNode="True" />
+    <SchemaModule Name="SystemWindowsFormsModule" Version="21.1.5.0" IsNewNode="True" />
+  </SchemaModules>
+</Application>
