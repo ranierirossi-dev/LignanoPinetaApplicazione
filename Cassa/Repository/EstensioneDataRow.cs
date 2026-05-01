@@ -430,6 +430,16 @@ namespace Repository
 
                 p.TemporaneaInternet = r["temporanea_internet"].ValoreCampo<bool>();
                 p.Da_Fatturare= r["da_fatturare"].ValoreCampo<bool>();
+
+                if (r.Table.Columns.Contains("ImportoCauzione"))
+                {
+                    p.ImportoCauzione = r["ImportoCauzione"].ValoreCampo<decimal>();
+                    p.DataOraCauzione = r["DataOraCauzione"].ValoreCampo<DateTime>();
+                    p.OperatoreCauzione.ID = r["IdOperatoreCauzione"].ValoreCampo<int>();
+                    p.DataOraResoCauzione = r["DataOraResoCauzione"].ValoreCampo<DateTime>();
+                    p.OperatoreResoCauzione.ID = r["IdOperatoreResoCauzione"].ValoreCampo<int>();
+                }
+
                 return p;
             }
             catch (Exception)

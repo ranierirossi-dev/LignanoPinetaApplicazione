@@ -21,7 +21,8 @@ namespace Cassa.Ods
 {
     public partial class OrdiniDiServizio : Form
     {
-        public string TipoStampa { get; set; }
+        private string tipoStampa = "";
+        public string TipoStampa { get { return tipoStampa; } set { tipoStampa = value; lblTipoStampa.Text = value; } }
         public bool InCaricamento { get; set; }
         public OrdiniDiServizio()
         {
@@ -34,23 +35,70 @@ namespace Cassa.Ods
             { return; }
 
             List<OdsRecord> ods;
+            List<OdsRecord> odsDay1;
 
             switch (TipoStampa)
             {
                 case "arrivi":
                     ods = Program.ClassePerOccupazione.OdsArrivi(dtaData.Value.Date);
+                    CompletaAccessori(ods);
+
                     break;
                 case "presenti":
                     ods = Program.ClassePerOccupazione.OdsPresenti(dtaData.Value.Date);
+                    CompletaAccessori(ods);
+
                     break;
                 case "partenze":
                     ods = Program.ClassePerOccupazione.OdsPartiteIeri(dtaData.Value.Date);
+                    CompletaAccessori(ods);
+
+                    break;
+                case "scadenze":
+
+                    ods = Program.ClassePerOccupazione.OdsPresenti(dtaData.Value.Date);
+                    odsDay1 = Program.ClassePerOccupazione.OdsPresenti(dtaData.Value.Date.AddDays(1));
+                    CompletaAccessori(ods);
+                    CompletaAccessori(odsDay1);
+                    foreach (OdsRecord item in ods)
+                    {
+                        OdsRecord odsrecordDay1 = odsDay1.Where(x => x.Settore == item.Settore && x.Riga == item.Riga && x.Colonna == item.Colonna).FirstOrDefault();
+                        if (odsrecordDay1 != null)
+                        {
+                            if (odsrecordDay1.Accessori == item.Accessori)
+                            {
+                                item.Marker = true;
+                            }
+                        }
+                        else
+                        {
+                            if (item.Accessori == null)
+                            {
+                                item.Marker = true;
+                            }
+                            if (item.Accessori != null )
+                            {
+                                if (item.Accessori == "")
+                                {
+                                    item.Marker = true;
+                                }
+                            }
+                        }
+                    }
+                    ods.RemoveAll(x => x.Marker);
                     break;
                 default:
-                    ods = Program.ClassePerOccupazione.OdsArrivi(dtaData.Value.Date);
+                    ods = null;TipoStampa="";
                     break;
             }
-            CompletaAccessori(ods);
+
+            if (ods == null)
+            {
+                dgOds.DataSource = ods;
+                return;
+
+            }
+
             ods = ods.Where(x => x.IDSettore == (cboSettori.SelectedItem as Settore).ID).ToList();
             if (cboBagnini.Text != "")
             { 
@@ -61,22 +109,21 @@ namespace Cassa.Ods
 
             var valoriValidi = new HashSet<string> { "cliente privato", "internet" };
 
+            // privati ed internet
+            if ((tipoStampa != "scadenze") && ((Convenzione)cboConvenzioni.SelectedValue).ID == 0)
+            {
+                ods = ods.Where(x => valoriValidi.Contains(x.Convenzione.ToLower())).ToList();
+            }
             //convenzione specifica
             if (((Convenzione)cboConvenzioni.SelectedValue).ID > 0)
             {
                 ods = ods.Where(x => x.Convenzione == cboConvenzioni.Text).ToList();
-            }
-            // privati ed internet
-            if (((Convenzione)cboConvenzioni.SelectedValue).ID == 0)
-            {
-                ods = ods.Where(x => valoriValidi.Contains(x.Convenzione.ToLower())).ToList();
             }
             // tutti quanti indistintamente
             if (((Convenzione)cboConvenzioni.SelectedValue).ID == -1)
             {
                 //ods = ods.Where(x => x.Accessori.ToLower() != "").ToList();
             }
-
             // solo accessori
             if (((Convenzione)cboConvenzioni.SelectedValue).ID == -2)
             {
@@ -126,6 +173,8 @@ namespace Cassa.Ods
         }
         private void CompletaAccessori(List<OdsRecord> lista)
         {
+            if (lista == null) return;
+
             foreach (OdsRecord item in lista)
             {
                 if (item.IDPadre != 0)
@@ -138,9 +187,7 @@ namespace Cassa.Ods
                     }
                 }
             }
-
             lista.RemoveAll(x => x.Marker);
-
         }
         private void button1_Click(object sender, EventArgs e)
         {
@@ -289,6 +336,13 @@ namespace Cassa.Ods
                 Documento = document
             };
             frm.Show();
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            TipoStampa = "scadenze";
+            Elabora();
 
         }
     }

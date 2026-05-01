@@ -477,7 +477,12 @@ namespace Repository.ManagerArchivi
                     "DATAORAOPERAZIONECHIUSURA=@DATAORAOPERAZIONECHIUSURA, IDOPERATORESTORNO=@IDOPERATORESTORNO," +
                     "STORNATA=@STORNATA,DATAORAOPERAZIONESTORNO=@DATAORAOPERAZIONESTORNO, " +
                     "TEMPORANEA_INTERNET=@TEMPORANEA_INTERNET, " +
-                    "VOUCHER=@VOUCHER " +
+                    "VOUCHER=@VOUCHER, " +
+                    "IMPORTOCAUZIONE=@IMPORTOCAUZIONE, " +
+                    "DATAORACAUZIONE=@DATAORACAUZIONE, " +
+                    "IDOPERATORECAUZIONE=@IDOPERATORECAUZIONE, " +
+                    "DATAORARESOCAUZIONE=@DATAORARESOCAUZIONE, " +
+                    "IDOPERATORERESOCAUZIONE=@IDOPERATORERESOCAUZIONE " +
                     "WHERE ID = @ID";
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("DA_FATTURARE", record.Da_Fatturare));
@@ -518,6 +523,12 @@ namespace Repository.ManagerArchivi
 
                 lp.Add(new SqlParameter("TEMPORANEA_INTERNET", record.TemporaneaInternet));
                 lp.Add(new SqlParameter("VOUCHER", record.Voucher));
+
+                lp.Add(new SqlParameter("IMPORTOCAUZIONE", record.ImportoCauzione));
+                lp.Add(new SqlParameter("DATAORACAUZIONE", record.DataOraCauzione.Year < 1900 ? (object)DBNull.Value : record.DataOraCauzione));
+                lp.Add(new SqlParameter("IDOPERATORECAUZIONE", record.OperatoreCauzione == null || record.OperatoreCauzione.ID == 0 ? (object)DBNull.Value : record.OperatoreCauzione.ID));
+                lp.Add(new SqlParameter("DATAORARESOCAUZIONE", record.DataOraResoCauzione.Year < 1900 ? (object)DBNull.Value : record.DataOraResoCauzione));
+                lp.Add(new SqlParameter("IDOPERATORERESOCAUZIONE", record.OperatoreResoCauzione == null || record.OperatoreResoCauzione.ID == 0 ? (object)DBNull.Value : record.OperatoreResoCauzione.ID));
 
                 lp.Add(new SqlParameter("ID", record.ID));
                 if (conn.ExecuteSql(st, lp) == 0)
@@ -657,9 +668,9 @@ namespace Repository.ManagerArchivi
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.Append("INSERT INTO Occupazione.Vendite (DA_FATTURARE, ANNO, PROGRESSIVO, IDTIPOVOCE, DAL, AL, DATASCADENZAPREVENTIVO,  IDPUNTOVENDITA, IDOPERATORE, IDNOMINATIVO, IDCONVENZIONE, IDCANALEDIVENDITA, MEZZAGIORNATA, STAGIONALE, TARIFFARILEVATA, IDLISTINO, PERCSCONTO, SCONTO, IDIVA, ANNOTAZIONI, DATAREGISTRAZIONE, PROVVISORIA, DATAPROVVISORIA,DATAORAOPERAZIONEANNULLO,CHIUSA,DATACHIUSURA,IDOPERATORECHIUSURA,DATAORAOPERAZIONECHIUSURA,STORNATA,IDOPERATORESTORNO,DATAORAOPERAZIONESTORNO, TEMPORANEA_INTERNET, VOUCHER) ");
+                sb.Append("INSERT INTO Occupazione.Vendite (DA_FATTURARE, ANNO, PROGRESSIVO, IDTIPOVOCE, DAL, AL, DATASCADENZAPREVENTIVO,  IDPUNTOVENDITA, IDOPERATORE, IDNOMINATIVO, IDCONVENZIONE, IDCANALEDIVENDITA, MEZZAGIORNATA, STAGIONALE, TARIFFARILEVATA, IDLISTINO, PERCSCONTO, SCONTO, IDIVA, ANNOTAZIONI, DATAREGISTRAZIONE, PROVVISORIA, DATAPROVVISORIA,DATAORAOPERAZIONEANNULLO,CHIUSA,DATACHIUSURA,IDOPERATORECHIUSURA,DATAORAOPERAZIONECHIUSURA,STORNATA,IDOPERATORESTORNO,DATAORAOPERAZIONESTORNO, TEMPORANEA_INTERNET, VOUCHER, IMPORTOCAUZIONE, DATAORACAUZIONE, IDOPERATORECAUZIONE, DATAORARESOCAUZIONE, IDOPERATORERESOCAUZIONE) ");
                 sb.Append(" VALUES ");
-                sb.Append("(@DA_FATTURARE, @ANNO, @PROGRESSIVO, @IDTIPOVOCE, @DAL, @AL, @DATASCADENZAPREVENTIVO, @IDPUNTOVENDITA, @IDOPERATORE, @IDNOMINATIVO, @IDCONVENZIONE, @IDCANALEDIVENDITA, @MEZZAGIORNATA, @STAGIONALE, @TARIFFARILEVATA, @IDLISTINO, @PERCSCONTO, @SCONTO, @IDIVA, @ANNOTAZIONI, @DATAREGISTRAZIONE, @PROVVISORIA, @DATAPROVVISORIA, @DATAORAOPERAZIONEANNULLO, @CHIUSA, @DATACHIUSURA, @IDOPERATORECHIUSURA, @DATAORAOPERAZIONECHIUSURA,@STORNATA,@IDOPERATORESTORNO,@DATAORAOPERAZIONESTORNO, @TEMPORANEA_INTERNET, @VOUCHER);");
+                sb.Append("(@DA_FATTURARE, @ANNO, @PROGRESSIVO, @IDTIPOVOCE, @DAL, @AL, @DATASCADENZAPREVENTIVO, @IDPUNTOVENDITA, @IDOPERATORE, @IDNOMINATIVO, @IDCONVENZIONE, @IDCANALEDIVENDITA, @MEZZAGIORNATA, @STAGIONALE, @TARIFFARILEVATA, @IDLISTINO, @PERCSCONTO, @SCONTO, @IDIVA, @ANNOTAZIONI, @DATAREGISTRAZIONE, @PROVVISORIA, @DATAPROVVISORIA, @DATAORAOPERAZIONEANNULLO, @CHIUSA, @DATACHIUSURA, @IDOPERATORECHIUSURA, @DATAORAOPERAZIONECHIUSURA,@STORNATA,@IDOPERATORESTORNO,@DATAORAOPERAZIONESTORNO, @TEMPORANEA_INTERNET, @VOUCHER, @IMPORTOCAUZIONE, @DATAORACAUZIONE, @IDOPERATORECAUZIONE, @DATAORARESOCAUZIONE, @IDOPERATORERESOCAUZIONE);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
                 List<SqlParameter> lp = new List<SqlParameter>();
                 lp.Add(new SqlParameter("DA_FATTURARE", record.Da_Fatturare));
@@ -699,6 +710,12 @@ namespace Repository.ManagerArchivi
 
                 lp.Add(new SqlParameter("TEMPORANEA_INTERNET", record.TemporaneaInternet));
                 lp.Add(new SqlParameter("VOUCHER", record.Voucher ?? ""));
+
+                lp.Add(new SqlParameter("IMPORTOCAUZIONE", record.ImportoCauzione));
+                lp.Add(new SqlParameter("DATAORACAUZIONE", record.DataOraCauzione.Year < 1900 ? (object)DBNull.Value : record.DataOraCauzione));
+                lp.Add(new SqlParameter("IDOPERATORECAUZIONE", record.OperatoreCauzione == null || record.OperatoreCauzione.ID == 0 ? (object)DBNull.Value : record.OperatoreCauzione.ID));
+                lp.Add(new SqlParameter("DATAORARESOCAUZIONE", record.DataOraResoCauzione.Year < 1900 ? (object)DBNull.Value : record.DataOraResoCauzione));
+                lp.Add(new SqlParameter("IDOPERATORERESOCAUZIONE", record.OperatoreResoCauzione == null || record.OperatoreResoCauzione.ID == 0 ? (object)DBNull.Value : record.OperatoreResoCauzione.ID));
 
                 record.ID = (int)(decimal)conn.GetDataTable(sb.ToString(), lp).Rows[0][0];
                 return true;

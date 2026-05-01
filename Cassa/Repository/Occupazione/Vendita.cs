@@ -87,6 +87,21 @@ namespace Repository.Occupazione
         public string N_Fattura { get; set; }
         public DateTime D_Fattura { get; set; }
 
+        public decimal ImportoCauzione { get; set; }
+        public DateTime DataOraCauzione { get; set; }
+        public Operatore OperatoreCauzione { get; set; }
+        public DateTime DataOraResoCauzione { get; set; }
+        public Operatore OperatoreResoCauzione { get; set; }
+
+        public bool HaCauzioneAttiva
+        {
+            get { return ImportoCauzione > 0 && DataOraResoCauzione.Year < 1900; }
+        }
+        public bool CauzioneResa
+        {
+            get { return ImportoCauzione > 0 && DataOraResoCauzione.Year >= 1900; }
+        }
+
 
         public List<DettaglioVendita> Dettagli { get; set; }
 
@@ -147,6 +162,12 @@ namespace Repository.Occupazione
 
             OperatoreStorno = new Operatore() { ID = 0 };
             DataOraOperazioneStorno = new DateTime(1899, 12, 31);
+
+            ImportoCauzione = 0;
+            DataOraCauzione = new DateTime(1899, 12, 31);
+            OperatoreCauzione = new Operatore() { ID = 0 };
+            DataOraResoCauzione = new DateTime(1899, 12, 31);
+            OperatoreResoCauzione = new Operatore() { ID = 0 };
 
             Voucher = "";
         }

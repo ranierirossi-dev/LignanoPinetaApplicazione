@@ -64,6 +64,10 @@ namespace Cassa.Forms.Default
             this.annullaVenditaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.chiusuraVenditaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.cauzioniToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cauzioneToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.resoCauzioneToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblInfoCauzione = new System.Windows.Forms.ToolStripLabel();
             this.btnExit = new System.Windows.Forms.Button();
             this.lblAttenzione = new System.Windows.Forms.Label();
             this.btnCAS001 = new System.Windows.Forms.Button();
@@ -100,9 +104,9 @@ namespace Cassa.Forms.Default
             this.dataRepeater1.Text = "dataRepeater1";
             this.dataRepeater1.DrawItem += new Microsoft.VisualBasic.PowerPacks.DataRepeaterItemEventHandler(this.DataRepeater1DrawItem);
             this.dataRepeater1.Validating += new System.ComponentModel.CancelEventHandler(this.dataRepeater1_Validating);
-            // 
+            //
             // infoDettaglio
-            // 
+            //
             this.infoDettaglio.AutoSize = true;
             this.infoDettaglio.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.infoDettaglio.Dettaglio = null;
@@ -114,7 +118,7 @@ namespace Cassa.Forms.Default
             this.infoDettaglio.TabIndex = 0;
             this.infoDettaglio.CampoModificato += new System.EventHandler<Cassa.InfoDettaglioOccupazioneMin.CampoModificatoEventArgs>(this.EditVendita_CampoModificato);
             this.infoDettaglio.Load += new System.EventHandler(this.infoDettaglio_Load_1);
-            // 
+            //
             // btnL
             // 
             this.btnL.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnL.BackgroundImage")));
@@ -386,7 +390,9 @@ namespace Cassa.Forms.Default
             this.stornoIncassoToolStripMenuItem,
             this.esciToolStripMenuItem,
             this.annullamentoPaticaToolStripMenuItem,
-            this.toolStripMenuItem1});
+            this.toolStripMenuItem1,
+            this.cauzioniToolStripMenuItem,
+            this.lblInfoCauzione});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(922, 24);
@@ -460,7 +466,40 @@ namespace Cassa.Forms.Default
             this.toolStripMenuItem1.Size = new System.Drawing.Size(117, 20);
             this.toolStripMenuItem1.Text = "Stampa Vendita";
             this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
-            // 
+            //
+            // cauzioniToolStripMenuItem
+            //
+            this.cauzioniToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.cauzioneToolStripMenuItem,
+            this.resoCauzioneToolStripMenuItem});
+            this.cauzioniToolStripMenuItem.Name = "cauzioniToolStripMenuItem";
+            this.cauzioniToolStripMenuItem.Size = new System.Drawing.Size(72, 20);
+            this.cauzioniToolStripMenuItem.Text = "Cauzioni";
+            //
+            // cauzioneToolStripMenuItem
+            //
+            this.cauzioneToolStripMenuItem.Name = "cauzioneToolStripMenuItem";
+            this.cauzioneToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.cauzioneToolStripMenuItem.Text = "Registra";
+            this.cauzioneToolStripMenuItem.Click += new System.EventHandler(this.cauzioneToolStripMenuItem_Click);
+            //
+            // resoCauzioneToolStripMenuItem
+            //
+            this.resoCauzioneToolStripMenuItem.Name = "resoCauzioneToolStripMenuItem";
+            this.resoCauzioneToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.resoCauzioneToolStripMenuItem.Text = "Reso";
+            this.resoCauzioneToolStripMenuItem.Click += new System.EventHandler(this.resoCauzioneToolStripMenuItem_Click);
+            //
+            // lblInfoCauzione
+            //
+            this.lblInfoCauzione.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.lblInfoCauzione.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.lblInfoCauzione.ForeColor = System.Drawing.Color.DarkRed;
+            this.lblInfoCauzione.Name = "lblInfoCauzione";
+            this.lblInfoCauzione.Size = new System.Drawing.Size(0, 20);
+            this.lblInfoCauzione.Text = "";
+            this.lblInfoCauzione.Visible = false;
+            //
             // btnExit
             // 
             this.btnExit.DialogResult = System.Windows.Forms.DialogResult.Cancel;
@@ -581,5 +620,9 @@ namespace Cassa.Forms.Default
         private System.Windows.Forms.Button btnCAS001;
         private System.Windows.Forms.CheckBox chkDaFatturare;
         private System.Windows.Forms.Button btnAcconto;
+        private System.Windows.Forms.ToolStripMenuItem cauzioniToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cauzioneToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem resoCauzioneToolStripMenuItem;
+        private System.Windows.Forms.ToolStripLabel lblInfoCauzione;
     }
 }

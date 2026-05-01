@@ -16,6 +16,8 @@ namespace Cassa
         public event EventHandler<EventArgs> RichiamaConvenzione;
 
         private Vendita Interna = new Vendita();
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Vendita Vendita
         {
             get

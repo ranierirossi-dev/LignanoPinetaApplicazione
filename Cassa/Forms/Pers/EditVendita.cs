@@ -9,6 +9,7 @@ using Repository.Occupazione;
 using Repository.Pacchetti;
 using Repository.Mappa;
 using Repository.Incassi;
+using Cassa.Forms;
 using Cassa.Forms.Lsg;
 using Crud;
 using Repository.ManagerArchivi;
@@ -178,6 +179,88 @@ namespace Cassa.Forms.Pers
 
             }
             LayoutFinestra();
+            AggiornaInfoCauzione();
+        }
+
+        private void AggiornaInfoCauzione()
+        {
+            if (VenditaInAtto == null || VenditaInAtto.ImportoCauzione <= 0)
+            {
+                lblInfoCauzione.Visible = false;
+                lblInfoCauzione.Text = "";
+                resoCauzioneToolStripMenuItem.Enabled = false;
+                cauzioneToolStripMenuItem.Enabled = true;
+                return;
+            }
+
+            string opCauz = VenditaInAtto.OperatoreCauzione != null && VenditaInAtto.OperatoreCauzione.ID != 0
+                ? (Program.ProxyProgramma.Operatori.Find(x => x.ID == VenditaInAtto.OperatoreCauzione.ID)?.Nominativo ?? VenditaInAtto.OperatoreCauzione.ID.ToString())
+                : "";
+
+            if (VenditaInAtto.CauzioneResa)
+            {
+                string opReso = VenditaInAtto.OperatoreResoCauzione != null && VenditaInAtto.OperatoreResoCauzione.ID != 0
+                    ? (Program.ProxyProgramma.Operatori.Find(x => x.ID == VenditaInAtto.OperatoreResoCauzione.ID)?.Nominativo ?? VenditaInAtto.OperatoreResoCauzione.ID.ToString())
+                    : "";
+                lblInfoCauzione.Text = string.Format("Reso alle {0:HH:mm} {1}", VenditaInAtto.DataOraResoCauzione, opReso);
+                lblInfoCauzione.ForeColor = System.Drawing.Color.DarkGreen;
+                cauzioneToolStripMenuItem.Enabled = true;
+                resoCauzioneToolStripMenuItem.Enabled = false;
+            }
+            else
+            {
+                lblInfoCauzione.Text = string.Format("€ {0:N2} {1}", VenditaInAtto.ImportoCauzione, opCauz);
+                lblInfoCauzione.ForeColor = System.Drawing.Color.DarkRed;
+                cauzioneToolStripMenuItem.Enabled = false;
+                resoCauzioneToolStripMenuItem.Enabled = true;
+            }
+            lblInfoCauzione.Visible = true;
+        }
+
+        private void cauzioneToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (VenditaInAtto == null || VenditaInAtto.ID == 0)
+            {
+                MessageBox.Show(this, "Salvare la vendita prima di registrare una cauzione.", "Cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (VenditaInAtto.HaCauzioneAttiva)
+            {
+                MessageBox.Show(this, "Esiste già una cauzione attiva su questa vendita. Effettuare prima il reso.", "Cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (var frm = new InputCauzione(0m, "Registra cauzione"))
+            {
+                if (frm.ShowDialog(this) != DialogResult.OK) return;
+
+                VenditaInAtto.ImportoCauzione = frm.Importo;
+                VenditaInAtto.DataOraCauzione = DateTime.Now;
+                VenditaInAtto.OperatoreCauzione = Program.OperatoreAttivo ?? new Operatore() { ID = 0 };
+                VenditaInAtto.DataOraResoCauzione = new DateTime(1899, 12, 31);
+                VenditaInAtto.OperatoreResoCauzione = new Operatore() { ID = 0 };
+
+                Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(VenditaInAtto);
+                AggiornaInfoCauzione();
+                VenditaEffettuata?.Invoke(this, new VenditaEventArgs() { Vendita = VenditaInAtto });
+            }
+        }
+
+        private void resoCauzioneToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (VenditaInAtto == null || !VenditaInAtto.HaCauzioneAttiva)
+            {
+                MessageBox.Show(this, "Nessuna cauzione attiva da rendere.", "Reso cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            string msg = string.Format("Confermi il reso della cauzione di € {0:N2} ?", VenditaInAtto.ImportoCauzione);
+            if (MessageBox.Show(this, msg, "Reso cauzione", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+
+            VenditaInAtto.DataOraResoCauzione = DateTime.Now;
+            VenditaInAtto.OperatoreResoCauzione = Program.OperatoreAttivo ?? new Operatore() { ID = 0 };
+            Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(VenditaInAtto);
+            AggiornaInfoCauzione();
+            VenditaEffettuata?.Invoke(this, new VenditaEventArgs() { Vendita = VenditaInAtto });
         }
 
         private void ImportiVendita1_RichiamaConvenzione(object sender, EventArgs e)

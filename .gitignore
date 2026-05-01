@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# External installers (out of repo scope)
+SetupGemBoxBundle21.msi
+VisualBasicPowerPacks3Setup.exe

@@ -38,6 +38,8 @@
             this.cboConvenzioni = new System.Windows.Forms.ComboBox();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
+            this.lblTipoStampa = new System.Windows.Forms.Label();
+            this.button3 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgOds)).BeginInit();
             this.SuspendLayout();
             // 
@@ -54,7 +56,7 @@
             // 
             // btnArrivi
             // 
-            this.btnArrivi.Location = new System.Drawing.Point(170, 14);
+            this.btnArrivi.Location = new System.Drawing.Point(287, 14);
             this.btnArrivi.Name = "btnArrivi";
             this.btnArrivi.Size = new System.Drawing.Size(80, 29);
             this.btnArrivi.TabIndex = 1;
@@ -74,7 +76,7 @@
             // 
             // btnPresenti
             // 
-            this.btnPresenti.Location = new System.Drawing.Point(256, 14);
+            this.btnPresenti.Location = new System.Drawing.Point(373, 14);
             this.btnPresenti.Name = "btnPresenti";
             this.btnPresenti.Size = new System.Drawing.Size(80, 29);
             this.btnPresenti.TabIndex = 3;
@@ -84,7 +86,7 @@
             // 
             // btnPartenze
             // 
-            this.btnPartenze.Location = new System.Drawing.Point(342, 14);
+            this.btnPartenze.Location = new System.Drawing.Point(459, 14);
             this.btnPartenze.Name = "btnPartenze";
             this.btnPartenze.Size = new System.Drawing.Size(80, 29);
             this.btnPartenze.TabIndex = 4;
@@ -147,11 +149,33 @@
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
+            // lblTipoStampa
+            // 
+            this.lblTipoStampa.AutoSize = true;
+            this.lblTipoStampa.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTipoStampa.Location = new System.Drawing.Point(170, 14);
+            this.lblTipoStampa.Name = "lblTipoStampa";
+            this.lblTipoStampa.Size = new System.Drawing.Size(21, 20);
+            this.lblTipoStampa.TabIndex = 23;
+            this.lblTipoStampa.Text = "...";
+            // 
+            // button3
+            // 
+            this.button3.Location = new System.Drawing.Point(545, 14);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(80, 29);
+            this.button3.TabIndex = 24;
+            this.button3.Text = "Scadenze";
+            this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
             // OrdiniDiServizio
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(786, 460);
+            this.Controls.Add(this.button3);
+            this.Controls.Add(this.lblTipoStampa);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.cboConvenzioni);
@@ -167,6 +191,7 @@
             this.Load += new System.EventHandler(this.OrdiniDiServizio_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgOds)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -182,5 +207,7 @@
         private System.Windows.Forms.ComboBox cboConvenzioni;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Label lblTipoStampa;
+        private System.Windows.Forms.Button button3;
     }
 }

@@ -83,13 +83,6 @@
     <NoWin32Manifest>true</NoWin32Manifest>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DevExpress.Data.Desktop.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
-    <Reference Include="DevExpress.Data.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="DevExpress.Printing.v21.1.Core, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
-    <Reference Include="DevExpress.Utils.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="DevExpress.Xpo.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="DevExpress.XtraBars.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="DevExpress.XtraEditors.v21.1, Version=21.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="FastMember, Version=1.5.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\FastMember.1.5.0\lib\net461\FastMember.dll</HintPath>
     </Reference>
@@ -183,6 +176,12 @@
     </Compile>
     <Compile Include="Forms\InputDataSingola.Designer.cs">
       <DependentUpon>InputDataSingola.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\InputCauzione.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InputCauzione.Designer.cs">
+      <DependentUpon>InputCauzione.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\ListaIncassi.cs">
       <SubType>Form</SubType>
@@ -355,35 +354,6 @@
     <Compile Include="Ods\OrdiniDiServizio.Designer.cs">
       <DependentUpon>OrdiniDiServizio.cs</DependentUpon>
     </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Bagnini.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Bagnini.Designer.cs">
-      <DependentUpon>Anagrafiche_Bagnini.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Convenzioni.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Convenzioni.Designer.cs">
-      <DependentUpon>Anagrafiche_Convenzioni.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Nominativi.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Nominativi.Designer.cs">
-      <DependentUpon>Anagrafiche_Nominativi.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Operatori.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_Operatori.Designer.cs">
-      <DependentUpon>Anagrafiche_Operatori.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_OperatoriPuntoVendita.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_OperatoriPuntoVendita.Designer.cs">
-      <DependentUpon>Anagrafiche_OperatoriPuntoVendita.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PostiAbbinatiConvenzione.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PostiAbbinatiConvenzione.Designer.cs">
-      <DependentUpon>Anagrafiche_PostiAbbinatiConvenzione.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PuntiVendita.cs" />
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\Anagrafiche_PuntiVendita.Designer.cs">
-      <DependentUpon>Anagrafiche_PuntiVendita.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ORMDRBeach\ORMDRBeachCode\ConnectionHelper.cs" />
     <Compile Include="ParametriGlobali.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -489,6 +459,9 @@
     <EmbeddedResource Include="Forms\InputDataSingola.resx">
       <DependentUpon>InputDataSingola.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\InputCauzione.resx">
+      <DependentUpon>InputCauzione.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\ListaIncassi.resx">
       <DependentUpon>ListaIncassi.cs</DependentUpon>
     </EmbeddedResource>
@@ -573,7 +546,6 @@
     <EmbeddedResource Include="Ods\OrdiniDiServizio.resx">
       <DependentUpon>OrdiniDiServizio.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -589,10 +561,6 @@
     </EmbeddedResource>
     <None Include="app.config" />
     <None Include="DR-Beach_TemporaryKey.pfx" />
-    <None Include="ORMDRBeach\ORMDRBeach.xpo" />
-    <None Include="ORMDRBeach\ORMDRBeach.xpo.diagram">
-      <DependentUpon>ORMDRBeach.xpo</DependentUpon>
-    </None>
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
