@@ -539,21 +539,8 @@ namespace Cassa.Forms
                     
                     
                     
-                    if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "default")
-                    {
-                        Cassa.Forms.Default.EditVendita formInformazioni = new Cassa.Forms.Default.EditVendita();
-                        //EditVendita formInformazioni = new EditVendita();
-                        formInformazioni.VenditaInAtto = v;
-                        formInformazioni.TipoOperazione = "Edit";
-                        formInformazioni.Owner = this;
-                        formInformazioni.VenditaEffettuata += FrmVenditaEffettuata;
-                        formInformazioni.OpenVendita += Frm_OpenVendita;
-                        formInformazioni.Show();
-                    }
-                    if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "lp")
                     {
                         Cassa.Forms.Pers.EditVendita formInformazioni = new Cassa.Forms.Pers.EditVendita();
-                        //EditVendita formInformazioni = new EditVendita();
                         formInformazioni.VenditaInAtto = v;
                         formInformazioni.TipoOperazione = "Edit";
                         formInformazioni.Owner = this;
@@ -669,9 +656,8 @@ namespace Cassa.Forms
 
                 Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(nuovaVendita);
 
-                if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "default")
                 {
-                    Cassa.Forms.Default.EditVendita frm = new Cassa.Forms.Default.EditVendita();
+                    Cassa.Forms.Pers.EditVendita frm = new Cassa.Forms.Pers.EditVendita();
                     frm.Dal = dtaDal.Value;
                     frm.Al = DataFinePeriodo;
                     frm.VenditaEffettuata += FrmVenditaEffettuata;
@@ -695,34 +681,6 @@ namespace Cassa.Forms
                     frm.Owner = this;
                     frm.AzzeraVoucher += Frm_AzzeraVoucher;
                     frm.Show();
-                }
-                if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "lp")
-                {
-                    EditVendita frm = new Cassa.Forms.Pers.EditVendita();
-                    frm.Dal = dtaDal.Value;
-                    frm.Al = DataFinePeriodo;
-                    frm.VenditaEffettuata += FrmVenditaEffettuata;
-                    frm.OpenVendita += Frm_OpenVendita;
-                    if (ConvenzioneAttiva != null)
-                        frm.ConvenzioneDaImpostare = ConvenzioneAttiva;
-                    frm.TipoOperazione = "New";
-                    if (frm.Dal.Date == DateTime.Today.Date) frm.TipoIncasso = "saldo";
-                    if (nuovaVendita.TotaleNetto <= 200) frm.TipoIncasso = "saldo";
-                    frm.VenditaInAtto = nuovaVendita;
-                    if (posto.PacchettoPredefinito.ID != 0)
-                    {
-                        frm.AddProdottoCompleto(nuovaVendita, posto, nuovaVendita.Dal, nuovaVendita.Al);
-                        if (Program.VoucherImpostato != "")
-                        {
-                            Program.ProxyProgramma.RepositoryAttivo.RepoIncassi.SetImportoAZaroPerVoucher(nuovaVendita);
-                            nuovaVendita = Program.ClassePerOccupazione.GetSingolaVendita(nuovaVendita.ID);
-                            frm.VenditaInAtto = nuovaVendita;
-                        }
-                    }
-                    frm.Owner = this;
-                    frm.AzzeraVoucher += Frm_AzzeraVoucher;
-                    frm.Show();
-
                 }
                 #endregion
             }
@@ -1169,21 +1127,8 @@ namespace Cassa.Forms
 
         private void Frm_VenditaSelezionata(object sender, CercaVendite.RicercaEventArgs e)
         {
-            if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "default")
-            {
-                Cassa.Forms.Default.EditVendita formInformazioni = new Cassa.Forms.Default.EditVendita();
-                //EditVendita formInformazioni = new EditVendita();
-                formInformazioni.VenditaInAtto = e.Vendita;
-                formInformazioni.TipoOperazione = "Edit";
-                formInformazioni.Owner = this;
-                formInformazioni.VenditaEffettuata += FrmVenditaEffettuata;
-                formInformazioni.OpenVendita += Frm_OpenVendita;
-                formInformazioni.Show();
-            }
-            if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "lp")
             {
                 Cassa.Forms.Pers.EditVendita formInformazioni = new Cassa.Forms.Pers.EditVendita();
-                //EditVendita formInformazioni = new EditVendita();
                 formInformazioni.VenditaInAtto = e.Vendita;
                 formInformazioni.TipoOperazione = "Edit";
                 formInformazioni.Owner = this;

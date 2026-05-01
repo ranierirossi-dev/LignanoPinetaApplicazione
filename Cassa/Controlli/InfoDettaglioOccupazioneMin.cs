@@ -108,24 +108,6 @@ namespace Cassa
 
         private void LanciaRichiediProdotto()
         {
-            if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "default")
-            {
-                Cassa.Forms.Default.RichiestaServizio frm = new Cassa.Forms.Default.RichiestaServizio();
-                try
-                {
-                    frm.Al = Dettaglio.Vendita.Al;
-                    frm.Dal = Dettaglio.Vendita.Dal;
-
-                }
-                catch (Exception)
-                {
-                }
-                frm.VenditaDaIncludere = Dettaglio.Vendita;
-                frm.DettaglioInAtto = Dettaglio;
-                frm.DettaglioSelezionato += Frm_DettaglioSelezionatoDefault;
-                frm.ShowDialog();
-            }
-            if (ParametriGlobali.FinestraRichiestaServizio.ToLower() == "lp")
             {
                 RichiestaServizio frm = new RichiestaServizio();
                 try
@@ -178,10 +160,6 @@ namespace Cassa
         void Frm_DettaglioSelezionato(object sender, Cassa.Eventi.DettaglioEventArgs e)
         {
             DettaglioModificato?.Invoke(this, new DettaglioEventArgs() { NuovoDettaglio = e.Dettaglio, VecchioDettaglio=OriginalDetail });
-        }
-        void Frm_DettaglioSelezionatoDefault(object sender, Cassa.Eventi.DettaglioEventArgs e)
-        {
-            DettaglioModificato?.Invoke(this, new DettaglioEventArgs() { NuovoDettaglio = e.Dettaglio, VecchioDettaglio = OriginalDetail });
         }
 
         private void LblImporto_DoubleClick(object sender, EventArgs e)

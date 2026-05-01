@@ -135,23 +135,12 @@
     <Compile Include="EstensioneOggetto.cs" />
     <Compile Include="EstensioniString.cs" />
     <Compile Include="EventiComuni.cs" />
+    <Compile Include="LogErrore.cs" />
     <Compile Include="Forms\CercaVendite.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\CercaVendite.Designer.cs">
       <DependentUpon>CercaVendite.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Default\EditVendita.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Default\EditVendita.designer.cs">
-      <DependentUpon>EditVendita.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Default\RichiestaServizio.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Default\RichiestaServizio.Designer.cs">
-      <DependentUpon>RichiestaServizio.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\EditIncasso.cs">
       <SubType>Form</SubType>
@@ -262,18 +251,6 @@
     </Compile>
     <Compile Include="Forms\Statistiche.Designer.cs">
       <DependentUpon>Statistiche.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Default\RichiestaAccessorio.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Default\RichiestaAccessorio.Designer.cs">
-      <DependentUpon>RichiestaAccessorio.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Default\RichiestaExtra.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Default\RichiestaExtra.Designer.cs">
-      <DependentUpon>RichiestaExtra.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\ListaDaFatturare.cs">
       <SubType>Form</SubType>
@@ -441,12 +418,6 @@
     <EmbeddedResource Include="Forms\CercaVendite.resx">
       <DependentUpon>CercaVendite.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Default\EditVendita.resx">
-      <DependentUpon>EditVendita.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Default\RichiestaServizio.resx">
-      <DependentUpon>RichiestaServizio.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\EditIncasso.resx">
       <DependentUpon>EditIncasso.cs</DependentUpon>
     </EmbeddedResource>
@@ -500,12 +471,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Statistiche.resx">
       <DependentUpon>Statistiche.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Default\RichiestaAccessorio.resx">
-      <DependentUpon>RichiestaAccessorio.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Default\RichiestaExtra.resx">
-      <DependentUpon>RichiestaExtra.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\ListaDaFatturare.resx">
       <DependentUpon>ListaDaFatturare.cs</DependentUpon>

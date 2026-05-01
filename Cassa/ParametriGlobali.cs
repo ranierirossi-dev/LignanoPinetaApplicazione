@@ -10,9 +10,6 @@ namespace Cassa
 {
     public static class ParametriGlobali
     {
-        public static string FinestraRichiestaServizio;
-
-
         public static Color ColoreLibero = Color.LightGreen;
         public static Color ColoreOccupato = Color.LightGray;
         public static Color ColorePagato = Color.LightGreen;

@@ -21,7 +21,6 @@ namespace Configurazione
         public string UfficioInsegna { get; set; }
         public bool RichiediPrenotazioneAnnoSuccessivo { get; set; }
         public int NumeroGiorniPerRichiestaAnnoSuccessivo { get; set; }
-        public string FinestraRichiestaServizio { get; set; }
         public int StampaBolletta { get; set; }
     }
 }

@@ -26,6 +26,10 @@ namespace Cassa
             Program.VoucherImpostato = "";
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            Application.ThreadException += (s, e) => LogErrore.Salva(e.Exception, "UI ThreadException");
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => LogErrore.Salva(e.ExceptionObject as Exception, "AppDomain UnhandledException (terminating=" + e.IsTerminating + ")");
+
             try
             {
                 ExistsConfigFile();
@@ -37,8 +41,7 @@ namespace Cassa
             }
             catch (Exception ex)
             {
-                //Server frm = new Server();
-                //frm.ShowDialog();
+                LogErrore.Salva(ex, "Program.Main: bootstrap fallito");
                 MessageBox.Show(ex.Message);
                 MessageBox.Show("Apri il file di configurazione Config.json e verifica i parametri...", "RR Spiaggia", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -156,12 +159,6 @@ namespace Cassa
         {
             List<Parametro> par = Program.ProxyProgramma.RepositoryAttivo.RepoAna.GetParametri();
             Parametro p;
-
-            p = par.Find(x => x.Nome.ToLower() == "finestrarichiestaservizio");
-            if (p != null)
-            { ParametriGlobali.FinestraRichiestaServizio = p.Valore_Testo; }
-            else
-            { ParametriGlobali.FinestraRichiestaServizio = "default"; }
 
             p = par.Find(x => x.Nome.ToLower() == "colorelibero"); if (p != null) ParametriGlobali.ColoreLibero = ColorFromString(p.Valore_Testo);
             p = par.Find(x => x.Nome.ToLower() == "coloreoccupato"); if (p != null) ParametriGlobali.ColoreOccupato = ColorFromString(p.Valore_Testo);

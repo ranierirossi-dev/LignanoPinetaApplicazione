@@ -52,32 +52,37 @@ namespace Cassa.Forms.Pers
         private Vendita mVendita;
         public Vendita VenditaInAtto
         {
-            get
-            {
-                return mVendita;
-            }
+            get { return mVendita; }
             set
             {
                 mVendita = value;
-
-                if (primaAssegnazione)
-                {
-                    SaveDebitoInAperturaPratica = mVendita.TotaleDaPagare;
-                    SaveDebitoInChiusuraPratica = SaveDebitoInAperturaPratica;
-                    primaAssegnazione = false;
-                }
-
-
-                if (mVendita == null) return;
-                if (mVendita.DataSourceDettagli == null) return;
-
-                dataRepeater1.DataSource = VenditaInAtto.DataSourceDettagli;
-                dataRepeaterIncassi.DataSource = VenditaInAtto.Incassi;
-                importiVendita1.Vendita = VenditaInAtto;
-                infoNominativo1.NominativoCliente = value.NominativoCliente;
-                txtNote.Text = value.Annotazioni;
-                dtaOpzione.Value = value.DataScadenzaPreventivo;
+                MostraVendita();
             }
+        }
+
+        /// <summary>
+        /// Popola la UI con i dati di mVendita.
+        /// Chiamabile dopo modifiche (cauzione, cambio convenzione, save) senza dover riassegnare VenditaInAtto.
+        /// </summary>
+        private void MostraVendita()
+        {
+            if (mVendita == null) return;
+
+            if (primaAssegnazione)
+            {
+                SaveDebitoInAperturaPratica = mVendita.TotaleDaPagare;
+                SaveDebitoInChiusuraPratica = SaveDebitoInAperturaPratica;
+                primaAssegnazione = false;
+            }
+
+            if (mVendita.DataSourceDettagli == null) return;
+
+            dataRepeater1.DataSource = mVendita.DataSourceDettagli;
+            dataRepeaterIncassi.DataSource = mVendita.Incassi;
+            importiVendita1.Vendita = mVendita;
+            infoNominativo1.NominativoCliente = mVendita.NominativoCliente;
+            txtNote.Text = mVendita.Annotazioni;
+            dtaOpzione.Value = mVendita.DataScadenzaPreventivo;
         }
         public Vendita VenditaOriginale { get; set; }
 
@@ -136,9 +141,9 @@ namespace Cassa.Forms.Pers
                     cboRicaricaDoccia.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == valore.ToLower()));
 
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-
+                    LogErrore.Salva(ex, "EditVendita.Load: caricamento cboRicaricaDoccia per sigla='" + valore + "'");
                 }
             }
 
@@ -160,9 +165,9 @@ namespace Cassa.Forms.Pers
                 {
                     cboFashion.Items.Add(Program.ProxyProgramma.Pacchetti.Find(x => x.Sigla.ToLower() == valore.ToLower()));
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-
+                    LogErrore.Salva(ex, "EditVendita.Load: caricamento cboFashion per sigla='" + valore + "'");
                 }
             }
             cboFashion.DisplayMember = "Descrizione";
@@ -173,10 +178,9 @@ namespace Cassa.Forms.Pers
             {
                 VenditaOriginale = Program.ClassePerOccupazione.GetSingolaVendita(VenditaInAtto.ID);
             }
-
-            catch (Exception)
+            catch (Exception ex)
             {
-
+                LogErrore.Salva(ex, "EditVendita.Load: GetSingolaVendita ID=" + (VenditaInAtto != null ? VenditaInAtto.ID.ToString() : "null"));
             }
             LayoutFinestra();
             AggiornaInfoCauzione();
@@ -1135,13 +1139,6 @@ namespace Cassa.Forms.Pers
 
         private void dataRepeater1_Validating(object sender, CancelEventArgs e)
         {
-            try
-            {
-
-            }
-            catch (Exception)
-            {
-            }
         }
 
         private void AddExtraAccessorio(Vendita v, string siglaPacchetto, string siglaPosizione)
@@ -1608,14 +1605,16 @@ namespace Cassa.Forms.Pers
             {
                 document.Print(Program.configFile.StampanteBolletta);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LogErrore.Salva(ex, "EditVendita: stampa su '" + Program.configFile.StampanteBolletta + "' fallita, fallback su stampante default");
                 try
                 {
                     document.Print();
                 }
-                catch (Exception)
+                catch (Exception ex2)
                 {
+                    LogErrore.Salva(ex2, "EditVendita: anche fallback stampante default fallito");
                     MessageBox.Show("Non sono riuscito a stampare, verifica le stampanti !");
                 }
             }
