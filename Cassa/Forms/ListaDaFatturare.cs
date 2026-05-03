@@ -52,7 +52,6 @@ namespace Cassa.Forms
             dtaData.ValueChanged += DtaData_ValueChanged;
             chkFiltraData.CheckedChanged += ChkFiltraData_CheckedChanged;
 
-            dgLista.SelectionChanged += DgLista_SelectionChanged;
             dgLista.CellValueChanged += DgLista_CellValueChanged;
 
 
@@ -94,12 +93,6 @@ namespace Cassa.Forms
                 default:
                     break;
             }
-            string b = "";
-        }
-
-        private void DgLista_SelectionChanged(object sender, EventArgs e)
-        {
-            string a = "";
         }
 
         private void ChkFiltraData_CheckedChanged(object sender, EventArgs e)
@@ -192,23 +185,23 @@ namespace Cassa.Forms
 
             return;
 
-            SpreadsheetInfo.SetLicense("EGHB-DSLE-P0K9-AV5L");
-            var saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "XLS files (*.xls)|*.xls|XLT files (*.xlt)|*.xlt|XLSX files (*.xlsx)|*.xlsx|XLSM files (*.xlsm)|*.xlsm|XLTX (*.xltx)|*.xltx|XLTM (*.xltm)|*.xltm|ODS (*.ods)|*.ods|OTS (*.ots)|*.ots|CSV (*.csv)|*.csv|TSV (*.tsv)|*.tsv|HTML (*.html)|*.html|MHTML (.mhtml)|*.mhtml|PDF (*.pdf)|*.pdf|XPS (*.xps)|*.xps|BMP (*.bmp)|*.bmp|GIF (*.gif)|*.gif|JPEG (*.jpg)|*.jpg|PNG (*.png)|*.png|TIFF (*.tif)|*.tif|WMP (*.wdp)|*.wdp";
-            saveFileDialog.FilterIndex = 3;
+            //SpreadsheetInfo.SetLicense("EGHB-DSLE-P0K9-AV5L");
+            //var saveFileDialog = new SaveFileDialog();
+            //saveFileDialog.Filter = "XLS files (*.xls)|*.xls|XLT files (*.xlt)|*.xlt|XLSX files (*.xlsx)|*.xlsx|XLSM files (*.xlsm)|*.xlsm|XLTX (*.xltx)|*.xltx|XLTM (*.xltm)|*.xltm|ODS (*.ods)|*.ods|OTS (*.ots)|*.ots|CSV (*.csv)|*.csv|TSV (*.tsv)|*.tsv|HTML (*.html)|*.html|MHTML (.mhtml)|*.mhtml|PDF (*.pdf)|*.pdf|XPS (*.xps)|*.xps|BMP (*.bmp)|*.bmp|GIF (*.gif)|*.gif|JPEG (*.jpg)|*.jpg|PNG (*.png)|*.png|TIFF (*.tif)|*.tif|WMP (*.wdp)|*.wdp";
+            //saveFileDialog.FilterIndex = 3;
 
-            if (saveFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                var workbook = new ExcelFile();
-                var worksheet = workbook.Worksheets.Add("Lista da fatturare");
+            //if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            //{
+            //    var workbook = new ExcelFile();
+            //    var worksheet = workbook.Worksheets.Add("Lista da fatturare");
 
 
-                // From DataGridView to ExcelFile.
-                DataGridViewConverter.ImportFromDataGridView(worksheet, this.dgLista, new ImportFromDataGridViewOptions() { ColumnHeaders = true });
+            //    // From DataGridView to ExcelFile.
+            //    DataGridViewConverter.ImportFromDataGridView(worksheet, this.dgLista, new ImportFromDataGridViewOptions() { ColumnHeaders = true });
                 
-                worksheet.Columns[dgLista.Columns["Tariffa"].Index].Cells.Style.NumberFormat = "0.00";
-                workbook.Save(saveFileDialog.FileName);
-            }
+            //    worksheet.Columns[dgLista.Columns["Tariffa"].Index].Cells.Style.NumberFormat = "0.00";
+            //    workbook.Save(saveFileDialog.FileName);
+            //}
 
         }
 

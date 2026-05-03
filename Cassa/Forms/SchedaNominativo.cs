@@ -99,13 +99,32 @@ namespace Cassa.Forms
 
         private void BtnSaveClick(object sender, EventArgs e)
         {
-            if (Nominativo.ID == 1 || Nominativo.ID == 0)
+            Nominativo n = this.Nominativo;
+            bool isNuovo = (n.ID == 1 || n.ID == 0);
+
+            if (!string.IsNullOrWhiteSpace(n.Email1))
             {
-                NewNominativo?.Invoke(this, new ModifiedEventArgs() { Nominativo = this.Nominativo });
+                Nominativo esistente = Program.ProxyProgramma.RepositoryAttivo.RepoAna.GetNominativoByEmail(n.Email1);
+                if (esistente != null && esistente.ID != n.ID)
+                {
+                    MessageBox.Show(this,
+                        string.Format("L'email '{0}' è già utilizzata da {1} {2} (id={3}).\r\nNon è possibile salvare il nominativo con la stessa email.",
+                                      n.Email1.Trim(), esistente.Cognome, esistente.Nome, esistente.ID),
+                        "Email duplicata",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtEmail1.Focus();
+                    txtEmail1.SelectAll();
+                    return;
+                }
+            }
+
+            if (isNuovo)
+            {
+                NewNominativo?.Invoke(this, new ModifiedEventArgs() { Nominativo = n });
             }
             else
             {
-                UpdNominativo?.Invoke(this, new ModifiedEventArgs() { Nominativo = this.Nominativo });
+                UpdNominativo?.Invoke(this, new ModifiedEventArgs() { Nominativo = n });
             }
             Close();
         }

@@ -223,28 +223,19 @@ namespace Cassa.Forms.Pers
 
         private void cauzioneToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (VenditaInAtto == null || VenditaInAtto.ID == 0)
-            {
-                MessageBox.Show(this, "Salvare la vendita prima di registrare una cauzione.", "Cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            if (VenditaInAtto.HaCauzioneAttiva)
-            {
-                MessageBox.Show(this, "Esiste già una cauzione attiva su questa vendita. Effettuare prima il reso.", "Cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
             using (var frm = new InputCauzione(0m, "Registra cauzione"))
             {
                 if (frm.ShowDialog(this) != DialogResult.OK) return;
 
-                VenditaInAtto.ImportoCauzione = frm.Importo;
-                VenditaInAtto.DataOraCauzione = DateTime.Now;
-                VenditaInAtto.OperatoreCauzione = Program.OperatoreAttivo ?? new Operatore() { ID = 0 };
-                VenditaInAtto.DataOraResoCauzione = new DateTime(1899, 12, 31);
-                VenditaInAtto.OperatoreResoCauzione = new Operatore() { ID = 0 };
+                string err;
+                if (!Program.VenditaService.RegistraCauzione(VenditaInAtto, frm.Importo, Program.OperatoreAttivo, out err))
+                {
+                    MessageBox.Show(this, err, "Cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
 
-                Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(VenditaInAtto);
+                Stampa.StampaBolletta.StampaCauzione(VenditaInAtto, frm.Importo);
+
                 AggiornaInfoCauzione();
                 VenditaEffettuata?.Invoke(this, new VenditaEventArgs() { Vendita = VenditaInAtto });
             }
@@ -260,9 +251,13 @@ namespace Cassa.Forms.Pers
             string msg = string.Format("Confermi il reso della cauzione di € {0:N2} ?", VenditaInAtto.ImportoCauzione);
             if (MessageBox.Show(this, msg, "Reso cauzione", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
 
-            VenditaInAtto.DataOraResoCauzione = DateTime.Now;
-            VenditaInAtto.OperatoreResoCauzione = Program.OperatoreAttivo ?? new Operatore() { ID = 0 };
-            Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(VenditaInAtto);
+            string err;
+            if (!Program.VenditaService.ResoCauzione(VenditaInAtto, Program.OperatoreAttivo, out err))
+            {
+                MessageBox.Show(this, err, "Reso cauzione", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             AggiornaInfoCauzione();
             VenditaEffettuata?.Invoke(this, new VenditaEventArgs() { Vendita = VenditaInAtto });
         }
@@ -277,8 +272,12 @@ namespace Cassa.Forms.Pers
 
         private void Frm_ConvenzioneSelezionata(object sender, SelezionaConvenzione.SelectedEventArgs e)
         {
-            VenditaInAtto.ConvenzioneOperatoreTuristico = e.Convenzione;
-            Program.ProxyProgramma.RepositoryAttivo.RepoOccupazione.Save(VenditaInAtto);
+            string err;
+            if (!Program.VenditaService.AssociaConvenzione(VenditaInAtto, e.Convenzione, out err))
+            {
+                MessageBox.Show(this, err, "Convenzione", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             importiVendita1.Vendita = VenditaInAtto;
             VenditaEffettuata?.Invoke(this, new VenditaEventArgs() { Vendita = VenditaInAtto });
         }
@@ -910,10 +909,6 @@ namespace Cassa.Forms.Pers
             /// elaborazione del resell
             /// se era un resell allora riprendo il dettagli vendita con le date come da dettaglio passato
             /// 
-            if (e.Dettaglio.Pacchetto.Sigla.ToLower() == "resell")
-            {
-                var a = 1;
-            }
 
             ElaboraTariffa();
 

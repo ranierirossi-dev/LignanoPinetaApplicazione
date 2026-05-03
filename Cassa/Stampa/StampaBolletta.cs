@@ -510,6 +510,90 @@ namespace Cassa.Stampa
             #endregion
         }
 
+        public static void StampaCauzione(Vendita vendita, decimal importoCauzione)
+        {
+            ComponentInfo.SetLicense("DEFR-0NDE-HT7P-JZE5");
+
+            string modelName = "saldo.docx";
+            Program.VerificaEsistenzaTemplate(Path.Combine(ParametriGlobali.PathTemplates, modelName));
+            var document = DocumentModel.Load(Path.Combine(ParametriGlobali.PathTemplates, modelName));
+
+            string oggi = DateTime.Today.ToShortDateString();
+            string nominativo = vendita.NominativoCliente.NominativoCompleto;
+            string indirizzo = vendita.NominativoCliente.Indirizzo;
+            string email = vendita.NominativoCliente.Email1;
+            string localitacompleta = vendita.NominativoCliente.LocalitaCompleta;
+            string titoloUfficio = "BAGNO " + Program.SettoreAttivo.Descrizione.Substring(0, 1);
+            string settore = "BANDIERA " + Program.SettoreAttivo.Descrizione.Substring(2);
+            string anno = DateTime.Today.Year.ToString();
+            string IdPrenotazione = vendita.ID.ToString();
+            string progressivo = "CAU-" + vendita.ID.ToString();
+
+            string descrizioneCauzione = string.Format("CAUZIONE DI € {0:N2}", importoCauzione);
+
+            try
+            {
+                Table[] tables = document.GetChildElements(true, ElementType.Table).Cast<Table>().ToArray();
+                Table detailTable = tables[0];
+                detailTable.Rows[0].Cells[0].Blocks.Cast<Paragraph>(0).Content.LoadText("");
+                detailTable.Rows[0].Cells[1].Blocks.Cast<Paragraph>(0).Content.LoadText(descrizioneCauzione);
+                try
+                {
+                    detailTable.Rows[0].Cells[3].Blocks.Cast<Paragraph>(0).Content.LoadText("");
+                    detailTable.Rows[0].Cells[4].Blocks.Cast<Paragraph>(0).Content.LoadText(descrizioneCauzione);
+                }
+                catch (Exception) { }
+            }
+            catch (Exception) { }
+
+            var elencoCampi = new List<Tuple<string, string>>
+            {
+                new Tuple<string, string>("nominativo", nominativo),
+                new Tuple<string, string>("ind", indirizzo),
+                new Tuple<string, string>("email", email),
+                new Tuple<string, string>("loc", localitacompleta),
+                new Tuple<string, string>("ufficio", titoloUfficio),
+                new Tuple<string, string>("oggi", oggi),
+                new Tuple<string, string>("settore", settore),
+                new Tuple<string, string>("prg", progressivo),
+                new Tuple<string, string>("prgdoc", IdPrenotazione),
+                new Tuple<string, string>("anno", anno),
+                new Tuple<string, string>("ID", IdPrenotazione),
+                new Tuple<string, string>("giorno3", oggi),
+                new Tuple<string, string>("giorno4", oggi),
+                new Tuple<string, string>("importo", string.Format("{0:n}", importoCauzione)),
+                new Tuple<string, string>("caparra", string.Format("{0:n}", 0)),
+                new Tuple<string, string>("dasaldare", string.Format("{0:n}", 0)),
+                new Tuple<string, string>("saldo", string.Format("{0:n}", importoCauzione)),
+                new Tuple<string, string>("corrispettivo", string.Format("{0:n}", importoCauzione)),
+                new Tuple<string, string>("caparre", string.Format("{0:n}", 0)),
+            };
+
+            foreach (Tuple<string, string> tupla in elencoCampi)
+            {
+                document.Content.Replace("[" + tupla.Item1 + "]", tupla.Item2);
+            }
+
+            try
+            {
+                if (Program.configFile.StampaBolletta == 1)
+                {
+                    document.Print(Program.configFile.StampanteBolletta);
+                }
+            }
+            catch (Exception)
+            {
+                try
+                {
+                    document.Print();
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Non sono riuscito a stampare, verifica le stampanti !");
+                }
+            }
+        }
+
         public static void StampaScontrinoInternet(int idvendita)
         {
             #region scontrino

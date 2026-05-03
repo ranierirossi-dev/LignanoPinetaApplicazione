@@ -395,10 +395,6 @@ namespace Cassa
                         {
                             Vendita v = postoInterno.Posto.VenditaAssegnata;
 
-                            if (v.ID == 186445)
-                            {
-                                int a = 0;
-                            }
                             if (v.TotaleDaPagare == 0 && v.TotaleIncassi==0 && v.TotaleNetto==0)
                             {
                                 Graph.FillRectangles(new SolidBrush(ColorePagato), new RectangleF[] { postoInterno.Rectangle });

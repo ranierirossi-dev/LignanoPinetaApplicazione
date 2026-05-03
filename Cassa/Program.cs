@@ -36,6 +36,7 @@ namespace Cassa
                 SqlConnectionStringBuilder sb = new SqlConnectionStringBuilder(configFile.ConnectionString);
                 ProxyProgramma = new Repository.Proxy.ProxyArchivi(sb.DataSource, sb.InitialCatalog, sb.UserID, sb.Password);
                 ClassePerOccupazione = new ClasseOccupazione(sb.DataSource, sb.InitialCatalog, sb.UserID, sb.Password);
+                VenditaService = new Cassa.Servizi.VenditaService(ProxyProgramma);
                 InputData = new InputDataSingola();
                 LeggiParametri();
             }
@@ -214,8 +215,9 @@ namespace Cassa
         static public PuntoVendita PuntoVenditaSelezionato { get; set; }
         static public Operatore OperatoreAttivo { get; set; }
         static public Listino ListinoInUso { get; set; }
-        static public Repository.Proxy.ProxyArchivi ProxyProgramma; 
+        static public Repository.Proxy.ProxyArchivi ProxyProgramma;
         static public ClasseOccupazione ClassePerOccupazione;
+        static public Cassa.Servizi.VenditaService VenditaService;
         static public Settore SettoreAttivo { get; set; }
         static public Configurazione.Configurazione configFile { get; set; }
     }

@@ -116,6 +116,19 @@ namespace Repository.ManagerArchivi
             DataTable dt = conn.GetDataTable("SELECT * FROM ANAGRAFICHE.NOMINATIVI WHERE ANNULLATO=0 AND (COGNOME + ' ' + NOME LIKE @RICERCA + '%') ORDER BY COGNOME, NOME", lp);
             return dt.TransformToList<Nominativo>();
         }
+
+        public Nominativo GetNominativoByEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email)) return null;
+            List<SqlParameter> lp = new List<SqlParameter>();
+            lp.Add(new SqlParameter("EMAIL", email.Trim()));
+            DataTable dt = conn.GetDataTable(
+                "SELECT TOP 1 * FROM ANAGRAFICHE.NOMINATIVI WHERE ANNULLATO=0 AND LTRIM(RTRIM(EMAIL1)) = @EMAIL",
+                lp);
+            if (dt.Rows.Count == 0) return null;
+            List<Nominativo> lst = dt.TransformToList<Nominativo>();
+            return lst.Count > 0 ? lst[0] : null;
+        }
         public List<AbbinamentoPostoConvenzione> GetAbbinamentiConvenzione(Convenzione convenzione)
         {
             string st = "SELECT * FROM ANAGRAFICHE.PostiAbbinatiConvenzione WHERE IDCONVENZIONE = @IDCONVENZIONE;";
@@ -573,6 +586,15 @@ namespace Repository.ManagerArchivi
         {
             try
             {
+                if (!string.IsNullOrWhiteSpace(record.Email1))
+                {
+                    Nominativo esistente = GetNominativoByEmail(record.Email1);
+                    if (esistente != null && esistente.ID != record.ID)
+                    {
+                        throw new NominativoDuplicatoException(esistente.ID, esistente.Cognome, esistente.Nome, record.Email1.Trim());
+                    }
+                }
+
                 string st = "";
                 st += " UPDATE [Anagrafiche].[Nominativi] ";
                 st += " SET TITOLO =             @TITOLO ";
@@ -632,6 +654,7 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("ID", record.ID));
                 if (conn.ExecuteSql(st, lp) == 0)
                     return false;
+                Cassa.Servizi.SergioClient.SyncNominativo(record, "UPDATE", conn);
                 return true;
             }
             catch (Exception)
@@ -827,6 +850,15 @@ namespace Repository.ManagerArchivi
         {
             try
             {
+                if (!string.IsNullOrWhiteSpace(record.Email1))
+                {
+                    Nominativo esistente = GetNominativoByEmail(record.Email1);
+                    if (esistente != null && esistente.ID != record.ID)
+                    {
+                        throw new NominativoDuplicatoException(esistente.ID, esistente.Cognome, esistente.Nome, record.Email1.Trim());
+                    }
+                }
+
                 StringBuilder sb = new StringBuilder();
                 sb.Append("INSERT INTO Anagrafiche.Nominativi (TITOLO, COGNOME, NOME, INDIRIZZO, CAP, LOCALITA, PROVINCIA, STATO, CODICEFISCALE, PARTITAIVA, EMAIL1, EMAIL2, TELEFONO, CELLULARE, FAX, DATANASCITA, LOCALITANASCITA, DATAREGISTRAZIONE, PRIVACY, DATAACCETTAZIONE, DISABILE, FORZEORDINE,DIPENDENTE,RIFDISABILE,RIFFORZEORDINE ) VALUES (@TITOLO, @COGNOME, @NOME, @INDIRIZZO, @CAP, @LOCALITA, @PROVINCIA, @STATO, @CODICEFISCALE, @PARTITAIVA, @EMAIL1, @EMAIL2, @TELEFONO, @CELLULARE, @FAX, @DATANASCITA, @LOCALITANASCITA, @DATAREGISTRAZIONE, @PRIVACY, @DATAACCETTAZIONE,@DISABILE, @FORZEORDINE,@DIPENDENTE,@RIFDISABILE,@RIFFORZEORDINE);");
                 sb.Append(" SELECT SCOPE_IDENTITY() AS NEWID;");
@@ -859,6 +891,7 @@ namespace Repository.ManagerArchivi
                 lp.Add(new SqlParameter("RIFFORZEORDINE", record.RiferimentoForzeOrdine));
 
                 record.ID = (int)(decimal)conn.GetDataTable(sb.ToString(), lp).Rows[0][0];
+                Cassa.Servizi.SergioClient.SyncNominativo(record, "INSERT", conn);
                 return true;
             }
             catch (Exception)
