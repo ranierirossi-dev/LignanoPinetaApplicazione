@@ -10,10 +10,7 @@ namespace Cassa.Servizi
 
         public static string GetLogPath()
         {
-            string dir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "DRBeach",
-                "sergio");
+            string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
             Directory.CreateDirectory(dir);
             return Path.Combine(dir, "sergio_" + DateTime.Now.ToString("yyyyMMdd") + ".log");
         }

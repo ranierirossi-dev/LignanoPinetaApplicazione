@@ -43,8 +43,16 @@ namespace Cassa.Servizi
 
         public static void SyncNominativo(Nominativo n, string operazione, ConnessioneSql connPwd)
         {
-            if (n == null) return;
+            if (n == null)
+            {
+                LogSergio.Scrivi("ENTER op=? n=NULL SKIP");
+                return;
+            }
             string op = string.IsNullOrEmpty(operazione) ? "?" : operazione.ToUpperInvariant();
+            LogSergio.Scrivi("ENTER op=" + op + " id=" + n.ID
+                + " cognome='" + (n.Cognome ?? "") + "'"
+                + " nome='" + (n.Nome ?? "") + "'"
+                + " email1='" + (n.Email1 ?? "") + "'");
 
             string baseUrl = (ConfigurationManager.AppSettings["Sergio:BaseUrl"] ?? "").TrimEnd('/');
             string path    = ConfigurationManager.AppSettings["Sergio:Path"] ?? "/api/addcustomer";
@@ -121,6 +129,11 @@ namespace Cassa.Servizi
             string json = body.ToString(Formatting.None);
             string url = baseUrl + path;
 
+            string jsonLog = MascheraChiave(json, chiave);
+            LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
+                + " POST " + url
+                + " payload=" + Tronca(jsonLog, 1000));
+
             EnsureTls();
 
             try
@@ -137,11 +150,14 @@ namespace Cassa.Servizi
                             int? codice = TryEstraiCodice(respBody);
                             string messaggio = TryEstraiCampo(respBody, "messaggio");
 
+                            LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
+                                + " HTTP " + (int)resp.StatusCode + " " + resp.ReasonPhrase
+                                + " body=" + Tronca(respBody, 500));
+
                             if (!resp.IsSuccessStatusCode)
                             {
                                 LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
-                                    + " HTTP " + (int)resp.StatusCode + " " + resp.ReasonPhrase
-                                    + " body=" + Tronca(respBody, 300));
+                                    + " ESITO=KO_HTTP");
                             }
                             else if (codice == 0)
                             {
@@ -150,23 +166,23 @@ namespace Cassa.Servizi
                                 {
                                     int rows = AggiornaPwdHashSafe(connPwd, n.ID, pwdHashRemoto);
                                     LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
-                                        + " OK (codice=0) PWD aggiornata su " + rows + " righe");
+                                        + " ESITO=OK (codice=0) PWD aggiornata su " + rows + " righe");
                                 }
                                 else
                                 {
                                     LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
-                                        + " OK (codice=0) PWD assente nella risposta");
+                                        + " ESITO=OK (codice=0) PWD assente nella risposta");
                                 }
                             }
                             else if (codice == 1)
                             {
                                 LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
-                                    + " KO credenziali errate (codice=1) messaggio='" + messaggio + "'");
+                                    + " ESITO=KO credenziali errate (codice=1) messaggio='" + messaggio + "'");
                             }
                             else
                             {
                                 LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email
-                                    + " KO codice=" + codice + " messaggio='" + messaggio + "'");
+                                    + " ESITO=KO codice=" + codice + " messaggio='" + messaggio + "'");
                             }
                         }
                     }
@@ -176,6 +192,12 @@ namespace Cassa.Servizi
             {
                 LogSergio.Scrivi(op + " id=" + n.ID + " email=" + email + " ECCEZIONE: " + ex.Message);
             }
+        }
+
+        private static string MascheraChiave(string json, string chiave)
+        {
+            if (string.IsNullOrEmpty(json) || string.IsNullOrEmpty(chiave)) return json;
+            return json.Replace(chiave, "***");
         }
 
         private static int AggiornaPwdHashSafe(ConnessioneSql conn, int id, string pwdHash)
