@@ -1,0 +1,30 @@
+﻿@model InserimentoPrezzi.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+
+<div class="card login-box">
+    <h2>Accesso operatore</h2>
+
+    @if (!string.IsNullOrEmpty((string)ViewBag.Errore))
+    {
+        <div class="alert alert-error">@ViewBag.Errore</div>
+    }
+
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="field">
+            <label>Nominativo</label>
+            @Html.TextBoxFor(m => m.Nominativo, new { autofocus = "autofocus", autocomplete = "username" })
+        </div>
+        <div class="field" style="margin-top:10px">
+            <label>Password</label>
+            @Html.PasswordFor(m => m.Password, new { autocomplete = "current-password" })
+        </div>
+        <div style="margin-top:16px">
+            <button type="submit">Entra</button>
+        </div>
+    }
+</div>

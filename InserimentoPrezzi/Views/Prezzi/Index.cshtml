@@ -1,0 +1,242 @@
+﻿@model InserimentoPrezzi.Models.IndexViewModel
+@{
+    ViewBag.Title = "Inserimento Prezzi";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("it-IT");
+    string[] giorniSettimana = { "Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab" };
+}
+
+<div class="card">
+    <h2>Tariffe per pacchetto</h2>
+
+    <form id="filterForm" method="get" action="@Url.Action("Index", "Prezzi")">
+        <div class="row">
+            <div class="field">
+                <label for="code">Pacchetto</label>
+                <select id="code" name="code">
+                    @foreach (var p in Model.Pacchetti)
+                    {
+                        if (p.Sigla == Model.CodeSelezionato)
+                        {
+                            <option value="@p.Sigla" selected="selected">@p.Display</option>
+                        }
+                        else
+                        {
+                            <option value="@p.Sigla">@p.Display</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="sub">Sub</label>
+                @if (Model.SubDisponibili != null && Model.SubDisponibili.Count > 0)
+                {
+                    <select id="sub" name="sub">
+                        <option value="">(nessuno)</option>
+                        @foreach (var s in Model.SubDisponibili)
+                        {
+                            if (s == Model.SubSelezionato)
+                            {
+                                <option value="@s" selected="selected">@s</option>
+                            }
+                            else
+                            {
+                                <option value="@s">@s</option>
+                            }
+                        }
+                    </select>
+                }
+                else
+                {
+                    <input type="text" id="sub" name="sub" value="@Model.SubSelezionato" />
+                }
+            </div>
+            <button type="submit" class="btn-secondary">Carica</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3 style="margin-top:0">Applica tariffa a più giornate</h3>
+
+    <div class="toolbar">
+        <div class="field">
+            <label>Dal</label>
+            <input type="date" id="bulkDal" value="@(Model.Giornate.Count > 0 ? Model.Giornate[0].Data.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="field">
+            <label>Al</label>
+            <input type="date" id="bulkAl" value="@(Model.Giornate.Count > 0 ? Model.Giornate[Model.Giornate.Count - 1].Data.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="field">
+            <label>Intera (€)</label>
+            <input type="number" step="0.01" id="bulkIntera" />
+        </div>
+        <div class="field">
+            <label>Mezza (€)</label>
+            <input type="number" step="0.01" id="bulkMezza" />
+        </div>
+        <button type="button" id="btnApplicaIntervallo" class="btn-secondary">Applica intervallo</button>
+        <button type="button" id="btnApplicaSelezione" class="btn-secondary">Applica a selezione</button>
+        <button type="button" id="btnSelezionaTutto" class="btn-secondary">Sel. tutto</button>
+        <button type="button" id="btnDeselezionaTutto" class="btn-secondary">Desel.</button>
+    </div>
+    <small style="color:#666">
+        "Applica intervallo" usa Dal/Al; "Applica a selezione" usa le righe spuntate. I valori vuoti non sovrascrivono nulla.
+    </small>
+</div>
+
+<div class="card">
+    <div id="savedMessage"></div>
+
+    <div class="griglia-wrapper">
+        <table class="griglia" id="tabellaGiornate">
+            <thead>
+                <tr>
+                    <th style="width:40px"><input type="checkbox" id="chkAll" /></th>
+                    <th>Data</th>
+                    <th>Intera (€)</th>
+                    <th>Mezza (€)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Giornate.Count; i++)
+                {
+                    var g = Model.Giornate[i];
+                    <tr data-data="@g.Data.ToString("yyyy-MM-dd")">
+                        <td><input type="checkbox" class="chkRiga" /></td>
+                        <td>
+                            @giorniSettimana[(int)g.Data.DayOfWeek] @g.Data.ToString("dd/MM/yyyy", culture)
+                        </td>
+                        <td>
+                            <input type="number" step="0.01" class="inputIntera"
+                                   value="@(g.Intera.HasValue ? g.Intera.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "")" />
+                        </td>
+                        <td>
+                            <input type="number" step="0.01" class="inputMezza"
+                                   value="@(g.Mezza.HasValue ? g.Mezza.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "")" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top:16px">
+        <button type="button" id="btnSalva">Salva tutto</button>
+    </div>
+</div>
+
+@section scripts {
+<script>
+(function() {
+    var code = @Html.Raw(Json.Encode(Model.CodeSelezionato));
+    var sub  = @Html.Raw(Json.Encode(Model.SubSelezionato));
+
+    function rows() { return document.querySelectorAll('#tabellaGiornate tbody tr'); }
+
+    function applyToRow(row, intera, mezza) {
+        if (intera !== '' && intera !== null && intera !== undefined) {
+            row.querySelector('.inputIntera').value = intera;
+        }
+        if (mezza !== '' && mezza !== null && mezza !== undefined) {
+            row.querySelector('.inputMezza').value = mezza;
+        }
+        row.classList.add('selected');
+        setTimeout(function() { row.classList.remove('selected'); }, 800);
+    }
+
+    document.getElementById('chkAll').addEventListener('change', function(e) {
+        var v = e.target.checked;
+        rows().forEach(function(r) { r.querySelector('.chkRiga').checked = v; });
+    });
+
+    document.getElementById('btnSelezionaTutto').addEventListener('click', function() {
+        rows().forEach(function(r) { r.querySelector('.chkRiga').checked = true; });
+        document.getElementById('chkAll').checked = true;
+    });
+    document.getElementById('btnDeselezionaTutto').addEventListener('click', function() {
+        rows().forEach(function(r) { r.querySelector('.chkRiga').checked = false; });
+        document.getElementById('chkAll').checked = false;
+    });
+
+    document.getElementById('btnApplicaIntervallo').addEventListener('click', function() {
+        var dal = document.getElementById('bulkDal').value;
+        var al  = document.getElementById('bulkAl').value;
+        var intera = document.getElementById('bulkIntera').value;
+        var mezza  = document.getElementById('bulkMezza').value;
+        if (!dal || !al) { alert('Inserisci dal/al.'); return; }
+        rows().forEach(function(r) {
+            var d = r.getAttribute('data-data');
+            if (d >= dal && d <= al) applyToRow(r, intera, mezza);
+        });
+    });
+
+    document.getElementById('btnApplicaSelezione').addEventListener('click', function() {
+        var intera = document.getElementById('bulkIntera').value;
+        var mezza  = document.getElementById('bulkMezza').value;
+        var any = false;
+        rows().forEach(function(r) {
+            if (r.querySelector('.chkRiga').checked) {
+                applyToRow(r, intera, mezza);
+                any = true;
+            }
+        });
+        if (!any) alert('Nessuna riga selezionata.');
+    });
+
+    document.getElementById('btnSalva').addEventListener('click', function() {
+        var righe = [];
+        rows().forEach(function(r) {
+            var data = r.getAttribute('data-data');
+            var intera = r.querySelector('.inputIntera').value;
+            var mezza  = r.querySelector('.inputMezza').value;
+            if (intera === '' && mezza === '') return;
+            righe.push({
+                Data: data,
+                Intera: intera === '' ? null : parseFloat(intera.replace(',', '.')),
+                Mezza:  mezza  === '' ? null : parseFloat(mezza.replace(',',  '.'))
+            });
+        });
+
+        if (righe.length === 0) {
+            alert('Nessuna tariffa da salvare.');
+            return;
+        }
+
+        var payload = { Code: code, Sub: sub, Righe: righe };
+
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Salvataggio…';
+
+        fetch('@Url.Action("Salva", "Prezzi")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json; charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(j) {
+            var box = document.getElementById('savedMessage');
+            if (j.ok) {
+                box.className = 'alert alert-success';
+                box.textContent = 'Salvataggio completato: ' + j.salvate + ' giornate.';
+            } else {
+                box.className = 'alert alert-error';
+                box.textContent = j.message || 'Errore durante il salvataggio.';
+            }
+        })
+        .catch(function(e) {
+            var box = document.getElementById('savedMessage');
+            box.className = 'alert alert-error';
+            box.textContent = 'Errore di rete: ' + e;
+        })
+        .then(function() {
+            btn.disabled = false;
+            btn.textContent = 'Salva tutto';
+        });
+    });
+})();
+</script>
+}

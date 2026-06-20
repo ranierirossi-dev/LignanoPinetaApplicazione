@@ -26,6 +26,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImportaFattureDaSergio", "I
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulsantiRT", "PulsantiRT\PulsantiRT.csproj", "{83EFB9C4-B088-4A57-B715-ECB313A3709F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InserimentoPrezzi", "InserimentoPrezzi\InserimentoPrezzi.csproj", "{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,12 @@ Global
 		{83EFB9C4-B088-4A57-B715-ECB313A3709F}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
 		{83EFB9C4-B088-4A57-B715-ECB313A3709F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{83EFB9C4-B088-4A57-B715-ECB313A3709F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}.EasyTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}.EasyTest|Any CPU.Build.0 = Debug|Any CPU
+		{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F1A8B72-9D3E-4C7A-B5E2-1A6F8D2C9E14}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -47,7 +47,7 @@ namespace ImportaFattureDaSergio
                     Name = fattura.Nome,
                     LastName = fattura.Cognome,
                     NaturalPerson = "1",
-                    DateOfBirth = fattura.DataNascita == "0000-00-00" ? new DateTime(1900, 01, 01) : DateTime.Parse(fattura.DataNascita),
+                    DateOfBirth = new DateTime(1900, 01, 01),
 
                     Anno = DateTime.Today.Year,
                     Data = DateTime.Parse(fattura.DataFattura),
